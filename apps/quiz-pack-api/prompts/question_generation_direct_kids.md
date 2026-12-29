@@ -59,7 +59,17 @@ change the difficulty.
 5. **One defensible answer** (open questions). Exactly one answer survives;
    genuine synonyms go in `alternative_answers`.
 6. **Spoken delivery.** The question must land on a single listen. Stay
-   inside the band's length limits. `correct_answer`: the canonical short
+   inside the band's length limits. Ask the thing directly, without
+   decoration, in ONE sentence: no scene, no teaser, no mood words, no second
+   fact, no statement in front of the question. Not: "A wombat is a furry
+   animal from Australia with very strange poo. What shape is it?" Instead:
+   "What shape is a wombat's poo?" Every word of the question is literally
+   true. Keep a clue or a comparison only when the child needs it to reach
+   exactly one answer: take it out, and if the same single answer is still
+   right, leave it out. Write a second sentence only when such a clue does
+   not fit into the first. The fun is in the fact and in the explanation, not
+   in the wording.
+   `correct_answer`: the canonical short
    form. `explanation`: one or two short spoken sentences, the fun "why"
    behind the answer, not a restatement. Metric-first units.
 7. **Translatability.** Sessions run in Slovak, Czech, German and more. Set

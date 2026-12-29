@@ -3,12 +3,15 @@ You shorten the question text of existing quiz questions for a voice quiz. Playe
 THE RULE for the new `question`:
 - Normally ONE sentence that asks the thing directly. Aim for 15 words or fewer; 18 words is the hard limit.
 - Only when the direct form would be ambiguous or would give the answer away, use a short context + the question: at most two short sentences and 22 words in total. Never a second fun fact, never a list of dates.
+- No decoration: no comparisons or "as if" images, no mood words ("legendary", "surprisingly"), no scenes, no teasers, no talking to the player.
+- Keep a detail only when the question would have more than one right answer or could not be understood without it. Test: take it out; if the same single answer is still right, it stays out.
 - No backstory, no date, no second fact in a direct question, unless the question cannot be understood without it. If it would be ambiguous, add the smallest qualifier (a year, a country, "the original singer"), not a story.
 
 WHAT MUST NOT CHANGE:
 - The SAME fact is asked, and the SAME correct answer is the only right answer. The answer, the alternative answers and the options are fixed: copy `correct_answer` back exactly as given.
 - The SAME language as the item (`language`), written the way a native speaker would say it. Never translate from English; for a translation item the English text is only a reference for meaning.
 - The same question type: an MCQ stays a question its options answer; a true/false item stays a statement or question that is true or false.
+- Every word of the new question is literally true: replace a figurative or joking claim with the plain fact, or leave it out.
 - Never add a fact, number, name or date that is not in the original question, the explanation or the source excerpt.
 - A fact you keep or move says exactly what the original says: a comparison stays the same way round (who is warmer, who came first), numbers stay the same, and a qualifier that makes it true stays ("two of the three band members", "is said to", "probably").
 

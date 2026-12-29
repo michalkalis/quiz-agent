@@ -1,0 +1,311 @@
+{
+ "fixes": [
+  {
+   "id": "825504cd-6a56-4267-8183-2fd9a63b58fc",
+   "field": "question",
+   "old": "V Age of Ultron hraje důležitou roli smyšlená východoevropská země Sokovie. Její hrady a horské vesnice ale filmaři natáčeli v alpském údolí v úplně jiném koutě Evropy. Ve které zemi?",
+   "new": "Ve které zemi leží údolí Aosta, kde se natáčela smyšlená Sokovie z filmu Avengers: Age of Ultron?"
+  },
+  {
+   "id": "825504cd-6a56-4267-8183-2fd9a63b58fc",
+   "field": "explanation",
+   "old": "Sokovii hrálo Aostské údolí na severu Itálie, hlavně mohutná pevnost Bard. Ve filmu z ní je základna padouchů.",
+   "new": "Údolí Aosta leží na severozápadě Itálie."
+  },
+  {
+   "id": "26591f55-b005-4212-84b1-b7d74921314b",
+   "field": "question",
+   "old": "Britský důstojník T. E. Lawrence, jedna z předloh pro Paula z Duny, sepsal o životě mezi beduíny v poušti tlustou knihu vzpomínek. Kolik pilířů moudrosti je v jejím názvu?",
+   "new": "Kolik pilířů moudrosti má v názvu kniha vzpomínek T. E. Lawrence?"
+  },
+  {
+   "id": "26591f55-b005-4212-84b1-b7d74921314b",
+   "field": "explanation",
+   "old": "Kniha se jmenuje Sedm pilířů moudrosti a název si Lawrence vypůjčil z biblické knihy Přísloví: „Moudrost si vystavěla dům, vytesala sedm sloupů.“",
+   "new": "Lawrence v knize popisuje své zážitky z arabského povstání proti Osmanské říši."
+  },
+  {
+   "id": "d7912572-35f8-4f26-ae35-1e8008e57ede",
+   "field": "question",
+   "old": "У 2000 році «Барселона» дуже боялася втратити 13-річного Мессі, тож директор клубу Карлес Решак уклав з його родиною угоду просто за столиком у ресторані. На чому він її написав?",
+   "new": "На чому директор «Барселони» Карлес Решак написав угоду про перехід 13-річного Мессі?"
+  },
+  {
+   "id": "d7912572-35f8-4f26-ae35-1e8008e57ede",
+   "field": "explanation",
+   "old": "Решак написав зобов'язання на паперовій серветці, щоб батько Мессі не повіз сина на перегляди в інші клуби. У 2024 році цю серветку продали на аукціоні майже за мільйон євро.",
+   "new": "Решак узяв паперову серветку й написав на ній зобов'язання."
+  },
+  {
+   "id": "585289e2-e16a-4250-bf7e-8fdfd35bc197",
+   "field": "question",
+   "old": "Today you see the ollie done on streets, over curbs and down stairs. But the first ollies in the 1970s weren't done on flat ground. Where were those skaters riding?",
+   "new": "Before the ollie moved to flat ground, where did skaters in the 1970s do it?"
+  },
+  {
+   "id": "585289e2-e16a-4250-bf7e-8fdfd35bc197",
+   "field": "correct_answer",
+   "old": "Empty swimming pools",
+   "new": "In pools and bowls"
+  },
+  {
+   "id": "585289e2-e16a-4250-bf7e-8fdfd35bc197",
+   "field": "explanation",
+   "old": "The ollie was born on the curved walls of bowls and drained pools. A few years later Rodney Mullen worked out how to do it on flat ground, and that opened the door to all of street skating.",
+   "new": "Skaters first learned the no-handed aerial in bowls and pools."
+  },
+  {
+   "id": "e81fd1e9-bd36-483b-8810-d93d864ff71e",
+   "field": "question",
+   "old": "In a famous 1960s hidden-camera prank, a stranger stepped into a lift full of actors who were all standing facing the back wall. What did the stranger usually do?",
+   "new": "In a 1960s hidden-camera prank, actors in a lift all faced the back wall. What did a newcomer usually do?"
+  },
+  {
+   "id": "e81fd1e9-bd36-483b-8810-d93d864ff71e",
+   "field": "explanation",
+   "old": "In the TV show Candid Camera, one passenger after another quietly turned around to match the crowd, even though nobody said a word. It's a classic demonstration of how strongly we copy others to avoid feeling odd.",
+   "new": "The prank was on the TV show Candid Camera."
+  },
+  {
+   "id": "6763d96d-fc57-4cfc-a43c-fcc36cff0636",
+   "field": "question",
+   "old": "The US standards agency NIST, whose password advice is copied by companies worldwide, now tells employers to stop forcing staff to do what every 90 days or so?",
+   "new": "What does the US agency NIST say companies should no longer make people change regularly?"
+  },
+  {
+   "id": "6763d96d-fc57-4cfc-a43c-fcc36cff0636",
+   "field": "correct_answer",
+   "old": "Change their passwords",
+   "new": "Their passwords"
+  },
+  {
+   "id": "6763d96d-fc57-4cfc-a43c-fcc36cff0636",
+   "field": "explanation",
+   "old": "Forced changes push people into predictable tweaks like Summer2025! becoming Autumn2025!, so NIST now says a password should only be changed if there is evidence it has been compromised.",
+   "new": "NIST's guidelines say people should not have to change their passwords periodically."
+  },
+  {
+   "id": "382d42f0-d501-4a46-a7d5-177bd177be7b",
+   "field": "question",
+   "old": "In The Ballad of Songbirds and Snakes, Rachel Zegler's songs as Lucy Gray sound rawer and less polished than in most movie musicals. That's because the director skipped a usual filmmaking trick. What did she do instead?",
+   "new": "How did Rachel Zegler perform her songs while filming The Ballad of Songbirds and Snakes?"
+  },
+  {
+   "id": "382d42f0-d501-4a46-a7d5-177bd177be7b",
+   "field": "explanation",
+   "old": "Most films have actors mime to a song recorded earlier in a studio, but director Francis Lawrence had Rachel Zegler sing Lucy Gray's songs live in front of the camera.",
+   "new": "All of her singing as Lucy Gray was done live on set."
+  },
+  {
+   "id": "e4e914c0-68c8-4e04-bffa-94f93f6fb506",
+   "field": "question",
+   "old": "Lietajúce príšery ghasty v Minecrafte vydávajú strašidelné zavýjanie, z ktorého hráčom behá mráz po chrbte. Autor hudby C418 ten zvuk nenahral v štúdiu, ale doma. Kto ho v skutočnosti vydával?",
+   "new": "Ktoré zviera počuť v zvukoch ghastov v Minecrafte?"
+  },
+  {
+   "id": "e4e914c0-68c8-4e04-bffa-94f93f6fb506",
+   "field": "correct_answer",
+   "old": "jeho mačka",
+   "new": "mačka"
+  },
+  {
+   "id": "e4e914c0-68c8-4e04-bffa-94f93f6fb506",
+   "field": "explanation",
+   "old": "Ghasty znejú ako skladateľova mačka, ktorú nahral, keď ju vyrušil zo spánku. Najdesivejší zvuk Minecraftu teda patrí rozospatej mačke.",
+   "new": "Zvuky ghastov vydala mačka autora hudby C418, keď ju niečo vyrušilo zo spánku."
+  },
+  {
+   "id": "86006328-945c-4ac3-ad6b-2338630cb663",
+   "field": "question",
+   "old": "Herecký rod Prachařů začal Iljou, pokračoval jeho synem Davidem a dnes ho drží třetí generace, kterou znáte z filmů i z moderování v televizi. Jak se jmenuje Davidův syn?",
+   "new": "Který český herec je otcem herce Jakuba Prachaře?"
+  },
+  {
+   "id": "86006328-945c-4ac3-ad6b-2338630cb663",
+   "field": "correct_answer",
+   "old": "Jakub Prachař",
+   "new": "David Prachař"
+  },
+  {
+   "id": "86006328-945c-4ac3-ad6b-2338630cb663",
+   "field": "alternative_answers",
+   "old": [
+    "Jakub",
+    "Kuba Prachař",
+    "Kuba"
+   ],
+   "new": [
+    "David"
+   ]
+  },
+  {
+   "id": "86006328-945c-4ac3-ad6b-2338630cb663",
+   "field": "explanation",
+   "old": "Jakub Prachař je vnukem Ilji Prachaře. Herectví se v rodině dědí už přes tři generace.",
+   "new": "Jakub Prachař se narodil v Praze do herecké rodiny. Hercem byl i jeho dědeček Ilja Prachař."
+  },
+  {
+   "id": "4e2d9a9c-75c9-457e-926a-c506c1e1e2d8",
+   "field": "question",
+   "old": "Americké velitelství protivzdušné obrany každé Vánoce „sleduje“ na radarech Santův let a děti to sledují online. Celé to začalo chybou v novinovém inzerátu. Co v něm bylo špatně?",
+   "new": "S kým chtělo mluvit dítě, které v roce 1955 zavolalo na americké velitelství protivzdušné obrany?"
+  },
+  {
+   "id": "4e2d9a9c-75c9-457e-926a-c506c1e1e2d8",
+   "field": "correct_answer",
+   "old": "Telefonní číslo",
+   "new": "se Santa Clausem"
+  },
+  {
+   "id": "4e2d9a9c-75c9-457e-926a-c506c1e1e2d8",
+   "field": "alternative_answers",
+   "old": [
+    "Číslo",
+    "Špatné číslo",
+    "Telefon"
+   ],
+   "new": [
+    "Santa Claus",
+    "se Santou",
+    "Santa"
+   ]
+  },
+  {
+   "id": "4e2d9a9c-75c9-457e-926a-c506c1e1e2d8",
+   "field": "explanation",
+   "old": "Číslo v inzerátu obchodního domu Sears se o jedinou číslici lišilo od čísla velitelství protivzdušné obrany v Colorado Springs, a tak se jedna holčička dovolala plukovníku Harrymu Shoupovi. Ten pak nechal novinářům oznámit, že radary sledují Santovy sáně, a tradice byla na světě.",
+   "new": "Z toho vznikla tradice, při které armáda každé Vánoce „sleduje“ Santův let."
+  },
+  {
+   "id": "35ae6287-9c3c-47d5-9d6b-e353deff395d",
+   "field": "question",
+   "old": "At the height of the Haçienda's rave years, the club was packed every night but the bar was losing money. What were the dancers buying instead of beer?",
+   "new": "What did dancers in the Haçienda's rave years drink instead of beer?"
+  },
+  {
+   "id": "35ae6287-9c3c-47d5-9d6b-e353deff395d",
+   "field": "explanation",
+   "old": "Dancers on ecstasy wanted bottled water, not alcohol, so the bar earned far less from the biggest crowds the club ever had. It's one reason the Haçienda kept losing money.",
+   "new": "The Manchester club made too little money from selling alcohol."
+  },
+  {
+   "id": "6c0a1ff4-ea4a-47d7-81e1-fac475f6f192",
+   "field": "question",
+   "old": "Pranostika říká „Lucie noci upije a dne nepřidá“, takže by nejkratší den měl připadat na 13. prosince. Ve skutečnosti je ale až kolem 21. prosince. Proč pranostika nesedí?",
+   "new": "Kdo podle české pranostiky „noci upije a dne nepřidá“?"
+  },
+  {
+   "id": "6c0a1ff4-ea4a-47d7-81e1-fac475f6f192",
+   "field": "correct_answer",
+   "old": "Kvůli změně kalendáře",
+   "new": "Lucie"
+  },
+  {
+   "id": "6c0a1ff4-ea4a-47d7-81e1-fac475f6f192",
+   "field": "alternative_answers",
+   "old": [
+    "gregoriánská reforma",
+    "změna kalendáře",
+    "přechod z juliánského kalendáře",
+    "posun kalendáře",
+    "kvůli juliánskému kalendáři"
+   ],
+   "new": [
+    "svatá Lucie"
+   ]
+  },
+  {
+   "id": "6c0a1ff4-ea4a-47d7-81e1-fac475f6f192",
+   "field": "explanation",
+   "old": "Pranostika vznikla za juliánského kalendáře, kdy svátek Lucie připadal téměř na zimní slunovrat. Gregoriánská reforma v roce 1582 kalendář posunula o deset dní, ale pranostika zůstala stejná.",
+   "new": "Svátek svaté Lucie připadá na 13. prosince."
+  },
+  {
+   "id": "b1ad2318-3cf6-4ad4-ac71-42983e327b22",
+   "field": "question",
+   "old": "Kameraman Greig Fraser natočil první Dunu Denise Villeneuva digitální kamerou. Hotový obraz ale nechal vytisknout na klasický filmový pás a pak ho znovu naskenoval do počítače. Proč takovou oklikou?",
+   "new": "Na co nechal kameraman první Duny přenést digitální záběry, než je znovu naskenoval?"
+  },
+  {
+   "id": "b1ad2318-3cf6-4ad4-ac71-42983e327b22",
+   "field": "correct_answer",
+   "old": "Aby vypadal jako natočený na film",
+   "new": "na filmový pás"
+  },
+  {
+   "id": "b1ad2318-3cf6-4ad4-ac71-42983e327b22",
+   "field": "alternative_answers",
+   "old": [
+    "kvůli filmovému vzhledu",
+    "aby měl filmové zrno",
+    "aby obraz změkčil",
+    "aby nebyl tak digitálně ostrý",
+    "aby působil jako klasický film",
+    "aby vypadal starší a přirozenější"
+   ],
+   "new": [
+    "filmový pás",
+    "na film",
+    "film",
+    "na filmový materiál"
+   ]
+  },
+  {
+   "id": "b1ad2318-3cf6-4ad4-ac71-42983e327b22",
+   "field": "explanation",
+   "old": "Digitální obraz byl na Fraserův vkus příliš ostrý a čistý. Průchod přes filmový pás mu dodal jemné zrno a měkčí barvy, takže poušť Arrakis působí víc jako starý velkofilm než jako počítačová hra.",
+   "new": "Film se natáčel digitálně a cesta přes filmový pás dodala obrazu hloubku."
+  },
+  {
+   "id": "b4b12343-0a4e-49d3-a8e6-ef2bb4d41b87",
+   "field": "question",
+   "old": "In September 2026, Ella Langley's 'Choosin' Texas' broke the record for most weeks at number one on America's Billboard Hot 100. The song it overtook, Mariah Carey's 'All I Want for Christmas Is You', had collected its 22 weeks at the top in a very unusual way. How?",
+   "new": "Which song by Ella Langley broke Mariah Carey's record for most weeks at number one in the US?"
+  },
+  {
+   "id": "b4b12343-0a4e-49d3-a8e6-ef2bb4d41b87",
+   "field": "correct_answer",
+   "old": "A few weeks every Christmas, over many years",
+   "new": "Choosin' Texas"
+  },
+  {
+   "id": "b4b12343-0a4e-49d3-a8e6-ef2bb4d41b87",
+   "field": "alternative_answers",
+   "old": [
+    "It returns to number one every Christmas",
+    "Spread over several holiday seasons",
+    "Not in a row, across many years",
+    "It re-enters the chart each December",
+    "Seasonal comebacks year after year",
+    "Through streaming every festive season"
+   ],
+   "new": [
+    "Choosing Texas"
+   ]
+  },
+  {
+   "id": "b4b12343-0a4e-49d3-a8e6-ef2bb4d41b87",
+   "field": "explanation",
+   "old": "Mariah Carey's 'All I Want for Christmas Is You' came out in 1994 but only reached number one in December 2019, and its 22 weeks on top were spread across several separate Christmases, not one long run. 'Choosin' Texas' passed that total in September 2026.",
+   "new": "It overtook Carey's 'All I Want for Christmas Is You' on the Billboard Hot 100 in 2026."
+  },
+  {
+   "id": "b4b12343-0a4e-49d3-a8e6-ef2bb4d41b87",
+   "field": "headline_answer",
+   "old": "A few weeks every Christmas, over many years",
+   "new": null
+  },
+  {
+   "id": "b57ef4d2-2f3d-4522-b3d6-f3ea99987cd2",
+   "field": "question",
+   "old": "The legendary Manchester club Haçienda hosted, in 1984, the first British television performance of a future world star whom hardly anyone in England knew then. Who?",
+   "new": "Která pozdější světová hvězda vystoupila v roce 1984 v manchesterském klubu Haçienda?"
+  },
+  {
+   "id": "b57ef4d2-2f3d-4522-b3d6-f3ea99987cd2",
+   "field": "explanation",
+   "old": "Madonna tam pro pořad The Tube zazpívala Holiday a publikum ji přijalo dost chladně. O pár měsíců později už o ní věděl celý svět.",
+   "new": "Madonna tam 27. ledna 1984 vystoupila pro televizní pořad The Tube."
+  }
+ ]
+}

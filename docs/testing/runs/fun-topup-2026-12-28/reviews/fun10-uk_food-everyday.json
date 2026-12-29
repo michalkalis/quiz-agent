@@ -1,0 +1,59 @@
+{
+ "keep": [
+  "839cd0c1-d139-47dc-9c50-c6ed0034c512",
+  "ea6fde6b-181e-4420-81cf-243de8ee33ad",
+  "05bce42c-17ee-4352-b049-02bd5038d54f",
+  "403fcbcc-521f-4065-b7ac-38845e377e32",
+  "1d112b2f-caa7-42a5-ac8a-f83b40321b37",
+  "d4409c08-91e8-4c8d-9c16-2af816c35ed2",
+  "c216cdba-154c-442f-b026-56aeca71e065",
+  "4b3b4b9e-865d-48a7-89cc-a6c89d8af7d3",
+  "8286e6e4-82b1-4861-8338-267613d7772c",
+  "72a03980-2f6f-43ec-a19a-533998e4216c",
+  "4387e131-f1db-4434-a913-df970010e489",
+  "1aad121e-370b-4314-9856-4b60f0bf6e42",
+  "6f4fb83a-9719-420a-a9c3-67d5aca863b3",
+  "87af6bdb-8f24-4e96-8435-2c7a2ed09d16",
+  "b5c3ed01-f5c5-4c2f-8a49-706b5a73ed74",
+  "e79456da-5394-49c9-ac7b-bb089844a576",
+  "a9e54081-6f16-44e7-8c3b-c41b0a949d53",
+  "a965d57c-3c49-4d21-9fcb-9bd91060cfb7",
+  "d9465e94-cc19-4253-9855-2833244aa220",
+  "ffe3f0b7-8f8e-4ca2-9c12-66c762e24d39",
+  "ef290f1b-159d-48ff-a33e-7750c935c8a8",
+  "b8b1cd84-f55d-407f-a151-6818b9f8312c",
+  "f7c120d0-78ca-44af-93dc-a3d0e6b00c1a",
+  "a4a09b7f-6f0c-4a6e-b3bd-f31feae46c92",
+  "dab27adb-a385-434d-adaf-7e1565e448aa",
+  "21933fa5-8b0a-444d-aa12-30e1b22fc3ed",
+  "23a9d3fa-8806-4c76-9fc6-3f17c84427b0",
+  "1a2b4b34-686f-40e4-9c86-2bb457d8bf23"
+ ],
+ "drop": [
+  {
+   "id": "897a758c-358d-4e69-9e21-48729988676b",
+   "why": "dup_live",
+   "note": "LIVE: what blooms on broccoli if it isn't cut in time",
+   "pass": 1
+  },
+  {
+   "id": "2c472445-e86c-400f-b1dd-cd24b4b17c9c",
+   "why": "dup_set",
+   "note": "same fact as d4409c08",
+   "pass": 1
+  },
+  {
+   "id": "65d520ad-1fdd-4569-927e-365dedf81647",
+   "why": "dup_live",
+   "note": "LIVE: which vegetable deruny are made from",
+   "pass": 1
+  },
+  {
+   "id": "4fb343dd-0205-4106-b559-2a3b72eaa322",
+   "why": "dup_live",
+   "note": "LIVE: why black tea gets lighter with lemon",
+   "pass": 1
+  }
+ ],
+ "fix": []
+}

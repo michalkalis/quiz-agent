@@ -1,0 +1,2812 @@
+[
+ {
+  "id": "32a29f6c-fdd8-4423-a33f-a73ff15dcbd7",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "7f94839c-a7fe-405a-a2c6-2821c182e6b4",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "f1d43d3f-192e-4225-be19-94581a757262",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The large number of fan tours was the reason the city had to limit tourist crowds."
+  ],
+  "language": []
+ },
+ {
+  "id": "01345c00-f62e-4ff2-b7a7-3d31c65965dc",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The film was shot entirely with IMAX cameras because the Russos wanted the image to fill as much of the screen as possible in IMAX cinemas."
+  ],
+  "language": []
+ },
+ {
+  "id": "c8da4d77-2736-4d44-bcfc-c41d902d105e",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The alias was not intended to deceive anyone."
+  ],
+  "language": []
+ },
+ {
+  "id": "37aa621f-3dbc-4eaa-b050-555ed7edd367",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "12bbe09b-e5a5-4f4b-b6e4-c94cc5eda19e",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "78ff99ab-3ea4-4185-bfee-9abe5515fda5",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The opening melody of The Shining over the mountain road is Carlos's own work"
+  ],
+  "language": []
+ },
+ {
+  "id": "f908a087-512c-446b-82d8-90eff0715ba0",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "87f98396-0270-403e-b10f-79461e5bc83e",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: Alexey Pajitnov was a passionate tennis player"
+  ],
+  "language": []
+ },
+ {
+  "id": "f5c21a5b-9d64-4910-8b54-d643787af029",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: unnatural “Havrana, ktorý sa skrýva v anglickom názve Ravenclaw, z neho urobili až filmy”"
+  ]
+ },
+ {
+  "id": "a27ba94d-baea-4169-9d76-02dde686ae3d",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: unnatural “za ojedinelého potlesku”"
+  ]
+ },
+ {
+  "id": "aee65f07-7d7a-42c0-87a5-b9d8b81f8370",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Iwatani admitted that he slightly rounded the pizza/head shape according to the Japanese character for mouth."
+  ],
+  "language": []
+ },
+ {
+  "id": "7cea9619-5b05-4e62-a9cc-4f18e6c87c9b",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "question: unnatural “Jaký tehdy nový přístroj jim nahradilo za nižší cenu?”",
+   "explanation: unnatural “DVD tím zároveň pomohlo prorazit”"
+  ]
+ },
+ {
+  "id": "2c38df45-b078-48d8-b738-ebb22c72353b",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Fiennes je teprve třetí tvář Snowa, před ním ho hráli jen Sutherland a Blyth."
+  ],
+  "language": []
+ },
+ {
+  "id": "858783ea-bf97-4e56-be47-34e52390d685",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: U snídaně pokaždé (vždycky) někdo chybí.",
+   "explanation claim contradicted: Zrádci ve třetí řadě každou noc zavraždí jednoho z věrných, tedy ho vyřadí ze hry."
+  ],
+  "language": []
+ },
+ {
+  "id": "699fe351-2a92-4293-9502-6c63f7681f39",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The arena with its sandy beach and sea was not a built set but was shot on Oahu"
+  ],
+  "language": []
+ },
+ {
+  "id": "42a3b50f-4fa2-411d-91d4-c2b5997836eb",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: unnatural “Lektvar totiž není určený pro proměny ve zvířata a strávila pak několik týdnů na ošetřovně.”"
+  ]
+ },
+ {
+  "id": "33d0b835-d358-4c75-9499-60495e602feb",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "question: unnatural “nabídne Finnick ve Vražedné pomstě Katniss”"
+  ]
+ },
+ {
+  "id": "f959f163-ac51-4e42-9bac-8b1653472fdb",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: The film's title is \"Age of Ultron\"."
+  ],
+  "language": []
+ },
+ {
+  "id": "b3f656af-ea75-4c8c-b360-2c82d53c9f66",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Herbert's Dune thopters flap their wings like giant insects"
+  ],
+  "language": []
+ },
+ {
+  "id": "ecebbbc2-b314-4ca4-9735-231f00a7d771",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Venuši vidíme jen nízko nad obzorem."
+  ],
+  "language": []
+ },
+ {
+  "id": "7ab6b12c-f9e9-403e-abef-d89095959f89",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The first Advent calendar with chocolate did not appear in shops until 1958"
+  ],
+  "language": []
+ },
+ {
+  "id": "539c4dbe-08cf-484a-b541-f392997070de",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The staircases are covered with welded parts of old machines."
+  ],
+  "language": []
+ },
+ {
+  "id": "bf3acdb2-2c30-40cb-8e36-edfa77c23818",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Pikachu only ever says its own name, so there is nothing to translate"
+  ],
+  "language": []
+ },
+ {
+  "id": "59faa0d7-fe2f-42b2-bd36-000ecb4ca2b0",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: neighbour “Medzinárodným dňom študentstva”"
+  ]
+ },
+ {
+  "id": "94c52a59-aa6b-431d-bff8-6be51bf02edd",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The worm has thousands of these thin outgrowths."
+  ],
+  "language": []
+ },
+ {
+  "id": "0c06e77e-b249-46d5-9f5b-6746326a419a",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: The threads used to decorate the tree during the night were silver"
+  ],
+  "language": []
+ },
+ {
+  "id": "680bdfa0-73eb-43f5-8d0c-fcc06a363f55",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "597063b5-9485-4b51-8d4e-922f7adb17d7",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The Estates Theatre is the only surviving theatre where Mozart performed."
+  ],
+  "language": []
+ },
+ {
+  "id": "7187048a-40f2-4a27-8c33-ac6b5bad69cb",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "31e7b44e-2918-4451-9f22-71859fc00b5d",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "0025938c-2c09-4af9-9adc-9828d8bb0301",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: grammar “v kytici z LEGA, aké si dnes radi stavajú dospelí”"
+  ]
+ },
+ {
+  "id": "fecf4ac3-36d0-4108-9350-c891307ec6cb",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "question: calque “samy cvakli na miesto”"
+  ]
+ },
+ {
+  "id": "78620862-e410-404e-9af8-c2a5a59b5659",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: Podle pověry prase rytím přihrnuje štěstí k domu."
+  ],
+  "language": []
+ },
+ {
+  "id": "968cbcd1-b28c-4120-8bc2-8a7c35089453",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "73a43fde-22e4-4002-ac63-c4d0d272225e",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: John Williams first presented the march in the film The Empire Strikes Back."
+  ],
+  "language": []
+ },
+ {
+  "id": "1b4e74d1-5a2f-4401-9dd7-6f213a6c30b4",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: It is established that the Bessarabskyi Market is named after Bessarabian traders",
+   "explanation claim unsupported: The Bessarabskyi Market is the most famous market in Kyiv"
+  ],
+  "language": []
+ },
+ {
+  "id": "f7c54f11-57fa-4b82-a63a-c3d32199b689",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: In 2022 the song returned to the top of world charts, meaning it had been at the top before."
+  ],
+  "language": []
+ },
+ {
+  "id": "fd6098df-3096-4488-8dcc-25475f0fc9eb",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question unsupported: The composer (James Horner) played the demo to the director secretly",
+   "explanation claim contradicted: Cameron changed his mind as soon as he heard \"My Heart Will Go On\""
+  ],
+  "language": []
+ },
+ {
+  "id": "5836b62e-ced3-42de-8441-5178a75d03d3",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "42a1cdba-429b-424e-8c13-c1e45d2580f5",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Bulls cannot tell red from green"
+  ],
+  "language": []
+ },
+ {
+  "id": "d34d801c-9c24-4d60-8d9e-04269cfd6714",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "53fd811d-792b-4afb-b28a-5e051705923a",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: In Game of Thrones, the Iron Throne was forged from about a thousand blades."
+  ],
+  "language": []
+ },
+ {
+  "id": "e21f03d5-222d-4106-b444-985fc9b15dfa",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Scientists consider this a sign of an emotional bond between the dog and its human."
+  ],
+  "language": []
+ },
+ {
+  "id": "78ae560d-09ff-4339-9a8a-25428cfb0741",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "370bd6d1-9b49-4661-af33-d4fde066cfad",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The travelling gnome prank became popular in real life only after the film."
+  ],
+  "language": []
+ },
+ {
+  "id": "d11e5a81-26ec-4ec3-811e-3f0420d0845c",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "e657365a-3fb2-4b93-b6ff-3cd698588873",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: Song 2 features a double (twofold) shout of \"Woo-hoo!\"."
+  ],
+  "language": []
+ },
+ {
+  "id": "117deb93-8443-48a8-80ee-2ae6710a6957",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: Only one actor's film Spider-Man had webbing coming directly from his body, so no other actor is also a correct answer.",
+   "explanation claim unsupported: Raimi's objection concerned a student inventing the perfect adhesive in a garage.",
+   "explanation claim contradicted: Tom Holland's Spider-Man uses wrist devices rather than organic webbing."
+  ],
+  "language": []
+ },
+ {
+  "id": "8a85d33b-0ed6-4c9b-8353-cb49085e29d6",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "b07e9830-8177-48cd-90d4-cfae7df0c025",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: The actress playing the stepmother (Carola Braunbock) comes from the GDR."
+  ],
+  "language": []
+ },
+ {
+  "id": "c6a9df05-b274-44e3-a58c-a15da30ea6d5",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Серіал був без діалогів, тому його не треба було перекладати",
+   "explanation claim unsupported: Гумор серіалу будувався на гримасах, бійках і пришвидшених погонях",
+   "explanation claim unsupported: Серіал дивилися в багатьох країнах"
+  ],
+  "language": []
+ },
+ {
+  "id": "7ff64ffa-9c0f-4c19-b833-0c79b9e844a6",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Arming connects the inflatable slide to the door"
+  ],
+  "language": []
+ },
+ {
+  "id": "048b9cfc-8aa1-4f50-9d97-89098dff5665",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: Marion Donovan's cover made from a shower curtain was the first waterproof nappy cover"
+  ],
+  "language": []
+ },
+ {
+  "id": "2589def3-64ed-438e-b194-b60ca90ab532",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: The film's Czech title is \"Vražedná pomsta\"."
+  ],
+  "language": []
+ },
+ {
+  "id": "3b7b9466-1d1f-4564-801a-d5370af16b79",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Hawk landed the 900 at the 1999 X Games on his twelfth attempt."
+  ],
+  "language": []
+ },
+ {
+  "id": "79735dbd-1972-47a3-9558-60a6e9328934",
+  "lang": "cs",
+  "why": "gates_v2=source_banned:product_page",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "862495b4-be4f-475a-b45f-519dde5e0586",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "65e3f927-dd6f-57ae-9908-a4224f7d0d45",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "e89c63d0-5511-4fb3-b08d-22827f52ed3b",
+  "lang": "sk",
+  "why": "gates_v2=source_banned:product_page",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "6e932407-5313-4549-8714-b16aecb6e941",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: Двоє львів'ян (Зег і Лукасевич) придумали гас"
+  ],
+  "language": []
+ },
+ {
+  "id": "a478936d-a20c-4dd9-acf1-72aedf4a503d",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "ce82ec2f-0ae3-40c8-8cad-cb817edf1c50",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The main landmark of the city of Kyiv is located underground (the station is the city's main landmark)"
+  ],
+  "language": []
+ },
+ {
+  "id": "9a361587-a7b7-43de-a004-9c461a3920d4",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The horses thrived because there are no people there to disturb them.",
+   "explanation claim unsupported: The Chornobyl population is one of the largest free-living populations of these horses in the world."
+  ],
+  "language": []
+ },
+ {
+  "id": "5461017e-1c91-4131-838f-5cf23708c368",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: On hearing this, his neighbours decide nothing is wrong."
+  ],
+  "language": []
+ },
+ {
+  "id": "5c7b8a83-f03f-44a5-a922-a7f06f18f7ed",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "18ce2593-1e86-44e0-b5f7-3892e5a36fa7",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The decree to take and copy books from ships was issued by Ptolemy II."
+  ],
+  "language": []
+ },
+ {
+  "id": "4235a408-c057-48f8-9da9-871a2aca4041",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: unnatural “měl jako Voldemort hodně masky”"
+  ]
+ },
+ {
+  "id": "ffe098ba-0e83-46ef-bb58-e532dbd07c21",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The Slovak title of the two-part film is \"Drozdajka\" (the full title is \"Hry o život: Drozdajka\", so the explanation uses a shortened title)."
+  ],
+  "language": []
+ },
+ {
+  "id": "e84c15b9-3ee2-4779-8094-7866a31a8e7e",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Pivert hides from Farès and his men in the chewing gum factory."
+  ],
+  "language": []
+ },
+ {
+  "id": "24877fe8-df51-4445-87ac-9eb83036210f",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "answer claim contradicted: The striped skin named in the question was achieved by plastic surgery",
+   "explanation claim unsupported: She had her body, as well as her face, surgically remade",
+   "explanation claim contradicted: The film's Czech title is \"Síla vzdoru – 2. část\""
+  ],
+  "language": []
+ },
+ {
+  "id": "e03bb006-1542-4924-aabb-fb58b337c136",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "4b02a61f-5e84-4438-9dd0-25a68fd458b4",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "62154aa8-f5fc-4b3f-9fb3-73e5e7ac8485",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Mestečko dostalo meno presne podľa miesta (budovy), kde sa kňazi schádzajú."
+  ],
+  "language": []
+ },
+ {
+  "id": "08b70770-ec5a-46c1-9197-11d9874a308f",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The Academy actually regarded the use of computers as cheating (stated as fact, not as Lisberger's opinion)."
+  ],
+  "language": []
+ },
+ {
+  "id": "b559f878-4697-456b-9e8c-7ec0b2efc519",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "cbfde982-a599-49ca-bbe9-c37788d54044",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: In Tudor times the rectangular mince pie was actually shaped like the manger.",
+   "explanation claim contradicted: In Tudor times the spices in the mince pie stood for the Wise Men."
+  ],
+  "language": []
+ },
+ {
+  "id": "8f3e31f7-da35-4eb7-bf91-fa683745c535",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: In the film, a sound draws the children (plural) to the board game while it is buried",
+   "explanation claim unsupported: The drums became the series' signature sound because the game calls its victims with them",
+   "explanation claim contradicted: The December 2026 film is the third Jumanji adventure, counting from the original"
+  ],
+  "language": []
+ },
+ {
+  "id": "2c05f749-a493-4bce-9f3b-a00f31d8612a",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: Every boy chorister has to be ready to sing the solo"
+  ],
+  "language": []
+ },
+ {
+  "id": "053f7ab6-04b4-41f4-98f1-28dcd1f35cb4",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "options: unnatural “celou černou”"
+  ]
+ },
+ {
+  "id": "8626ac3e-f6c6-4f91-a1bc-f359186e4955",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: unnatural “Film má zkrácený název.”"
+  ]
+ },
+ {
+  "id": "47d11a7d-a86c-4a0d-bc78-5d0af6eea475",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The CN Tower in Toronto is a member of the federation."
+  ],
+  "language": []
+ },
+ {
+  "id": "6b39ba42-3801-43d4-a850-80a6acbc0772",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Valve hired the creators because the mod had already become one of the most-played PC games ever"
+  ],
+  "language": []
+ },
+ {
+  "id": "782cdbda-db44-4b3b-bf9b-72498a738da9",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Marquardt has tattoos all over his entire face."
+  ],
+  "language": []
+ },
+ {
+  "id": "b52d24db-039e-4644-bbea-8fa93f77fa5f",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The tower is jokingly called the banana tower."
+  ],
+  "language": []
+ },
+ {
+  "id": "5b97f85e-6281-4f06-b9f1-8f7448c2f749",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: unnatural “zabuduje je do nového domova pro rodinu”"
+  ]
+ },
+ {
+  "id": "122ee1b2-c8eb-4918-acfd-ead598d4ef20",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: The film's Czech title is exactly \"Úsvit sklizně\"."
+  ],
+  "language": []
+ },
+ {
+  "id": "d24c34b3-740a-43d3-83d0-699fa1568549",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: Deadpool is the most talkative hero in comics"
+  ],
+  "language": []
+ },
+ {
+  "id": "074e5fc4-f929-482b-84a1-173b431e2120",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: Hradní pán rozdává úkoly věrným i zrádcům."
+  ],
+  "language": []
+ },
+ {
+  "id": "8021224f-b7e9-47b6-8a45-b3420b878e37",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Most people rhyme 'Moog' with 'food'."
+  ],
+  "language": []
+ },
+ {
+  "id": "464f14fe-7ff9-42c0-8706-b55379419853",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Tread exists only to push water away"
+  ],
+  "language": []
+ },
+ {
+  "id": "8b44dbcb-1e63-4c56-a196-04ad88939764",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Donnie's girlfriend, played by Jena Malone, is called Johanna in the film.",
+   "explanation contradicts its own source_excerpt"
+  ],
+  "language": []
+ },
+ {
+  "id": "e3458491-8893-4f59-ab35-525b047f7626",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question unsupported: The scientists of Faraday station were the ones who discovered the ozone hole over Antarctica."
+  ],
+  "language": []
+ },
+ {
+  "id": "31bdfece-dda7-4bb3-9020-19e490ab07c8",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: She made radio shows alongside her work as a dentist."
+  ],
+  "language": []
+ },
+ {
+  "id": "983a9eb1-aec1-473c-9dfb-3ec58240935d",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "c1b7d837-800b-459b-bb64-53be50a6e192",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: It is established that the islands were named after the big dogs found there.",
+   "explanation contradicts its own source_excerpt"
+  ],
+  "language": []
+ },
+ {
+  "id": "bdcd541c-f1cd-46ee-bf2c-15d4b265acd0",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Italy lifted the World Cup a week after the quarter-final."
+  ],
+  "language": []
+ },
+ {
+  "id": "8590df59-f1e0-4ac9-a24c-a4a70598c3a9",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The parade was free to attend because it was registered as a demonstration."
+  ],
+  "language": []
+ },
+ {
+  "id": "802c4a36-8e7a-4d71-a6bd-d863b65af604",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question unsupported: Robert Downey Jr.'s children were the first to say 'I love you 3000'."
+  ],
+  "language": []
+ },
+ {
+  "id": "c06b43c4-67e3-42a3-999f-bc9f6aaf9d7a",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: unnatural “Do krvi sa tak dostane oveľa viac lieku, ako keby ste užili vyššiu dávku.”"
+  ]
+ },
+ {
+  "id": "fd63fe45-75b8-47f2-bf29-8039e81bb6a5",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "7aca6788-d4f3-4731-a0a7-b366128bf13f",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The film was styled to look like 1930s cinema",
+   "explanation claim unsupported: The imitation was so convincing that people still search for the full version"
+  ],
+  "language": []
+ },
+ {
+  "id": "c3e9f3a2-3ed2-47a0-9d91-196fbd712f8f",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: All the founding members left the Avengers in 1965",
+   "explanation claim contradicted: Hawkeye started out as a thief",
+   "explanation claim unsupported: It was fans who called the team by that nickname"
+  ],
+  "language": []
+ },
+ {
+  "id": "aaa4cb43-8cfb-4626-9f28-14217bdc6d67",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "8f19e3d6-b630-4482-b240-ca5dc0b8b734",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: After losing her tongue, Andersen's little mermaid remains mute forever."
+  ],
+  "language": []
+ },
+ {
+  "id": "73207f86-f73c-4c11-92ac-ba5b7c1fd2da",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "a9ff679b-a152-45aa-a9e9-d4b3841b45e1",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The drive from Budapest to Bratislava takes just under three hours."
+  ],
+  "language": []
+ },
+ {
+  "id": "3cecfff6-3a32-4134-a1f6-761bb83ca3af",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "question: unnatural “Čo v zhone vynechávali, a preto tento štart zrušili?”"
+  ]
+ },
+ {
+  "id": "d6633a3e-3934-4d89-86c4-dbd3dfea9cbe",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "655e2daf-f04f-4d9c-9568-3d1bc3a52824",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "637c305c-d66a-4c26-bc79-93b689482d23",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: neighbour “namluvil rozprávača”"
+  ]
+ },
+ {
+  "id": "69aa921c-c1e8-4db6-a662-bf763d370075",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Calcium and carbonic acid (вуглекислота) from hard water settle on the kettle walls"
+  ],
+  "language": []
+ },
+ {
+  "id": "aad61552-8882-4f38-a7c0-23f2ae1b2901",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Daft Punk are famous for always wearing robot helmets"
+  ],
+  "language": []
+ },
+ {
+  "id": "964d3ca8-9fa1-443c-9a5a-7425bccf185f",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "262e115c-2500-46fb-90b6-3bf494377588",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: unnatural “a veniec im v roku 1839 pomáhal odpočítavať dni do Vianoc”"
+  ]
+ },
+ {
+  "id": "14cc54bc-2b69-451b-b717-7cd5d36a7279",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "30e8a684-5351-434a-b105-2f7d9b928801",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: All the bison remaining in 1927 were in zoos."
+  ],
+  "language": []
+ },
+ {
+  "id": "c2bbc6c9-fd87-4c4a-8403-a9c659b1c9c1",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: At depths greater than two hundred metres in the Black Sea, practically only bacteria survive."
+  ],
+  "language": []
+ },
+ {
+  "id": "a42b5376-ddd5-43b7-8fe5-5c1acbdbb22a",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Parma ham likewise has an EU protected geographical indication (chráněné zeměpisné označení)."
+  ],
+  "language": []
+ },
+ {
+  "id": "8211e239-cda0-4b00-bb4f-c4789ad11361",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Český název filmu The Town (2010) je Město zlodějů."
+  ],
+  "language": []
+ },
+ {
+  "id": "70d41ccf-7621-439b-b146-7ec8d67ec49f",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: Without limiting the question to the films, Tony's father is the only correct maker of the round shield"
+  ],
+  "language": []
+ },
+ {
+  "id": "3ba17e6c-7d74-4193-834c-9ba73390e7c6",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The publisher (record label) changed the title."
+  ],
+  "language": []
+ },
+ {
+  "id": "5342e2fd-a9b9-4431-a2ee-b91a05189df8",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: Umakartové dosky boli lesklé."
+  ],
+  "language": []
+ },
+ {
+  "id": "3ebccec7-e847-4616-854a-a0158bf7ace2",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: unnatural “Rovnako ako jeho súrodenci sa najprv predával zle.”"
+  ]
+ },
+ {
+  "id": "8c387d00-f036-4065-b061-347c8ae3e995",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Дід посилає собачку пошукати загублену рукавичку"
+  ],
+  "language": []
+ },
+ {
+  "id": "26800cf4-8f89-4e9d-a51e-e124fb604c91",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Simon Beaufoy is co-author of a work titled exactly Vražedná pomsta (the film's full Czech title is Hunger Games: Vražedná pomsta; Vražedná pomsta alone is the novel by Suzanne Collins)."
+  ],
+  "language": []
+ },
+ {
+  "id": "cfba05ec-4f0e-482b-9c13-cf015a10c1f8",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "338e308d-c10a-42cc-bc20-997258219659",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Žinčica is actually waste from cheese production."
+  ],
+  "language": []
+ },
+ {
+  "id": "0b08bbac-e071-4ff0-af90-c54e1fbcac74",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The newer Spider-Man films returned to mechanical web-shooters."
+  ],
+  "language": []
+ },
+ {
+  "id": "e80440ed-89fc-4595-89a0-9df0bfe6a2a1",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Mobile internet did not yet exist when the Nokia 6110 came out (1997/1998)."
+  ],
+  "language": []
+ },
+ {
+  "id": "22074885-60be-4187-8b60-a51e7c5ef0e7",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Fraser wanted the sharpness of digital."
+  ],
+  "language": []
+ },
+ {
+  "id": "5526cdb5-5ac0-4f4d-9142-ca76126e73f5",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "fb83a1b9-d4bd-4616-bf76-f0acb5b12cd7",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The planes flying low over the terrace were taking off"
+  ],
+  "language": []
+ },
+ {
+  "id": "6d3d363c-5a1e-4f92-b991-d227949c368d",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "abd424ea-bb3f-45c0-9230-89e5da820120",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "023194f4-6238-49d4-a6d6-97855db69e0e",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Ведмеді живуть на кількох гектарах лісу",
+   "explanation contradicts its own source_excerpt"
+  ],
+  "language": []
+ },
+ {
+  "id": "9dab7453-cc7e-4cc5-8a59-e4831f57d38d",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Uematsu loved rock, including Elton John and Deep Purple, since early childhood (odmalička)"
+  ],
+  "language": []
+ },
+ {
+  "id": "75f76f6e-3726-49f3-9c4c-bab13b62d603",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "c16eabb7-a8f8-481f-ba4f-b60eb66bce0f",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: Wearing dummies round the neck as fashion came soon after their practical use against jaw clenching"
+  ],
+  "language": []
+ },
+ {
+  "id": "a8cbe983-d2f2-434f-bb05-cb8d3a70e14f",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The publisher found the word 'mutants' too technical.",
+   "explanation claim unsupported: The publisher thought children would not understand the word."
+  ],
+  "language": []
+ },
+ {
+  "id": "63813a60-162c-4614-a666-849ab1d39793",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "1d666f8e-96fa-4189-9fad-d7ca6423a305",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: Schapker was one of the key writers and producers of Westworld."
+  ],
+  "language": []
+ },
+ {
+  "id": "b01a1dd4-9002-4ab8-9833-4ff779f9fdf0",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The word meant free time because only people with spare time from work could spend it on discussion and learning."
+  ],
+  "language": []
+ },
+ {
+  "id": "3cd78843-3fc2-44d1-ac4a-b65c203de2e2",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Chilling is the only purpose of the ice added afterwards ('just to chill it')"
+  ],
+  "language": []
+ },
+ {
+  "id": "9d2bdf4b-f698-46c2-870b-0d6f31f84370",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: Sunrise on the Reaping has a single screenwriter (\"the screenwriter\")"
+  ],
+  "language": []
+ },
+ {
+  "id": "761118ec-9796-422c-ade7-8d66807c9a8a",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: The Slovak title of the book is 'Balada o vtákoch a hadoch'.",
+   "false premise in the question contradicted: The Hunger Games are called 'Hladové hry' in Slovak."
+  ],
+  "language": []
+ },
+ {
+  "id": "60f131c8-2e36-42f1-b376-46da5bc1a3ee",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: unnatural “odvedli miliony pracovních hodin k chovu virtuálních mazlíčků”"
+  ]
+ },
+ {
+  "id": "8d446678-67e8-4cd5-9581-bcae75b8b7cb",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Before the series, Demogorgon was a figure known only to players."
+  ],
+  "language": []
+ },
+ {
+  "id": "f78d1497-d820-4b5c-be43-3b29a42afbe8",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The name Keroppi essentially means 'Little Croaky', with a 'little' element."
+  ],
+  "language": []
+ },
+ {
+  "id": "8a6aba4d-c841-4cdf-866f-e0326f99a402",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "1b6d9b02-094f-4425-b02c-571a586a6a2a",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "249e5a8a-37e2-44ac-a87a-e3ce2339a1ff",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Patejdl was a gymnasium (secondary school) student when he co-founded Elán.",
+   "explanation claim unsupported: Elán played a big concert at Tipos aréna in Bratislava in October 2026."
+  ],
+  "language": []
+ },
+ {
+  "id": "8d979351-c21b-4590-a60b-6c4036313252",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The name is a nod to the coffee in the dessert"
+  ],
+  "language": []
+ },
+ {
+  "id": "62ca5ee9-9215-430d-8258-7fe4937a0b1d",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "e39f514d-2b66-4178-af1a-a59c1148302c",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Havel ve svém projevu citoval stejná Komenského slova."
+  ],
+  "language": []
+ },
+ {
+  "id": "5928073d-1225-45e8-877c-b822082ffc82",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The beer pipeline is several kilometres long."
+  ],
+  "language": []
+ },
+ {
+  "id": "fc5e588f-ac69-448e-85f1-22ab2ead3068",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: Plátno utkané ze lnu bylo na celý rok."
+  ],
+  "language": []
+ },
+ {
+  "id": "b27fd583-e9da-4473-a665-4eb9f3a5d7f7",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The title of the series is 'Dune: Proroctvo' (the Slovak title is actually 'Duna: Proroctvo', the original 'Dune: Prophecy')"
+  ],
+  "language": []
+ },
+ {
+  "id": "f47108b6-7da8-46b6-a589-2b18ac740b74",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The group later became free advertising for the company all over the world"
+  ],
+  "language": []
+ },
+ {
+  "id": "dc21eb60-ef91-4f59-ab64-74ca4614c263",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: While drinking the hot chocolate, Katniss forgets about everything else."
+  ],
+  "language": []
+ },
+ {
+  "id": "7c67c557-7814-4cae-950d-3fcc29a433cb",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "6ed5919d-5ef0-4e96-80cb-d4b2d699f0cb",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Zimní pneumatiky brzdí lépe než letní i na suché, studené silnici bez sněhu."
+  ],
+  "language": []
+ },
+ {
+  "id": "c3baee01-3ba2-4f76-a117-30a2ffa04979",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The Plumbob became the series logo because it had become so iconic."
+  ],
+  "language": []
+ },
+ {
+  "id": "a94baf94-95f1-47e3-a3de-9f6289307343",
+  "lang": "sk",
+  "why": "gates_v2=source_banned:product_page",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "b33a6c56-1d85-4e81-9e54-6100190b64b8",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Andy is Woody's original owner.",
+   "explanation claim unsupported: Andy himself signed Woody's boot as a small boy."
+  ],
+  "language": []
+ },
+ {
+  "id": "1cfb606a-a662-41ba-9e9a-2e661b163caf",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "02a7acee-324c-4626-9103-4ebccc09cc55",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "question: unnatural “se ve filmu Temný rytíř vystřelí z trosek”"
+  ]
+ },
+ {
+  "id": "3cfe3878-940c-4951-b0bf-959cba591e97",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The young people are called tributes because Collins conceives Katniss as a future Theseus / because of the Theseus myth."
+  ],
+  "language": []
+ },
+ {
+  "id": "a4e40b4b-f4bb-41c3-95b6-12668f6600fb",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The series in which Emily Watson leads the sisterhood is titled 'Proroctvo' (Prophecy)"
+  ],
+  "language": []
+ },
+ {
+  "id": "8fa7608c-a62c-4a7d-92e4-ba249c86b7bc",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The name lambswool is established as coming from the drink's resemblance to the wool of lambs."
+  ],
+  "language": []
+ },
+ {
+  "id": "9421733a-871a-42e7-891c-10238250e212",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "ea0d270c-0014-494e-8306-c4cbe0a7e69c",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The Fremen are named after what they value most right after water, i.e. freedom."
+  ],
+  "language": []
+ },
+ {
+  "id": "ef933c5e-34fa-455c-869d-6f15643663e0",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: Only one studio west of London was used to shoot Avengers: Doomsday, so Pinewood is the only correct answer"
+  ],
+  "language": []
+ },
+ {
+  "id": "9a709a93-9180-4626-badf-e66f8fea51f6",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The song's streams surged after the trailer came out"
+  ],
+  "language": []
+ },
+ {
+  "id": "0c6d6146-d48c-4b0e-aeee-a097a3de3c5d",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "9015deb6-51b8-43e4-83c3-20d7e0b8e1f6",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: neighbour “Jak se budí princezny”"
+  ]
+ },
+ {
+  "id": "8124f5f6-15fe-4d7b-92b6-7e2cef38c052",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "4270d719-6efb-42dc-a932-4057ddb186c1",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: After growing, the Grinch's heart is one size larger than an ordinary person's."
+  ],
+  "language": []
+ },
+ {
+  "id": "09b3d5dc-6a8d-4460-978d-5901a5c2f1e2",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: With every game, the player also bought a piece of extra computing power."
+  ],
+  "language": []
+ },
+ {
+  "id": "e157e0be-7b4f-49d8-a03d-8319663be985",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "d0bd27d5-d0f6-4adf-9bbe-7f140f3be374",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The words 'cheese' and 'kimchi' both end in the same 'ee' sound."
+  ],
+  "language": []
+ },
+ {
+  "id": "d7254bda-4197-4207-b06e-c7b5b9cf0d46",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Painters depict her with eyes on a dish because of the legend that her eyes were gouged out."
+  ],
+  "language": []
+ },
+ {
+  "id": "99f10c84-0fb2-4d40-9915-a8749a15029c",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: unnatural “Odtiaľ pochádza názov krajiny Panem a Kapitol z toho urobil celý systém vlády.”"
+  ]
+ },
+ {
+  "id": "6e32f7cc-292a-4cab-b461-43d4a8524f70",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: unnatural “zapečeného lenocha”"
+  ]
+ },
+ {
+  "id": "88a8c7ba-b81a-450d-88f8-bfe75d141150",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The song has been free to sing ever since the 2015 ruling."
+  ],
+  "language": []
+ },
+ {
+  "id": "4e0638c8-c13f-4d3a-aa3d-778e3c08c259",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "06438e95-8b84-4fe1-9e37-50f1da65b2b2",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: unnatural “švajčiarske zákony dovoľujú Matterhorn len na výrobkoch zo Švajčiarska”"
+  ]
+ },
+ {
+  "id": "febd54b5-6228-484b-8ca8-2b7692dafe9e",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question unsupported: The boots that inspired Sonic's shoes are the ones the singer wears on the cover of the album Bad",
+   "explanation claim unsupported: Ohshima took Jackson's boots from the cover of the album Bad",
+   "explanation claim contradicted: The red and white colouring of the shoes was taken from Santa Claus"
+  ],
+  "language": []
+ },
+ {
+  "id": "8cbe6848-2ae9-484e-a648-1dfb456043b7",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The title of the first prequel in Czech is 'Dům Atreidů'.",
+   "explanation claim contradicted: The following two books are titled 'Dům Harkonnenů' and 'Dům Corrinů' in Czech."
+  ],
+  "language": []
+ },
+ {
+  "id": "81e6eefe-d145-41e8-a8d2-c3d6ac77c81d",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: For years almost nobody knew Rovio's previous games"
+  ],
+  "language": []
+ },
+ {
+  "id": "766ae7ce-ec1c-4e05-aee2-db012f9909f4",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The Old Town could historically be reached practically only by bridges."
+  ],
+  "language": []
+ },
+ {
+  "id": "d4116728-1ed3-4910-80e1-c286af8e12b0",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "options claim contradicted: Žádná jiná nabízená možnost (pečení chleba, praní prádla) není také správnou odpovědí."
+  ],
+  "language": []
+ },
+ {
+  "id": "945ea6b2-f5c0-416a-b41e-e2391c5bfa56",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: 'Techno' was a new word at the time of the 1988 album."
+  ],
+  "language": []
+ },
+ {
+  "id": "2bf923ce-569f-4cad-ba10-2ac39832da7d",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: grammar “kterou na Zemi vlétne armáda”"
+  ]
+ },
+ {
+  "id": "74e1d3ec-fb28-4804-85df-b16eef601a2d",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Sinestro's ring is yellow because later comics made yellow the colour of fear"
+  ],
+  "language": []
+ },
+ {
+  "id": "98757607-54c7-4c7b-bc94-e6fd32ecd62c",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "5587fd17-b62b-423f-8e40-81e732268054",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "6ccbfa09-f540-4b55-ac7d-2e80f0da3c1f",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "5712de3e-dd8e-47a8-bff4-8aa569016e08",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: unnatural “novoroční přípitek v Česku vlastně připíjí”"
+  ]
+ },
+ {
+  "id": "415a4d0b-f197-44b4-baf6-695b116895f9",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "question: grammar “Appalačské pohorie”",
+   "answer: grammar “Appalačské pohorie”",
+   "options: grammar “Appalačské pohorie”",
+   "explanation: grammar “Appalačia”"
+  ]
+ },
+ {
+  "id": "ef2f967f-ad7e-4310-9f31-d895e9721766",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question unsupported: The flowers Purkyně specifically described were red poppies (vlčí máky)"
+  ],
+  "language": []
+ },
+ {
+  "id": "85cb21b3-960b-4ac6-a7b4-19619c25ac8d",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: The head of Bloomsbury gave the first chapter of Harry Potter to a reader (as opposed to several opening chapters)."
+  ],
+  "language": []
+ },
+ {
+  "id": "18edd825-bef5-4298-8274-9acfe58f35bc",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Only films, and not the comics, gave Spider-Man webs that came out of his body."
+  ],
+  "language": []
+ },
+ {
+  "id": "8bfc7571-16cc-4459-9534-8c5797ebfa08",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: While recording, Jack Black reportedly hopped around the studio like a panda for energy."
+  ],
+  "language": []
+ },
+ {
+  "id": "19d57c04-7539-45fc-ad10-32725b7633e0",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The costume-test photos circulate today as a meme.",
+   "explanation claim contradicted: The animated film's title is \"Teen Titans Go! do kín\"."
+  ],
+  "language": []
+ },
+ {
+  "id": "d5e4ed04-23cf-4cdb-b1ab-b72ff3796197",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The princess refuses everything that anyone offers her.",
+   "explanation claim unsupported: The singing flower erodes her pride more than anything else does."
+  ],
+  "language": []
+ },
+ {
+  "id": "43b697b2-35b2-49c4-90ac-27d4db105a80",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: Většina maturantů si šerpu schová na památku."
+  ],
+  "language": []
+ },
+ {
+  "id": "2839a87a-75bb-4a84-ad0e-10a06163f800",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The trophy was lying under a hedge when Pickles found it."
+  ],
+  "language": []
+ },
+ {
+  "id": "e2906ae3-64f8-4b29-b14c-d4351477a120",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The series in which Williams plays Tula is titled Proroctvo (Prophecy)."
+  ],
+  "language": []
+ },
+ {
+  "id": "f37eda39-d22c-459d-82e1-fd1601ceef69",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "a42c17b0-385d-4c36-a42a-38377a000051",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "c0a45fd3-44fd-43b9-81f3-d214b54b9924",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: grammar “čtvrťdolarovkami”"
+  ]
+ },
+ {
+  "id": "dc169b7f-59e6-4038-8a37-6e60984d1774",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: The puppet Bajaja was made twenty years before the film with Ivan Palúch."
+  ],
+  "language": []
+ },
+ {
+  "id": "9fea7efc-249e-479d-871f-4077f9421164",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: unnatural “Po naskenovaní sám vyplní IBAN”"
+  ]
+ },
+ {
+  "id": "9e0e4adc-a56f-43a7-be5e-38ad8cf71356",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: unnatural “na ktorý svah sa človek rozhodne vojsť”"
+  ]
+ },
+ {
+  "id": "4c84721b-5ad8-4d2c-96a2-6533c3abec29",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: unnatural “Po návratu do Londýna začali s přáteli pořádat”"
+  ]
+ },
+ {
+  "id": "3bfeebb1-d4e3-43f1-8b24-331c7c5cf65b",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Úředník Mráček jde vodníkům po krku (usiluje o jejich zničení nebo jim chce uškodit)."
+  ],
+  "language": []
+ },
+ {
+  "id": "5da5d58c-3e19-479d-9586-f372fb9aa519",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "question: unnatural “o šachové geniálce”"
+  ]
+ },
+ {
+  "id": "55a05378-36e0-4205-bc07-e6ca0b4da9a5",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The name arose because cafés along the route learned that homesick backpackers would order banana pancakes every morning."
+  ],
+  "language": []
+ },
+ {
+  "id": "37ba3ac3-5d66-4c8a-a5ff-2cacaf9c37c9",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Nast gave Santa his full beard and belly."
+  ],
+  "language": []
+ },
+ {
+  "id": "8a26c7f8-0661-4a1f-9237-5535b091e544",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "b19b4ac3-0358-4b71-8ca7-46b038a82416",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: Spike Jonze made 'Being John Malkovich' later than the Praise You video"
+  ],
+  "language": []
+ },
+ {
+  "id": "52103700-e870-42db-97df-b8c3ad4ef7d2",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: The Underworld track with the repeated drink chant is titled \"Born Slippy\"."
+  ],
+  "language": []
+ },
+ {
+  "id": "206f86a7-91df-4343-baf4-0f377e08bcdc",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: unnatural “Hermioně voní posekanou trávou a novým pergamenem, pak zčervená a dál nemluví”"
+  ]
+ },
+ {
+  "id": "4faee5d2-f40b-4883-940e-654b4ab5f105",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "f60e4849-0423-4598-aa5b-86c1b201d22c",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: The film's Oscar was awarded for its glowing black hole"
+  ],
+  "language": []
+ },
+ {
+  "id": "814030df-9a45-49fe-8711-8ec70c25b712",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: It was in 1995 that the eggs were shown not to be from Protoceratops."
+  ],
+  "language": []
+ },
+ {
+  "id": "f1a944e1-bc61-4a66-b14a-02a5d83c9b98",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "69ea6183-06e1-4922-a733-b543716f8639",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: In Gibraltar (locally, \"тут\") these macaques are called magots."
+  ],
+  "language": []
+ },
+ {
+  "id": "3cd57ae5-ad18-47a0-8893-fab0e4f321f8",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "363650ba-6b0e-4a17-a9cd-22c433733df4",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: neighbour “relikvií smrti”"
+  ]
+ },
+ {
+  "id": "3b1b396c-00ec-488c-82e6-86b407e6936f",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: Newspaper editors borrowed the word for time limits from the prison-camp deadline"
+  ],
+  "language": []
+ },
+ {
+  "id": "2e07a0da-244b-4251-be7b-cf2181a15cf8",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: It is an established fact that the sailors who named Rio de Janeiro mistook something for a river.",
+   "explanation claim contradicted: The sailors took the narrow entrance of Guanabara Bay for the mouth of a large river (stated as fact).",
+   "explanation claim unsupported: The city of Rio de Janeiro has no big river."
+  ],
+  "language": []
+ },
+ {
+  "id": "01a8f362-99a9-4430-8592-4a73e043c8d9",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "answer claim contradicted: The trilogy is called «П'ятдесят відтінків сірого» (Fifty Shades of Grey)",
+   "correct answer is wrong"
+  ],
+  "language": []
+ },
+ {
+  "id": "58194b2f-5281-4c11-b0fb-7e94cc59cc25",
+  "lang": "cs",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: grammar “Rychlé luštění tajenky tak byla vlastně přijímací zkouška”"
+  ]
+ },
+ {
+  "id": "d37ba14f-58f0-47ba-888d-7cefa74873bb",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "cbdc3ff2-6b83-4aa9-9ea3-2f297332a292",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Shawarma sales reportedly jumped in Los Angeles on the weekend of the premiere and shoot ('that weekend')."
+  ],
+  "language": []
+ },
+ {
+  "id": "7d3b8d81-9bc4-4a6b-ac0f-d872a786357f",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Dune: Part Three returned to Origo Studios ('there') to start filming."
+  ],
+  "language": []
+ },
+ {
+  "id": "3418d981-e5d5-437e-91b7-0b852c246fc4",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "5ff4f72a-8402-4561-bb7e-f90882180515",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: According to the legend, the duo's music was supposed to come from the underwater realm."
+  ],
+  "language": []
+ },
+ {
+  "id": "192e9257-2244-4f3a-a1a2-10adb4cb4ceb",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "584f194f-474a-47ad-b2e9-01efb5c215dd",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Akira Ifukube himself dragged the glove down the strings.",
+   "explanation claim unsupported: Godzilla's roar became the most recognisable monster sound in film."
+  ],
+  "language": []
+ },
+ {
+  "id": "5914ad4b-7776-4077-81ab-ea20f2453291",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "87c9e27a-8803-45c1-9569-deac95ef1e89",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Той, хто помилився найбільше, лише ризикує вилетіти, а не вибуває"
+  ],
+  "language": []
+ },
+ {
+  "id": "56573df8-8c9c-4fdf-9edf-db5cf2e50fff",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: In the series Dune: Prophecy, nobody has a computer or a robot",
+   "explanation claim contradicted: The series is set shortly after the great war against the machines"
+  ],
+  "language": []
+ },
+ {
+  "id": "1faf25b6-1fd8-49dd-88c2-1f24f6cf5f44",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Поїздка на африканське сафарі передувала оздобленню будинку звірами й була однією з його причин («їздив на сафарі, тож прикрасив»)"
+  ],
+  "language": []
+ },
+ {
+  "id": "d64dd39a-1a04-486b-85bd-babc5e248d68",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: Foreigners take whole months to learn to pronounce Ř."
+  ],
+  "language": []
+ },
+ {
+  "id": "b6a153cc-3746-4c30-81ff-81c1d0b88cbf",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: unnatural “chcel film draho vyzerajúci, no lacný”"
+  ]
+ },
+ {
+  "id": "4049ccc0-e93a-41f0-916c-e4b2554d4a7c",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "2a1254c6-3930-4f37-86fd-96e85e25279b",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: The Slovak name of King's Landing from Game of Thrones is 'Kráľovo pristátie'",
+   "explanation claim contradicted: The place called 'Kráľovo pristátie' in Slovak is Dubrovnik (the name is correct Slovak usage)"
+  ],
+  "language": []
+ },
+ {
+  "id": "8ec78a0e-e50b-4566-b34e-45f826f2974b",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "576bd484-4f1d-42cf-985b-a296f948419f",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The word is spelled out in the chorus of Franklin's version"
+  ],
+  "language": []
+ },
+ {
+  "id": "489908fc-d56d-443d-85d8-eb3a7b6b8910",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Swifts do not land until they are at the nest.",
+   "explanation claim contradicted: You will never see swifts on the ground."
+  ],
+  "language": []
+ },
+ {
+  "id": "eb664154-9996-41ce-a752-e5bd92a6b42c",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "question: grammar “obpletali”"
+  ]
+ },
+ {
+  "id": "412730b0-583b-4372-b4a2-297b75a61ca6",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "ecbd1091-da62-40c3-a2bb-ef6aaaa6bf07",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: unnatural “Každá správa a každý hovor sa čítajú nahlas”"
+  ]
+ },
+ {
+  "id": "26817199-665d-4ea0-bf9a-a5bd5373ed34",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Mario Bros. was Mario's next game after Donkey Kong"
+  ],
+  "language": []
+ },
+ {
+  "id": "e3998388-1ca7-4aa0-b86c-653f9fa816a2",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: Because opposite faces sum to 21, high and low numbers are spread over the whole die.",
+   "explanation claim contradicted: Because of this numbering, no side of the die is favoured."
+  ],
+  "language": []
+ },
+ {
+  "id": "841d775e-6167-47f0-881e-903bef821c47",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: There are no nails in the cathedral (present tense: 'в ньому немає')"
+  ],
+  "language": []
+ },
+ {
+  "id": "b6ef1b7d-651f-43c2-a948-25ffbd02d521",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "question: unnatural “volá Vianoce podľa starého slova Kračún”",
+   "explanation: unnatural “Starí Slovania vraj tak slávili zimný slnovrat”"
+  ]
+ },
+ {
+  "id": "e7a3a10e-3171-4164-b5e6-60e66d79d75c",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: The liquid in the vessel was cognac (stated as certain; sources say only likely or probably)"
+  ],
+  "language": []
+ },
+ {
+  "id": "91e2edf1-62cd-424a-9814-caf65b1186b3",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The exact Czech title of the film is \"Úsvit sklizně\""
+  ],
+  "language": []
+ },
+ {
+  "id": "816b7577-eaba-49e9-b682-b06046b343a5",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Owen does not grow grain or vegetables on his farm"
+  ],
+  "language": []
+ },
+ {
+  "id": "4e36d1ed-086c-4eda-96eb-6e909ef0b975",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "83c5f3d4-46d7-4d8d-9406-b0fc7bdd8d9a",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "f14e17ea-5c5c-4b2c-b477-039ece95f603",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "73af552d-52ad-42bb-817e-792cd801fc17",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The Bay of Fundy's tidal range averages about 16 metres."
+  ],
+  "language": []
+ },
+ {
+  "id": "4d9d28a5-762a-4117-a197-1118623bbbde",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Outside cinemas, Woody is voiced by Jim Hanks (stated without qualification)"
+  ],
+  "language": []
+ },
+ {
+  "id": "99be4071-67ea-46bc-b821-7f8f698f63f7",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "b077b334-c9d5-42c8-bd32-755ac1cf195f",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "7b1bf5d3-82a2-4ad1-bd73-96e7d1c1d4e7",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: Šafránková má o Vánocích v televizi dvě velké pohádkové role, Popelku a Marušku ze Sůl nad zlato."
+  ],
+  "language": []
+ },
+ {
+  "id": "66c23dfb-f18d-4871-9d05-1bfa8dcf8822",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "4462e4c4-3fab-4928-bce8-a18471b5b576",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "83d1d824-601f-4979-ba18-85d4e55be6b3",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: The animated film is titled Super Mario Bros."
+  ],
+  "language": []
+ },
+ {
+  "id": "df469058-3d35-43e2-94f1-bc1a64f5e25a",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question unsupported: Britain was the first European country to make Detroit techno a sensation."
+  ],
+  "language": []
+ },
+ {
+  "id": "6e47f5a7-fd8c-4fad-a8b8-508f57942db2",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The Snitch opened at the touch of Harry's lips."
+  ],
+  "language": []
+ },
+ {
+  "id": "4fd4c98d-34c3-479f-b6ee-8170d452fd8a",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question unsupported: Planes passed over the terrace every few minutes",
+   "explanation claim unsupported: Both landing and departing jets thundered over the terrace"
+  ],
+  "language": []
+ },
+ {
+  "id": "558d4be7-9726-4c0a-89b0-3091f0430063",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The Greenwich time ball has dropped at 1 pm every day since 1833, up to the present"
+  ],
+  "language": []
+ },
+ {
+  "id": "855337a6-a80e-4aaa-a1fa-00d47b34513c",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "explanation: unnatural “a Théseus sa vtedy prihlásil dobrovoľne”"
+  ]
+ },
+ {
+  "id": "31bc1efb-b6d3-465b-ba2c-d6501dd195a8",
+  "lang": "en",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: The crypto buyers thought they had bought the right to make films from the book"
+  ],
+  "language": []
+ },
+ {
+  "id": "5ff1e733-6fe6-4b0f-bd4b-5936f786d49e",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim unsupported: In 1403 Kutná Hora was one of the richest cities in Europe."
+  ],
+  "language": []
+ },
+ {
+  "id": "af2bcd52-8ab8-4343-ae56-ee9e85c8f385",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: Tri koruny, miesto vzletu, je pohorie",
+   "explanation claim contradicted: Tri koruny sú pohorie"
+  ],
+  "language": []
+ },
+ {
+  "id": "8d042cea-dfb6-4a0c-8fe3-5ba97b653f27",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": false,
+  "findings": [
+   "explanation claim contradicted: Prehnuté čadičové stĺpy, aké sú na Šomoške, sú v Európe unikát (nikde inde v Európe nie sú)."
+  ],
+  "language": []
+ },
+ {
+  "id": "cb4b65a8-db57-417a-b498-a0388c2da4fd",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "0aa9ea41-ce6a-4f70-a208-fd5502067e04",
+  "lang": "sk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "90ae9743-f8f0-4e61-bbac-44d95ae84b73",
+  "lang": "sk",
+  "why": "gates_v2=language_fail",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": [
+   "question: grammar “mliečne biele”"
+  ]
+ },
+ {
+  "id": "0c40b8ea-21d3-465b-82dd-06006fecf369",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "80e75c77-4033-4701-9a8e-b5ab6e1b7d21",
+  "lang": "en",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "7d6eeb51-1ab1-4662-906a-db3a870e87c9",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_fail",
+  "in_question_or_answer": true,
+  "findings": [
+   "false premise in the question contradicted: The Czech title of the films is exactly 'Síla vzdoru'.",
+   "false premise in the question unsupported: The housing estate was used as the Capitol in more than one Mockingjay film (plural 've filmech')."
+  ],
+  "language": []
+ },
+ {
+  "id": "82a04627-0a08-4ce4-b123-9a494feb8f21",
+  "lang": "cs",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ },
+ {
+  "id": "424baa66-466f-4b49-9643-067e10005c64",
+  "lang": "uk",
+  "why": "gates_v2=factcheck_hold",
+  "in_question_or_answer": false,
+  "findings": [],
+  "language": []
+ }
+]

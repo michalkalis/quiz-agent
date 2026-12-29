@@ -1,0 +1,53 @@
+[
+ {
+  "id": "029bfdb2-12f0-5307-a814-9a1e416b4d96",
+  "question": "Which Elvis Presley hit has this melody?",
+  "type": "audio",
+  "media_url": "/api/v1/sounds/clip-16.mp3",
+  "correct_answer": "Love Me Tender",
+  "possible_answers": null,
+  "topic": "Music",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "The original song was called Aura Lea. Elvis's version of 1956 got new words.",
+  "source_url": "https://en.wikipedia.org/wiki/Love_Me_Tender_(song)",
+  "language": "en",
+  "tags": [
+   "sound"
+  ]
+ },
+ {
+  "id": "4873777d-de8f-565d-9934-df60e2cd696e",
+  "question": "Which Maroon 5 hit was made from this piece?",
+  "type": "audio",
+  "media_url": "/api/v1/sounds/clip-17.mp3",
+  "correct_answer": "Memories",
+  "possible_answers": null,
+  "topic": "Music",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "The piece is Pachelbel's Canon.",
+  "source_url": "https://en.wikipedia.org/wiki/Memories_(Maroon_5_song)",
+  "language": "en",
+  "tags": [
+   "sound"
+  ]
+ },
+ {
+  "id": "bb281261-d33f-51f1-9cf6-2f1f0c657f33",
+  "question": "When do people sing this song?",
+  "type": "audio",
+  "media_url": "/api/v1/sounds/clip-18.mp3",
+  "correct_answer": "At a birthday",
+  "possible_answers": null,
+  "topic": "Music",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "It is Happy Birthday to You, moved from a major key to a minor one.",
+  "source_url": "https://en.wikipedia.org/wiki/Happy_Birthday_to_You",
+  "language": "en",
+  "tags": [
+   "sound"
+  ]
+ }
+]

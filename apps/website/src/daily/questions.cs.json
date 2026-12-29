@@ -1,0 +1,2280 @@
+[
+ [
+  {
+   "id": "1138340c-c675-4dc9-91b2-2e746b30b83e",
+   "cat": "history",
+   "q": "Co podle pověsti udělali ve Velvarech s vejci, než je poslali na stavbu Karlova mostu?",
+   "options": [
+    "Naložili je do octa",
+    "Rozklepli je do sudu",
+    "Uvařili je natvrdo"
+   ],
+   "answer": 2,
+   "story": "Vejce se podle pověsti měla přidávat do malty. Velvarští je uvařili natvrdo, aby se cestou do Prahy nerozbila.",
+   "source": "https://www.praha1.cz/vajickobrani-jiz-po-sedme-pripomnelo-legendu-o-velvarskych-vejcich-natvrdo/"
+  },
+  {
+   "id": "ae2dfe8d-de82-4177-b589-04a7ff1144bd",
+   "cat": "movies-music",
+   "q": "Komu se Rusalka ve slavné árii z Dvořákovy opery svěřuje s láskou k princi?",
+   "options": [
+    "Měsíci",
+    "Větru",
+    "Vodníkovi"
+   ],
+   "answer": 0,
+   "story": "Árie začíná slovy „Měsíčku na nebi hlubokém“ a Rusalka v ní měsíc prosí, aby princi řekl, kdo na něj čeká.",
+   "source": "https://en.wikipedia.org/wiki/Rusalka_(opera)"
+  },
+  {
+   "id": "e1e6270d-d6a9-4291-b2ae-60ef30614803",
+   "cat": "sports",
+   "q": "Kterým českým slovem se Petra Kvitová na kurtu hlasitě povzbuzovala?",
+   "options": [
+    "Hurá",
+    "Pojď",
+    "Bezva"
+   ],
+   "answer": 1,
+   "story": "Hlasité „Pojď!“ po vyhraném míči patřilo k jejím zápasům a znali ho i fanoušci v zahraničí.",
+   "source": "https://vietnamnews.vn/sports/717290/little-ball-boy-saves-the-day-for-fan-craving-kvitova.html"
+  },
+  {
+   "id": "32b78a69-7cbf-456f-959a-4fd48b8abe56",
+   "cat": "food-everyday",
+   "q": "Co se dává do falešné dršťkové polévky místo dršťek?",
+   "options": [
+    "Květák",
+    "Hlíva ústřičná",
+    "Lilek"
+   ],
+   "answer": 1,
+   "story": "Hlíva nakrájená na nudličky připomíná dršťky vzhledem i tím, jak se kouše. Polévka se koření podobně jako ta pravá, třeba paprikou a majoránkou.",
+   "source": "https://cs.wikipedia.org/wiki/Dr%C5%A1%C5%A5kov%C3%A1_pol%C3%A9vka"
+  },
+  {
+   "id": "50256832-e989-4307-85ac-a91d9db28415",
+   "cat": "entertainment",
+   "q": "Jaké pití nese Červená karkulka nemocné babičce v pohádce bratří Grimmů?",
+   "options": [
+    "Bylinkový čaj",
+    "Víno",
+    "Mléko"
+   ],
+   "answer": 1,
+   "story": "Maminka dala Karkulce pro babičku kus koláče a láhev vína. Babička byla nemocná a slabá a mělo ji to posilnit.",
+   "source": "https://sites.pitt.edu/~dash/grimm026.html"
+  }
+ ],
+ [
+  {
+   "id": "ef9dfb99-8e5e-4f1a-b1f3-63948ae336af",
+   "cat": "movies-music",
+   "q": "Ve které mezinárodní pěvecké soutěži reprezentovala Česko rocková kapela Kabát?",
+   "options": [
+    "Bratislavská lyra",
+    "Eurovize",
+    "Intervize"
+   ],
+   "answer": 1,
+   "story": "Kabát tam v roce 2007 zahrál písničku Malá dáma a dostal za ni jediný bod.",
+   "source": "https://en.wikipedia.org/wiki/Czech_Republic_in_the_Eurovision_Song_Contest_2007"
+  },
+  {
+   "id": "1220bd96-c1eb-4299-994a-2124041cb3fa",
+   "cat": "history",
+   "q": "Co měla Škoda 120 vpředu pod kapotou?",
+   "options": [
+    "Palivovou nádrž",
+    "Kufr",
+    "Převodovku"
+   ],
+   "answer": 1,
+   "story": "Stodvacítka měla motor vzadu, a tak se zavazadla dávala dopředu pod kapotu.",
+   "source": "https://cs.wikipedia.org/wiki/Škoda_742"
+  },
+  {
+   "id": "850643ec-d7cf-46a8-bd6f-07efa6178728",
+   "cat": "sports",
+   "q": "Jakou barvu má olympijský kruh uprostřed horní řady?",
+   "options": [
+    "Černou",
+    "Červenou",
+    "Zelenou"
+   ],
+   "answer": 0,
+   "story": "Nahoře jsou zleva modrý, černý a červený kruh, dole žlutý a zelený.",
+   "source": "https://en.wikipedia.org/wiki/Olympic_symbols"
+  },
+  {
+   "id": "aa58b3ad-c7d0-4bc6-85fc-bfd36c66f20a",
+   "cat": "science-nature",
+   "q": "Co polykají slepice, aby i bez zubů rozdrtily tvrdé zrní?",
+   "options": [
+    "Kamínky",
+    "Brouky",
+    "Skořápky ořechů"
+   ],
+   "answer": 0,
+   "story": "Kamínky zůstávají ve svalnatém žaludku a pomáhají tam zrní rozemlít.",
+   "source": "https://en.wikipedia.org/wiki/Gizzard"
+  },
+  {
+   "id": "97720175-fbd7-43c5-aeac-7ded82d5ca54",
+   "cat": "food-everyday",
+   "q": "Které zvíře je na klasické školní gumě značky Koh-i-noor?",
+   "options": [
+    "Medvěd",
+    "Slon",
+    "Lev"
+   ],
+   "answer": 1,
+   "story": "Guma se slonem patří ke klasickým výrobkům značky Koh-i-noor z Českých Budějovic.",
+   "source": "https://www.rohlik.cz/1482670-koh-i-noor-rubber-eraser"
+  }
+ ],
+ [
+  {
+   "id": "49829fc9-64d3-4c62-bee7-017bd588d096",
+   "cat": "movies-music",
+   "q": "Co podle písničky z pohádky Princové jsou na draka všechny smutky zahání?",
+   "options": [
+    "Zpívání",
+    "Spaní",
+    "Dělání"
+   ],
+   "answer": 2,
+   "story": "V písničce se zpívá: „Dělání, dělání, všechny smutky zahání.“ Napsali ji Zdeněk Svěrák a Jaroslav Uhlíř.",
+   "source": "https://www.novinky.cz/kultura/clanek/sverak-a-uhlir-pisnicka-neni-nutno-je-nasi-hymnou-278165"
+  },
+  {
+   "id": "4ad9770b-42fc-412b-a152-30ad093a073e",
+   "cat": "history",
+   "q": "Které kousky oblečení babičky nejčastěji spravovaly na dřevěném hříbku?",
+   "options": [
+    "Ponožky",
+    "Čepice",
+    "Zástěry"
+   ],
+   "answer": 0,
+   "story": "Děravá ponožka se natáhla na klobouk hříbku, látka se napnula a díra se dala pohodlně zaštopovat.",
+   "source": "https://en.wikipedia.org/wiki/Darning_mushroom"
+  },
+  {
+   "id": "ffad2267-cab7-43b2-8924-0c36a7938690",
+   "cat": "sports",
+   "q": "Které znaménko nad písmenem se jmenuje stejně jako vodák, který sedí v kánoi vpředu?",
+   "options": [
+    "Čárka",
+    "Kroužek",
+    "Háček"
+   ],
+   "answer": 2,
+   "story": "Vpředu v kánoi sedí háček a vzadu zadák, který loď hlavně řídí.",
+   "source": "https://cs.wiktionary.org/wiki/háček"
+  },
+  {
+   "id": "203dd726-6178-49be-8291-87f1c23878dd",
+   "cat": "entertainment",
+   "q": "Co nosí na hlavě bohatý pán, který je maskotem hry Monopoly?",
+   "options": [
+    "Korunu",
+    "Cylindr",
+    "Buřinku"
+   ],
+   "answer": 1,
+   "story": "Pan Monopoly nosí černý cylindr. Spousta lidí si ho pamatuje i s monoklem, ten ale k jeho podobě nepatří.",
+   "source": "https://en.wikipedia.org/wiki/Mr._Monopoly"
+  },
+  {
+   "id": "d37a8dd8-8bbc-45ca-8ba0-c4325f039616",
+   "cat": "science-nature",
+   "q": "Jakého pohlaví je hlemýžď zahradní?",
+   "options": [
+    "Samčího",
+    "Obojího",
+    "Samičího"
+   ],
+   "answer": 1,
+   "story": "Každý hlemýžď je hermafrodit, má tedy samčí i samičí pohlavní orgány. Po páření proto můžou naklást vajíčka oba.",
+   "source": "https://cs.wikipedia.org/wiki/Hlem%C3%BD%C5%BE%C4%8F_zahradn%C3%AD"
+  }
+ ],
+ [
+  {
+   "id": "80f0c186-7a02-478f-9892-127db02d4119",
+   "cat": "movies-music",
+   "q": "Co nečekaně naroste princezně Bosaně ve filmové pohádce Tři veteráni?",
+   "options": [
+    "Nos",
+    "Uši",
+    "Rohy"
+   ],
+   "answer": 0,
+   "story": "Princezna připravila veterány o kouzelné dary a obrovský nos byl jejich odplatou.",
+   "source": "https://cnn.iprima.cz/tri-veterani-film-po-smrti-wericha-a-brdecky-osirel-zachranil-ho-sverak-a-herecka-esa-504550"
+  },
+  {
+   "id": "27d0d48f-6b2e-475b-ba1a-0146842d27ab",
+   "cat": "sports",
+   "q": "Co si lidé na bowlingu běžně půjčují, i když to před nimi měl na sobě někdo cizí?",
+   "options": [
+    "Boty",
+    "Kalhoty",
+    "Rukavice"
+   ],
+   "answer": 0,
+   "story": "Bowlingové boty mají hladkou podrážku, aby se hráč mohl při odhodu sklouznout.",
+   "source": "https://en.wikipedia.org/wiki/Bowling_shoe"
+  },
+  {
+   "id": "22fcd241-6c2b-49f7-b3fc-ef5a42988dd5",
+   "cat": "history",
+   "q": "Kde se ve starých vlacích nesmělo chodit na záchod?",
+   "options": [
+    "Ve stanici",
+    "V tunelu",
+    "V zatáčce"
+   ],
+   "answer": 0,
+   "story": "Záchod ve starých vagonech ústil rovnou na koleje. Kdyby ho lidé používali při stání, všechno by zůstalo ležet přímo u nástupiště.",
+   "source": "https://en.wikipedia.org/wiki/Passenger_train_toilet"
+  },
+  {
+   "id": "38db0522-73b4-40ca-9536-821ee733ff7b",
+   "cat": "science-nature",
+   "q": "Podle čeho dostal jméno fén na vlasy?",
+   "options": [
+    "Podle teplého větru",
+    "Podle německého města",
+    "Podle svého vynálezce"
+   ],
+   "answer": 0,
+   "story": "Fén je teplý a suchý vítr, který vane z hor dolů do údolí, například v Alpách.",
+   "source": "https://de.wikipedia.org/wiki/Haartrockner"
+  },
+  {
+   "id": "216a147e-6ed0-4d93-b357-f2e86a333c6f",
+   "cat": "entertainment",
+   "q": "Na čem sedí Mr. Bean, když řídí svoje auto ze střechy?",
+   "options": [
+    "Na kole",
+    "Na žebříku",
+    "Na křesle"
+   ],
+   "answer": 2,
+   "story": "Mr. Bean si koupil nové křeslo, a protože se mu s ostatním nákupem nevešlo do auta, přivázal ho na střechu a řídil odtamtud.",
+   "source": "https://en.wikipedia.org/wiki/Do-It-Yourself_Mr._Bean"
+  }
+ ],
+ [
+  {
+   "id": "a1b47111-77a2-4233-a05b-08c10cdd4381",
+   "cat": "sports",
+   "q": "Která dvě zvířata najdete mezi nářadím v tělocvičně?",
+   "options": [
+    "Koza a kůň",
+    "Beran a osel",
+    "Kráva a tele"
+   ],
+   "answer": 0,
+   "story": "Přes kozu se v tělocviku skáče třeba roznožkou a na koni s madly cvičí gymnasté.",
+   "source": "https://cs.wiktionary.org/wiki/koza"
+  },
+  {
+   "id": "4cae37bc-94a9-402e-9a98-301cef08ac83",
+   "cat": "movies-music",
+   "q": "Který večer v roce si lidé u televize nedovedli představit bez Vladimíra Menšíka?",
+   "options": [
+    "Štědrý večer",
+    "Silvestr",
+    "Velikonoční neděli"
+   ],
+   "answer": 1,
+   "story": "Vladimír Menšík provázel silvestrovskými pořady Československé televize a bavil v nich diváky svým vyprávěním.",
+   "source": "https://cs.wikipedia.org/wiki/Vladim%C3%ADr_Men%C5%A1%C3%ADk"
+  },
+  {
+   "id": "6555bd9b-964e-45c9-b3cf-2c0624d1106c",
+   "cat": "history",
+   "q": "Který předmět z koupelny vám pomůže přečíst zápisky Leonarda da Vinci?",
+   "options": [
+    "Hřeben",
+    "Ručník",
+    "Zrcadlo"
+   ],
+   "answer": 2,
+   "story": "Leonardo psal většinu svých poznámek zrcadlově, zprava doleva. V zrcadle se písmo otočí do běžného směru.",
+   "source": "https://en.wikipedia.org/wiki/Mirror_writing"
+  },
+  {
+   "id": "2847f047-bca1-44a5-b4cb-4301d340561b",
+   "cat": "food-everyday",
+   "q": "Která slavná česká stavba je vyražená na pětikoruně?",
+   "options": [
+    "Petřínská rozhledna",
+    "Pražský hrad",
+    "Karlův most"
+   ],
+   "answer": 2,
+   "story": "Na jedné straně pětikoruny je Karlův most, na druhé český lev.",
+   "source": "https://www.cnb.cz/cs/bankovky-a-mince/mince/5-kc/"
+  },
+  {
+   "id": "431b376a-5327-49a1-b96a-62037017c8b5",
+   "cat": "entertainment",
+   "q": "Kvůli kterému zvířeti má cirkusová manéž tvar kruhu?",
+   "options": [
+    "Kvůli medvědovi",
+    "Kvůli slonovi",
+    "Kvůli koni"
+   ],
+   "answer": 2,
+   "story": "Když kůň běží dokola, jezdec na jeho hřbetě líp drží rovnováhu a může předvádět akrobatické kousky.",
+   "source": "https://vam.ac.uk/articles/the-story-of-circus"
+  }
+ ],
+ [
+  {
+   "id": "eac594f1-5f8c-49de-83e9-964b23182c0e",
+   "cat": "movies-music",
+   "q": "Kterým kouskem oblečení mávají tanečnice při kankánu?",
+   "options": [
+    "Šátkem",
+    "Sukní",
+    "Kloboukem"
+   ],
+   "answer": 1,
+   "story": "Tanečnice si sukně zvedají, víří jimi a k tomu vysoko vyhazují nohy.",
+   "source": "https://en.wikipedia.org/wiki/Cancan"
+  },
+  {
+   "id": "9054457a-1856-4180-8f52-86bea8f7706b",
+   "cat": "sports",
+   "q": "V kterou denní dobu se u nás lidé dívali na živý přenos finále z Nagana?",
+   "options": [
+    "V poledne",
+    "Pozdě večer",
+    "Brzy ráno"
+   ],
+   "answer": 2,
+   "story": "V Japonsku je v zimě o osm hodin víc než u nás. Finále se tam hrálo odpoledne, a tak Češi vstávali k televizi brzy ráno.",
+   "source": "https://tn.nova.cz/sport/clanek/89422-nagano-deset-let-zlateho-triumfu"
+  },
+  {
+   "id": "942826cd-e997-4b20-8253-eb8984253e2f",
+   "cat": "history",
+   "q": "Co měl Václav Havel nápadně krátké při své první prezidentské inauguraci?",
+   "options": [
+    "Kalhoty",
+    "Kravatu",
+    "Rukávy"
+   ],
+   "answer": 0,
+   "story": "Na záběrech z prosince 1989 má Havel nohavice viditelně nad botami. O jeho krátkých kalhotách se pak hodně vtipkovalo.",
+   "source": "https://cnn.iprima.cz/inauguracni-preslapy-klause-zradilo-pero-zemanovi-odesli-hoste-a-havel-branil-sve-nohavice-207141"
+  },
+  {
+   "id": "f32c46c3-7b36-4a57-b95a-f10daba9226d",
+   "cat": "entertainment",
+   "q": "Jaké zvíře byl Gaston, který při povodni uplaval z pražské zoo až do Německa?",
+   "options": [
+    "Tučňák",
+    "Lachtan",
+    "Vydra"
+   ],
+   "answer": 1,
+   "story": "Lachtan Gaston se při povodni v roce 2002 dostal ze zoo do Vltavy a po Labi doplaval až do Německa.",
+   "source": "https://cs.wikipedia.org/wiki/Gaston_(lachtan)"
+  },
+  {
+   "id": "4678cd73-d472-453f-930c-4e9361cd5636",
+   "cat": "geography-world",
+   "q": "Ze kterého amerického státu startovali astronauti na Měsíc?",
+   "options": [
+    "Texas",
+    "Kalifornie",
+    "Florida"
+   ],
+   "answer": 2,
+   "story": "Rakety programu Apollo letěly k Měsíci z Kennedyho vesmírného střediska na Floridě. Slavný Houston leží v Texasu a odtamtud se lety řídily.",
+   "source": "https://en.wikipedia.org/wiki/Kennedy_Space_Center"
+  }
+ ],
+ [
+  {
+   "id": "835cbd6c-9b83-40dd-bc22-df9872ae98e5",
+   "cat": "history",
+   "q": "Podle které části těla se jmenovala míra, kterou na středověkých trzích měřili látky?",
+   "options": [
+    "Palec",
+    "Loket",
+    "Koleno"
+   ],
+   "answer": 1,
+   "story": "Látky se prodávaly na lokty. Kovový vzor českého lokte najdete na Novoměstské radnici v Praze.",
+   "source": "https://en.wikipedia.org/wiki/Ell"
+  },
+  {
+   "id": "3cf31bc8-ea21-4c7b-812c-0a0094135904",
+   "cat": "movies-music",
+   "q": "Který alkohol je v písničce z Limonádového Joea „moje gusto“?",
+   "options": [
+    "Rum",
+    "Whisky",
+    "Tequila"
+   ],
+   "answer": 1,
+   "story": "Písnička se jmenuje Whisky, to je moje gusto. Sám Limonádový Joe ale pije limonádu Kolaloka.",
+   "source": "https://cs.wikipedia.org/wiki/Limon%C3%A1dov%C3%BD_Joe_aneb_Ko%C5%88sk%C3%A1_opera"
+  },
+  {
+   "id": "865a2e8e-6ac4-45b8-9f70-d53188f16479",
+   "cat": "sports",
+   "q": "Kterým běžným českým pozdravem se tradičně zdraví členové Sokola?",
+   "options": [
+    "Nazdar",
+    "Ahoj",
+    "Sbohem"
+   ],
+   "answer": 0,
+   "story": "Obyčejné nazdar, které říkáme kamarádům, je zároveň tradiční sokolský pozdrav.",
+   "source": "https://cs.wikipedia.org/wiki/Sokol_(spolek)"
+  },
+  {
+   "id": "4023984d-6da5-4ac8-b081-33e06744d24d",
+   "cat": "food-everyday",
+   "q": "Kterým ovocem se v češtině slangově označuje milion korun?",
+   "options": [
+    "Meloun",
+    "Ananas",
+    "Pomeranč"
+   ],
+   "answer": 0,
+   "story": "Slova milion a meloun znějí podobně, takže kdo má na účtu dva melouny, má dva miliony.",
+   "source": "https://cs.wiktionary.org/wiki/meloun"
+  },
+  {
+   "id": "8e4ff996-dcb5-43f5-ad69-f3598016add3",
+   "cat": "geography-world",
+   "q": "Kterého chlupatého mazlíčka z dětských pokojů v Peru tradičně pečou k jídlu?",
+   "options": [
+    "Křeček",
+    "Morče",
+    "Králík"
+   ],
+   "answer": 1,
+   "story": "Morčata pocházejí z Jižní Ameriky a lidé je v Andách odedávna chovají na maso. V Peru se tomu jídlu říká cuy.",
+   "source": "https://en.wikipedia.org/wiki/Guinea_pig"
+  }
+ ],
+ [
+  {
+   "id": "0c159950-867e-4d89-94d7-1858d2a709da",
+   "cat": "movies-music",
+   "q": "Kdo je podle písničky z filmu Ať žijí duchové! pánem lesa?",
+   "options": [
+    "Hajný",
+    "Medvěd",
+    "Vodník"
+   ],
+   "answer": 0,
+   "story": "Písnička se jmenuje Hajný je lesa pán. Text napsal Zdeněk Svěrák a hudbu Jaroslav Uhlíř.",
+   "source": "https://cs.wikipedia.org/wiki/Ať_žijí_duchové!"
+  },
+  {
+   "id": "82271609-a3f1-4723-b5c5-1d8de136ed53",
+   "cat": "history",
+   "q": "Co si strkala do pusy plyšová opička Mončičák?",
+   "options": [
+    "Palec",
+    "Dudlík",
+    "Banán"
+   ],
+   "answer": 0,
+   "story": "Mončičák má v puse dírku, do které palec přesně zapadne, takže si ho cucá jako malé dítě.",
+   "source": "https://collections.vam.ac.uk/item/O12257/monchhichi-soft-toy/"
+  },
+  {
+   "id": "9870d65d-0ced-457a-8615-d9ec92c1dbe5",
+   "cat": "science-nature",
+   "q": "Která zelenina pálí v puse a zároveň hřeje v náplastech na bolavá záda?",
+   "options": [
+    "Cibule",
+    "Ředkvičky",
+    "Chilli papričky"
+   ],
+   "answer": 2,
+   "story": "Pálí v nich kapsaicin, který se používá i v hřejivých náplastech. Dráždí nervová zakončení, která vnímají teplo.",
+   "source": "https://www.ema.europa.eu/en/medicines/herbal/capsici-fructus"
+  },
+  {
+   "id": "090022c4-22d0-4516-bab8-f467fe315c57",
+   "cat": "sports",
+   "q": "Ve kterém sportu začal Petr Čech chytat po konci fotbalové kariéry?",
+   "options": [
+    "V házené",
+    "Ve florbalu",
+    "V hokeji"
+   ],
+   "answer": 2,
+   "story": "Po fotbale si oblékl hokejovou výstroj a nastoupil do branky anglického týmu Guildford Phoenix.",
+   "source": "https://en.wikipedia.org/wiki/Petr_%C4%8Cech"
+  },
+  {
+   "id": "b9bdebec-3d1c-4eac-b172-0ea7a3fcbc2e",
+   "cat": "food-everyday",
+   "q": "Který světec sedí na koni na české dvacetikoruně?",
+   "options": [
+    "Svatý Jiří",
+    "Svatý Václav",
+    "Svatý Martin"
+   ],
+   "answer": 1,
+   "story": "Na minci je Myslbekova jezdecká socha, kterou známe z Václavského náměstí v Praze.",
+   "source": "https://www.cnb.cz/cs/bankovky-a-mince/mince/20-kc/"
+  }
+ ],
+ [
+  {
+   "id": "01199685-7fa3-4a8c-9306-ba3d8cfc3edc",
+   "cat": "movies-music",
+   "q": "Co se valí na Indianu Jonese, když utíká z chrámu se zlatou soškou?",
+   "options": [
+    "Obří kamenná koule",
+    "Vodní vlna",
+    "Hořící vůz"
+   ],
+   "answer": 0,
+   "story": "Je to slavná úvodní scéna filmu Dobyvatelé ztracené archy. Indiana Jones v ní vezme sošku z podstavce a spustí tím pasti v chrámu.",
+   "source": "https://www.lucasfilm.com/news/defining-moments-the-temple-escape/"
+  },
+  {
+   "id": "171f02e2-5263-4fbc-92b3-d87fc2eb675a",
+   "cat": "history",
+   "q": "V jaké poloze jedli bohatí Římané na hostinách?",
+   "options": [
+    "Vestoje",
+    "Vleže",
+    "Vkleče"
+   ],
+   "answer": 1,
+   "story": "Hosté leželi na lehátkách, opírali se o loket a jídlo si brali rukou.",
+   "source": "https://en.wikipedia.org/wiki/Food_and_dining_in_the_Roman_Empire"
+  },
+  {
+   "id": "bf8ca8d7-dff9-4ae6-b911-a6a4c9c4c330",
+   "cat": "sports",
+   "q": "Co zvedala Věra Čáslavská místo činek, když v roce 1968 trénovala v Jeseníkách?",
+   "options": [
+    "Pneumatiky z traktoru",
+    "Pytle brambor",
+    "Konve s mlékem"
+   ],
+   "answer": 1,
+   "story": "Po srpnové okupaci se ukrývala v Jeseníkách a trénovala s tím, co bylo po ruce. Z olympiády v Mexiku pak přivezla čtyři zlaté medaile.",
+   "source": "https://en.wikipedia.org/wiki/V%C4%9Bra_%C4%8C%C3%A1slavsk%C3%A1"
+  },
+  {
+   "id": "b19e016d-8d6b-4e42-a0cf-ba9f94986edb",
+   "cat": "science-nature",
+   "q": "Které mořské zvíře plave na zádech a na břiše si kamenem rozbíjí mušle?",
+   "options": [
+    "Vydra mořská",
+    "Tuleň",
+    "Delfín"
+   ],
+   "answer": 0,
+   "story": "Vydra mořská patří mezi zvířata, která používají nástroje. Kámen jí pomáhá dostat se k masu v tvrdých schránkách.",
+   "source": "https://en.wikipedia.org/wiki/Sea_otter"
+  },
+  {
+   "id": "46454baa-f0a0-483e-b3d9-5c2a302f615c",
+   "cat": "entertainment",
+   "q": "Jaké řemeslo má Super Mario?",
+   "options": [
+    "Instalatér",
+    "Kuchař",
+    "Listonoš"
+   ],
+   "answer": 0,
+   "story": "Mario je instalatér stejně jako jeho bratr Luigi. Ve hře Donkey Kong byl přitom ještě tesař.",
+   "source": "https://en.wikipedia.org/wiki/Mario"
+  }
+ ],
+ [
+  {
+   "id": "a0a31c8b-3609-44d9-8200-614096d1ae95",
+   "cat": "science-nature",
+   "q": "Který z těchto jehličnanů stojí o Vánocích v lese úplně holý?",
+   "options": [
+    "Modřín",
+    "Borovice",
+    "Smrk"
+   ],
+   "answer": 0,
+   "story": "Modřín na podzim zežloutne a jehličí shodí podobně jako listnaté stromy listí. Na jaře mu naroste nové.",
+   "source": "https://en.wikipedia.org/wiki/Larix_decidua"
+  },
+  {
+   "id": "2fae5854-5c0f-460e-944a-b39addf30197",
+   "cat": "history",
+   "q": "Který skladatel při otevření Národního divadla neslyšel vlastní operu, protože byl hluchý?",
+   "options": [
+    "Bedřich Smetana",
+    "Antonín Dvořák",
+    "Leoš Janáček"
+   ],
+   "answer": 0,
+   "story": "Národní divadlo se v roce 1881 otevíralo jeho operou Libuše. Smetana byl tehdy už několik let hluchý.",
+   "source": "https://ct24.ceskatelevize.cz/clanek/kultura/na-otevreni-narodniho-divadla-ho-nechteli-a-bal-se-silenstvi-pred-dve-ste-lety-se-narodil-bedrich-346670"
+  },
+  {
+   "id": "e3449763-9e43-4f01-ab52-cf8000337a5d",
+   "cat": "movies-music",
+   "q": "Co nesmíte udělat, aby vás nedostal filmový vrah Freddy Krueger?",
+   "options": [
+    "Jíst",
+    "Mluvit",
+    "Usnout"
+   ],
+   "answer": 2,
+   "story": "Freddy Krueger z hororu Noční můra v Elm Street útočí na své oběti ve snech. Hrdinové se proto zoufale snaží zůstat vzhůru.",
+   "source": "https://en.wikipedia.org/wiki/Freddy_Krueger"
+  },
+  {
+   "id": "70a00f0b-62aa-4171-bf8d-7137c889389f",
+   "cat": "sports",
+   "q": "Čím srazil Zinédine Zidane soupeře k zemi ve finále mistrovství světa 2006?",
+   "options": [
+    "Loktem",
+    "Hlavou",
+    "Kolenem"
+   ],
+   "answer": 1,
+   "story": "Zidane udeřil hlavou do hrudi Itala Marca Materazziho a dostal za to červenou kartu.",
+   "source": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_final"
+  },
+  {
+   "id": "1d1483f3-2e8a-4e0b-9c58-738cd959c31b",
+   "cat": "entertainment",
+   "q": "Z čeho složil malíř Arcimboldo na slavném obraze obličej císaře Rudolfa II.?",
+   "options": [
+    "Z ovoce a zeleniny",
+    "Z knih",
+    "Z mušlí"
+   ],
+   "answer": 0,
+   "story": "Obraz se jmenuje Vertumnus a císař je na něm složený z ovoce, zeleniny a květin.",
+   "source": "https://en.wikipedia.org/wiki/Vertumnus_(Arcimboldo)"
+  }
+ ],
+ [
+  {
+   "id": "46a16d0f-2dd9-4ebb-9fc6-e69576a29e41",
+   "cat": "food-everyday",
+   "q": "Co vám auto doporučuje, když se na palubní desce rozsvítí šálek kávy?",
+   "options": [
+    "Zkontrolovat olej",
+    "Zapnout topení",
+    "Dát si přestávku"
+   ],
+   "answer": 2,
+   "story": "Šálek kávy patří k systému, který hlídá únavu řidiče. Když auto podle stylu jízdy usoudí, že je řidič unavený, doporučí mu pauzu.",
+   "source": "https://ownersmanual.kia.com/full_webhelp/TK1/2026/en_GB/topics/t00527.html"
+  },
+  {
+   "id": "d39cee7e-0beb-48f5-8aa7-d7b537848dad",
+   "cat": "movies-music",
+   "q": "Jaký zvuk prozradí Dartha Vadera, ještě než promluví?",
+   "options": [
+    "Hlasité dýchání",
+    "Cinkání řetězů",
+    "Tikot hodin"
+   ],
+   "answer": 0,
+   "story": "Zvukař Ben Burtt ten slavný dech nahrál pomocí dýchacího přístroje pro potápěče.",
+   "source": "https://en.wikipedia.org/wiki/Darth_Vader"
+  },
+  {
+   "id": "d3e5dc65-e601-4394-8c48-a059c4339316",
+   "cat": "history",
+   "q": "Na kterého zaměstnance saloonu neměli hosté podle slavné cedule střílet?",
+   "options": [
+    "Na pianistu",
+    "Na barmana",
+    "Na kuchaře"
+   ],
+   "answer": 0,
+   "story": "Ceduli nad pianem popsal spisovatel Oscar Wilde po návštěvě hornického Leadvillu. Stálo na ní: Prosíme, nestřílejte na pianistu, dělá, co může.",
+   "source": "https://quoteinvestigator.com/2017/06/17/pianist/"
+  },
+  {
+   "id": "d96462ce-1432-4143-b90a-061d4ec62db1",
+   "cat": "sports",
+   "q": "Která britská kapela má v písni Bicycle Race sólo na cyklistické zvonky?",
+   "options": [
+    "Queen",
+    "ABBA",
+    "The Beatles"
+   ],
+   "answer": 0,
+   "story": "Píseň Bicycle Race napsal Freddie Mercury a uprostřed ní se místo nástrojů rozezní zvonky na kolo.",
+   "source": "https://en.wikipedia.org/wiki/Bicycle_Race"
+  },
+  {
+   "id": "0e1a435e-ea2e-477c-bfd0-4e9a251b5895",
+   "cat": "geography-world",
+   "q": "Jedna věž hradu Trosky se jmenuje Baba. Jak se jmenuje ta druhá, štíhlejší?",
+   "options": [
+    "Panna",
+    "Vdova",
+    "Děda"
+   ],
+   "answer": 0,
+   "story": "Panna je vyšší a štíhlejší, Baba nižší a širší. Každá věž stojí na vlastní čedičové skále.",
+   "source": "https://cs.wikipedia.org/wiki/Trosky_(hrad)"
+  }
+ ],
+ [
+  {
+   "id": "48f60dfe-f995-4dc4-aa9e-f90354911ec9",
+   "cat": "movies-music",
+   "q": "Kam vyleze krásná Maryška se strýcem Pepinem ve filmu Postřižiny?",
+   "options": [
+    "Na tovární komín",
+    "Na vysokou rozhlednu",
+    "Na kostelní věž"
+   ],
+   "answer": 0,
+   "story": "Maryška v podání Magdy Vášáryové a strýc Pepin, kterého hraje Jaromír Hanzlík, vylezou na komín pivovaru.",
+   "source": "https://www.kfilmu.net/film/postriziny/chyby/"
+  },
+  {
+   "id": "a4e0ee99-16e2-40fe-9700-1a433b85a21a",
+   "cat": "food-everyday",
+   "q": "Která zelenina spojuje tzatziki, znojemskou pečeni a španělského ptáčka?",
+   "options": [
+    "Paprika",
+    "Cibule",
+    "Okurka"
+   ],
+   "answer": 2,
+   "story": "Do tzatziki se strouhá čerstvá okurka, do znojemské pečeně a španělského ptáčka patří okurka nakládaná.",
+   "source": "https://cs.wikipedia.org/wiki/Znojemská_pečeně"
+  },
+  {
+   "id": "444d76aa-3c54-4076-960b-99a0b34eb7da",
+   "cat": "history",
+   "q": "Který zelený nápoj pije muž na slavném obraze v pražské kavárně Slavia?",
+   "options": [
+    "Pepermintový likér",
+    "Zelený čaj",
+    "Absint"
+   ],
+   "answer": 2,
+   "story": "Obraz Viktora Olivy se jmenuje Piják absintu. Muži se na něm u stolku zjevuje průsvitná zelená žena.",
+   "source": "https://en.wikipedia.org/wiki/Viktor_Oliva"
+  },
+  {
+   "id": "b090dcfd-23c1-4e37-8426-a14978aea575",
+   "cat": "science-nature",
+   "q": "Které hospodářské zvíře lidem tradičně pomáhalo hledat vzácné lanýže?",
+   "options": [
+    "Prase",
+    "Koza",
+    "Kráva"
+   ],
+   "answer": 0,
+   "story": "Lanýže rostou pod zemí a prase je dokáže najít čichem. K hledání se používají také cvičení psi.",
+   "source": "https://en.wikipedia.org/wiki/Truffle_hog"
+  },
+  {
+   "id": "3bf9b6d9-70a0-47b7-9423-d88d4e4c74ab",
+   "cat": "entertainment",
+   "q": "Čeho se bojí Galové v Asterixovi, že jim jednou spadne na hlavu?",
+   "options": [
+    "Slunce",
+    "Nebe",
+    "Měsíc"
+   ],
+   "answer": 1,
+   "story": "Římanů se Asterixova vesnice nebojí, ale její náčelník má strach, že mu nebe spadne na hlavu.",
+   "source": "https://en.wikipedia.org/wiki/List_of_Asterix_characters"
+  }
+ ],
+ [
+  {
+   "id": "f16bbf84-6ace-4475-9928-3bb7e74381fb",
+   "cat": "movies-music",
+   "q": "Na co čekají diváci marvelovek, když po konci filmu zůstávají sedět v kině?",
+   "options": [
+    "Na losování o ceny",
+    "Na scénu po titulcích",
+    "Na autogramy herců"
+   ],
+   "answer": 1,
+   "story": "Marvelovky mívají během titulků nebo po nich krátkou scénu navíc. Často naznačí, co přijde v některém z dalších filmů.",
+   "source": "https://en.wikipedia.org/wiki/Mid-credits_and_post-credits_scenes_in_the_Marvel_Cinematic_Universe"
+  },
+  {
+   "id": "8cc5b59b-7e9d-4b55-86f3-fe27f5600edd",
+   "cat": "history",
+   "q": "Co zlobiví kluci ve škole namáčeli spolužačkám do kalamáře?",
+   "options": [
+    "Rukavice",
+    "Copy",
+    "Kapesníky"
+   ],
+   "answer": 1,
+   "story": "Kalamář s inkoustem býval zasazený přímo ve školní lavici. Cop holky, která seděla o lavici vpředu, tak měli kluci hned po ruce.",
+   "source": "https://stop.p13.cz/cs/unor-2009/byli-jsme-skolou-povinni-ze-vzpominek-pametniku-pokracovani/3255/"
+  },
+  {
+   "id": "504c9222-bd67-4527-b7ab-0dc2b4052340",
+   "cat": "food-everyday",
+   "q": "Na jakou barvu inkoustu funguje školní zmizík?",
+   "options": [
+    "Na modrou",
+    "Na červenou",
+    "Na zelenou"
+   ],
+   "answer": 0,
+   "story": "Zmizík inkoust z papíru neodstraní, jen chemicky změní modré barvivo tak, že ho nevidíme.",
+   "source": "https://de.wikipedia.org/wiki/Tintenkiller"
+  },
+  {
+   "id": "45fb360c-5fc6-42b7-8bc2-3c556f8fc228",
+   "cat": "science-nature",
+   "q": "Ve kterém mořském živočichovi bydlí rybka Nemo se svým tátou?",
+   "options": [
+    "V sasance",
+    "V mušli",
+    "V houbě"
+   ],
+   "answer": 0,
+   "story": "Sasanka vypadá jako květina, ale je to živočich s žahavými chapadly. Ryby klauni, jako je Nemo, se mezi nimi schovávají před dravci.",
+   "source": "https://en.wikipedia.org/wiki/Finding_Nemo"
+  },
+  {
+   "id": "9f7001b5-46e5-461d-be88-2eb6c9e05f09",
+   "cat": "geography-world",
+   "q": "Co si velbloud ukládá do hrbu?",
+   "options": [
+    "Voda",
+    "Sůl",
+    "Tuk"
+   ],
+   "answer": 2,
+   "story": "Vodu v hrbu nemá. Je to zásoba tuku, ze které velbloud čerpá energii, když nemá co žrát.",
+   "source": "https://www.nhm.ac.uk/discover/how-do-camels-survive-in-deserts.html"
+  }
+ ],
+ [
+  {
+   "id": "db38472b-0a9b-4ae7-bd67-d816c849845f",
+   "cat": "movies-music",
+   "q": "Co znamená v němčině příjmení Karla Gotta?",
+   "options": [
+    "Král",
+    "Bůh",
+    "Hlas"
+   ],
+   "answer": 1,
+   "story": "Německé slovo Gott znamená česky bůh. Němci ho používají třeba ve zvolání „mein Gott“, tedy „můj bože“.",
+   "source": "https://de.wiktionary.org/wiki/Gott"
+  },
+  {
+   "id": "0e758d22-17a1-4d71-b4f1-b76f4aaa3227",
+   "cat": "food-everyday",
+   "q": "Které z těchto koření připomíná svou vůní ordinaci zubaře?",
+   "options": [
+    "Hřebíček",
+    "Kmín",
+    "Vanilka"
+   ],
+   "answer": 0,
+   "story": "Hřebíčková silice obsahuje eugenol. Ten zubaři používají například v dočasných výplních.",
+   "source": "https://scienceblogs.com/moleculeoftheday/2006/10/04/eugenol-mmm-dentist"
+  },
+  {
+   "id": "791cb1d4-982d-44ba-bdc6-f76a62af1b67",
+   "cat": "history",
+   "q": "Který užitečný předmět má Škoda Superb schovaný ve zvláštní přihrádce ve dveřích?",
+   "options": [
+    "Baterka",
+    "Deštník",
+    "Termoska"
+   ],
+   "answer": 1,
+   "story": "Deštník má ve dveřích vlastní přihrádku, takže ho máte po ruce, když vystupujete do deště.",
+   "source": "https://www.skoda-storyboard.com/en/skoda-world/an-ice-scraper-an-umbrella-and-dozens-more-the-birth-of-the-simply-clever-phenomenon/"
+  },
+  {
+   "id": "6745fc20-efa8-4b0b-88ca-cb5d0d5e099a",
+   "cat": "geography-world",
+   "q": "Který slavný energetický nápoj vznikl podle nápoje z Thajska?",
+   "options": [
+    "Red Bull",
+    "Monster",
+    "Semtex"
+   ],
+   "answer": 0,
+   "story": "Předlohou byl thajský nápoj Krating Daeng. Rakouský podnikatel Dietrich Mateschitz ho nechal upravit pro západní zákazníky.",
+   "source": "https://en.wikipedia.org/wiki/Red_Bull"
+  },
+  {
+   "id": "109592d3-77e7-473a-a583-3ca5c7cd8172",
+   "cat": "science-nature",
+   "q": "Která část těla je vlastně jizva z prvních dnů života?",
+   "options": [
+    "Bradavice",
+    "Jazyk",
+    "Pupík"
+   ],
+   "answer": 2,
+   "story": "Pupík je jizva, která nám zůstala po pupeční šňůře.",
+   "source": "https://my.clevelandclinic.org/health/body/navel-belly-button"
+  }
+ ],
+ [
+  {
+   "id": "0f5c17f8-3768-4b47-a78c-f37bf189b20e",
+   "cat": "history",
+   "q": "Na čem jezdil prezident Václav Havel po dlouhých chodbách Pražského hradu?",
+   "options": [
+    "Na koloběžce",
+    "Na kolečkových bruslích",
+    "Na skateboardu"
+   ],
+   "answer": 0,
+   "story": "Pražský hrad je opravdu rozlehlý, a tak si prezident Havel cestu po jeho chodbách zpestřil jízdou na koloběžce.",
+   "source": "https://www.novinky.cz/clanek/zena-styl-bara-stepanova-je-hrozne-tezke-vedet-cemu-verit-kdo-rika-pravdu-a-kdo-lze-40304153"
+  },
+  {
+   "id": "802344c2-8a3a-4842-b75d-bbc858de7f58",
+   "cat": "movies-music",
+   "q": "Kterou barvu opěvuje skupina Žlutý pes ve svém známém hitu?",
+   "options": [
+    "Modrou",
+    "Červenou",
+    "Černou"
+   ],
+   "answer": 0,
+   "story": "V písni s Ondřejem Hejmou v čele kapela zpívá, že modrá je dobrá.",
+   "source": "https://en.wikipedia.org/wiki/Modr%C3%A1_je_dobr%C3%A1"
+  },
+  {
+   "id": "3ddaaa8b-943d-419c-a8c2-353a2927dec3",
+   "cat": "sports",
+   "q": "Co nás podle boxerského rčení zachrání v úplně poslední chvíli?",
+   "options": [
+    "Gong",
+    "Ručník",
+    "Rozhodčí"
+   ],
+   "answer": 0,
+   "story": "Gong v boxu ukončuje kolo. „Zachránil ho gong“ proto říkáme o někom, kdo z nepříjemné situace vyvázl na poslední chvíli.",
+   "source": "https://en.wikipedia.org/wiki/List_of_sports_idioms"
+  },
+  {
+   "id": "c4ecc8b9-0d53-4b03-bc06-388e71016245",
+   "cat": "food-everyday",
+   "q": "Co kromě vajec patří do hemenexu?",
+   "options": [
+    "Losos",
+    "Šunka",
+    "Tvaroh"
+   ],
+   "answer": 1,
+   "story": "Prozradí to sám název. Hemenex je počeštěné anglické „ham and eggs“, tedy šunka a vejce.",
+   "source": "https://cs.wiktionary.org/wiki/hemenex"
+  },
+  {
+   "id": "12d1e497-45ce-4a4d-a48e-1b05c17db74d",
+   "cat": "geography-world",
+   "q": "Která země má uprostřed zelené vlajky noční oblohu plnou hvězd?",
+   "options": [
+    "Argentina",
+    "Austrálie",
+    "Brazílie"
+   ],
+   "answer": 2,
+   "story": "Modrý kruh uprostřed vlajky představuje hvězdnou oblohu nad Rio de Janeirem.",
+   "source": "https://en.wikipedia.org/wiki/Flag_of_Brazil"
+  }
+ ],
+ [
+  {
+   "id": "30ae8394-648d-4b59-a8fb-8edb66e22f0e",
+   "cat": "history",
+   "q": "Kdy mají podle pověsti vyjet z hory blaničtí rytíři?",
+   "options": [
+    "Až zamrzne Vltava",
+    "Až bude nejhůř",
+    "Až se zazelená skála"
+   ],
+   "answer": 1,
+   "story": "Rytíři podle pověsti spí uvnitř Blaníku a čekají, až bude českému národu nejhůř. Do boje je pak povede svatý Václav.",
+   "source": "https://cs.wikipedia.org/wiki/Blaničtí_rytíři"
+  },
+  {
+   "id": "113c6acc-c480-48bc-af2f-cae25ccaface",
+   "cat": "sports",
+   "q": "Kterou část těla si piloti formule 1 posilují, aby v zatáčkách udrželi hlavu zpříma?",
+   "options": [
+    "Břicho",
+    "Krk",
+    "Lýtka"
+   ],
+   "answer": 1,
+   "story": "V rychlých zatáčkách táhne přetížení hlavu i s helmou do strany a krk ji musí udržet.",
+   "source": "https://www.formula1.com/en/latest/article/neck-workouts-cardio-sessions-and-mental-exercises-how-to-train-like-an-f1.6c5HZRQvQv2MALjFF295Aq"
+  },
+  {
+   "id": "a22bbec4-ba0d-443d-90a5-7f0ba28aa3c0",
+   "cat": "movies-music",
+   "q": "Se kterým jídlem se v Pelíškách pletou noky při slavné hádce u stolu?",
+   "options": [
+    "S bramborami",
+    "S haluškami",
+    "S knedlíčky"
+   ],
+   "answer": 2,
+   "story": "Ve filmu se u stolu přou, jestli mají na talíři noky, nebo knedlíčky.",
+   "source": "https://www.kfilmu.net/film/pelisky/hlasky/"
+  },
+  {
+   "id": "93d38e10-01d6-4ba7-9b88-e981a893e847",
+   "cat": "food-everyday",
+   "q": "Které prsty patří na klávesy F a J, na kterých jsou malé výstupky?",
+   "options": [
+    "Ukazováčky",
+    "Palce",
+    "Malíčky"
+   ],
+   "answer": 0,
+   "story": "Díky výstupkům najdou ukazováčky správné místo po hmatu, takže se při psaní všemi deseti nemusíte dívat na klávesnici.",
+   "source": "https://www.businesstoday.in/technology/news/story/why-your-keyboard-has-tiny-bumps-on-f-and-j-keys-and-how-they-help-you-type-faster-549538-2026-08-18"
+  },
+  {
+   "id": "bd64daf9-76e2-4d62-88dc-b2bb0c99a2a5",
+   "cat": "geography-world",
+   "q": "Který hmyz dělá v létě hlasitý rámus na stromech u Jaderského moře?",
+   "options": [
+    "Čmeláci",
+    "Vážky",
+    "Cikády"
+   ],
+   "answer": 2,
+   "story": "Ten koncert pořádají samci cikád, kteří zvukem lákají samice.",
+   "source": "https://en.wikipedia.org/wiki/Cicada"
+  }
+ ],
+ [
+  {
+   "id": "0c0736bc-c449-4343-a10b-c3ff5affacf1",
+   "cat": "history",
+   "q": "Která figurka na pražském orloji tahá za provázek a zvoní?",
+   "options": [
+    "Anděl",
+    "Kostlivec",
+    "Kohout"
+   ],
+   "answer": 1,
+   "story": "Kostlivec na orloji představuje smrt. Jednou rukou zvoní a v druhé drží přesýpací hodiny, protože nám všem běží čas.",
+   "source": "https://prague.eu/cs/figury-orloje/"
+  },
+  {
+   "id": "ae6fa8a1-af9a-4618-8f83-d2fbbb4ceda3",
+   "cat": "sports",
+   "q": "Který zpěvák nazpíval spartakiádní hit Poupata?",
+   "options": [
+    "Karel Gott",
+    "Petr Kotvald",
+    "Michal David"
+   ],
+   "answer": 2,
+   "story": "Na Poupata Michala Davida se cvičilo na spartakiádě v roce 1985.",
+   "source": "https://cs.wikipedia.org/wiki/Michal_David"
+  },
+  {
+   "id": "6470ae4e-0be5-41b9-af5c-3846d9a92d28",
+   "cat": "movies-music",
+   "q": "Které jídlo dne chce hobit Pipin ve filmu Společenstvo Prstenu hned dvakrát?",
+   "options": [
+    "Snídani",
+    "Oběd",
+    "Večeři"
+   ],
+   "answer": 0,
+   "story": "Když Aragorn připomene, že hobiti už snídali, Pipin se zeptá, co bude s druhou snídaní.",
+   "source": "https://en.wikipedia.org/wiki/Second_breakfast"
+  },
+  {
+   "id": "7adfd2b1-6529-4e65-badc-54961d393482",
+   "cat": "science-nature",
+   "q": "Které zvíře má v názvu souhvězdí, do kterého patří Velký vůz?",
+   "options": [
+    "Vlčice",
+    "Medvědice",
+    "Lvice"
+   ],
+   "answer": 1,
+   "story": "Velký vůz není samostatné souhvězdí, je to jen část Velké medvědice. Oj vozu tvoří medvědici ocas.",
+   "source": "https://cs.wikipedia.org/wiki/Velk%C3%BD_v%C5%AFz"
+  },
+  {
+   "id": "38d44afa-8823-451c-ae43-114e3c5cd5a0",
+   "cat": "entertainment",
+   "q": "Do čeho spadl Obelix, když byl malý?",
+   "options": [
+    "Do studny",
+    "Do kotle s kouzelným nápojem",
+    "Do sudu s medovinou"
+   ],
+   "answer": 1,
+   "story": "Kouzelný nápoj na něj od té doby působí natrvalo. Proto mu druid Panoramix další dávku odmítá nalít.",
+   "source": "https://en.wikipedia.org/wiki/Obelix"
+  }
+ ],
+ [
+  {
+   "id": "1c341374-1b5d-4263-a535-cff0a686f823",
+   "cat": "movies-music",
+   "q": "Co se seje v písničce Čížečku, čížečku, ptáčku maličký?",
+   "options": [
+    "Proso",
+    "Len",
+    "Mák"
+   ],
+   "answer": 2,
+   "story": "V písničce prosíme čížečka, aby nám pověděl, jak sejou mák.",
+   "source": "https://en.wikipedia.org/wiki/%C4%8C%C3%AD%C5%BEe%C4%8Dku,_%C4%8D%C3%AD%C5%BEe%C4%8Dku"
+  },
+  {
+   "id": "7075f204-5322-48cd-9401-3528f320d03c",
+   "cat": "history",
+   "q": "V jakém tvaru se běžně prodával cukr, než přišly na svět kostky?",
+   "options": [
+    "Homole",
+    "Cihla",
+    "Koule"
+   ],
+   "answer": 0,
+   "story": "Z tvrdé homole se cukr musel odsekávat. Pohodlnější kostky vymyslel v Dačicích Jakub Kryštof Rad.",
+   "source": "https://cs.wikipedia.org/wiki/Homole_cukru"
+  },
+  {
+   "id": "37b8f4ce-c388-41ce-846e-014093727e01",
+   "cat": "sports",
+   "q": "Kterou část těla nesmíte zvednout ze stolu, když si s někým dáváte páku?",
+   "options": [
+    "Dlaň",
+    "Loket",
+    "Zápěstí"
+   ],
+   "answer": 1,
+   "story": "Platí to i na soutěžích v páce. Kdo tam zvedne loket z podložky, dopustí se faulu.",
+   "source": "https://en.wikipedia.org/wiki/Arm_wrestling"
+  },
+  {
+   "id": "3bc0d3b3-87a8-436a-a744-b47f940ae6b9",
+   "cat": "science-nature",
+   "q": "Plody které květiny jsou šípky, ze kterých si vaříme čaj?",
+   "options": [
+    "Pivoňky",
+    "Lilie",
+    "Růže"
+   ],
+   "answer": 2,
+   "story": "Šípky dozrávají na keřích růží, když odkvetou. Známá je hlavně planá růže šípková.",
+   "source": "https://cs.wikipedia.org/wiki/Šípek"
+  },
+  {
+   "id": "565bcea5-bdd7-4f7d-9580-b787158c7bce",
+   "cat": "entertainment",
+   "q": "Co se stalo s digitálním zvířátkem Tamagotchi, když se o něj majitel dlouho nestaral?",
+   "options": [
+    "Narostla mu křídla",
+    "Umřelo",
+    "Začalo zpívat"
+   ],
+   "answer": 1,
+   "story": "Tamagotchi bylo potřeba krmit a uklízet po něm. Když umřelo, mohl majitel začít znovu s novým vajíčkem.",
+   "source": "https://en.wikipedia.org/wiki/Tamagotchi"
+  }
+ ],
+ [
+  {
+   "id": "9ec293e0-cef6-439a-8967-72f3615e0c89",
+   "cat": "history",
+   "q": "Jaké zvíře přinesl silák Bivoj živé na vlastních zádech?",
+   "options": [
+    "Medvěda",
+    "Kance",
+    "Vlka"
+   ],
+   "answer": 1,
+   "story": "Bivoj držel kance pevně za uši a donesl ho na Vyšehrad před kněžnu Libuši a její sestru Kazi. Kazi si pak vzal za ženu.",
+   "source": "https://cs.wikipedia.org/wiki/Bivoj"
+  },
+  {
+   "id": "67108ffe-9356-4798-9aed-887fbb3a5630",
+   "cat": "movies-music",
+   "q": "Kteří dva skřítci z večerníčku mluví hlasem Jiřiny Bohdalové?",
+   "options": [
+    "Bob a Bobek",
+    "Křemílek a Vochomůrka",
+    "Pat a Mat"
+   ],
+   "answer": 1,
+   "story": "Jiřina Bohdalová namluvila večerníček Pohádky z mechu a kapradí. Křemílek a Vochomůrka v něm bydlí v pařezové chaloupce.",
+   "source": "https://cs.wikipedia.org/wiki/Poh%C3%A1dky_z_mechu_a_kaprad%C3%AD"
+  },
+  {
+   "id": "a1b196a3-cd16-40f0-ba1b-7ab83c0b9d49",
+   "cat": "sports",
+   "q": "Podle kterého zvířete se jmenuje jógová pozice, při které ležíte na břiše a zvedáte hrudník?",
+   "options": [
+    "Kočka",
+    "Kobra",
+    "Velbloud"
+   ],
+   "answer": 1,
+   "story": "Zvednutá hlava a hrudník připomínají kobru, která se vztyčuje. Nohy a břicho přitom zůstávají na zemi.",
+   "source": "https://en.wikipedia.org/wiki/Bhujangasana"
+  },
+  {
+   "id": "c56354a7-f837-4a2d-96d8-2527621f7636",
+   "cat": "science-nature",
+   "q": "Kterému stromu se listy roztřesou i v docela slabém vánku?",
+   "options": [
+    "Buk",
+    "Dub",
+    "Osika"
+   ],
+   "answer": 2,
+   "story": "Listy osiky mají dlouhé, ze stran zploštělé stopky, a tak se rozechvějí i ve slabém větru. Proto se o vyděšeném člověku říká, že se třese jako osika.",
+   "source": "https://en.wikipedia.org/wiki/Populus_tremula"
+  },
+  {
+   "id": "a7aefccd-7377-4982-a85c-5ee0ed25196a",
+   "cat": "food-everyday",
+   "q": "Ze které zeleniny se vaří slupky, když chceme přírodně obarvit velikonoční vajíčka?",
+   "options": [
+    "Cibule",
+    "Mrkev",
+    "Brambory"
+   ],
+   "answer": 0,
+   "story": "Slupky z cibule pustí do vody barvivo, které vajíčka zbarví do červenohněda.",
+   "source": "https://tn.nova.cz/zpravodajstvi/clanek/432074-barveni-vajicek-prirodni-cestou-vyzkousejte-cibuli-i-boruvky-navod"
+  }
+ ],
+ [
+  {
+   "id": "609de340-1690-4c1d-9919-8f0fc7865aaa",
+   "cat": "movies-music",
+   "q": "Čím lidé na koncertech svítili při pomalých písničkách, než měli mobily?",
+   "options": [
+    "Zapalovačem",
+    "Prskavkami",
+    "Pochodněmi"
+   ],
+   "answer": 0,
+   "story": "Při pomalých písničkách drželi lidé nad hlavou hořící zapalovače. Dnes místo nich svítí mobily.",
+   "source": "https://americansongwriter.com/this-woodstock-performer-inspired-the-very-first-lighter-wave-moment-in-concert-history"
+  },
+  {
+   "id": "936f3a75-8444-42bd-8256-e885c2b63887",
+   "cat": "sports",
+   "q": "Po kterém hmyzu se jmenuje posilovací stroj, na kterém před hrudníkem rozevíráte a svíráte paže?",
+   "options": [
+    "Vážka",
+    "Motýl",
+    "Včela"
+   ],
+   "answer": 1,
+   "story": "Stroji se říká butterfly, anglicky motýl. Paže se na něm pohybují podobně jako motýlí křídla a posilují se tím prsní svaly.",
+   "source": "https://en.wikipedia.org/wiki/Machine_fly"
+  },
+  {
+   "id": "eed280d4-a963-4db0-b58f-894895758077",
+   "cat": "history",
+   "q": "Které řemeslníky v Praze za šizení zákazníků namáčeli v koši do Vltavy?",
+   "options": [
+    "Ševce",
+    "Krejčí",
+    "Pekaře"
+   ],
+   "answer": 2,
+   "story": "Takový trest hrozil pekařům, kteří prodávali menší chleba nebo pečivo, než měli.",
+   "source": "https://historyplus.cz/nepoctive-pekare-koupali-ve-vltave-90204"
+  },
+  {
+   "id": "14d5f0eb-689d-4838-8595-fc3613ff0fe8",
+   "cat": "entertainment",
+   "q": "Co má vlk na konci pohádky o Červené karkulce v břiše místo babičky?",
+   "options": [
+    "Písek",
+    "Šišky",
+    "Kameny"
+   ],
+   "answer": 2,
+   "story": "U bratří Grimmů nanosí Karkulka velké kameny a naplní jimi vlkovi břicho. Když chce pak vlk utéct, kameny jsou tak těžké, že se svalí na zem.",
+   "source": "https://cs.wikipedia.org/wiki/%C4%8Cerven%C3%A1_Karkulka"
+  },
+  {
+   "id": "4027bf37-2682-41c7-b34c-5818580e0237",
+   "cat": "food-everyday",
+   "q": "Z čeho je červený obal, který se loupe z malých kulatých sýrů Babybel?",
+   "options": [
+    "Z cukru",
+    "Z vosku",
+    "Z papíru"
+   ],
+   "answer": 1,
+   "story": "Voskový obal sýr chrání, aby nevyschl a nezkazil se.",
+   "source": "https://www.groupe-bel.com/en/faq-en/"
+  }
+ ],
+ [
+  {
+   "id": "a36c730c-d1a4-4167-835e-b6335002c9c4",
+   "cat": "history",
+   "q": "Kterou číslici z klávesnice telefonu nejde napsat římskými číslicemi?",
+   "options": [
+    "Nulu",
+    "Jedničku",
+    "Pětku"
+   ],
+   "answer": 0,
+   "story": "Římské číslice mají znaky třeba pro jedničku, pětku nebo desítku, ale znak pro nulu v nich chybí.",
+   "source": "https://en.wikipedia.org/wiki/Roman_numerals"
+  },
+  {
+   "id": "540f50a3-e392-4f12-98de-4da9d5f19dc7",
+   "cat": "sports",
+   "q": "Peří kterého z těchto ptáků se používá na výrobu opeřených badmintonových míčků?",
+   "options": [
+    "Čáp",
+    "Husa",
+    "Pštros"
+   ],
+   "answer": 1,
+   "story": "Opeřený míček má šestnáct per zasazených do korkové hlavičky. Bývají z husích nebo kachních křídel.",
+   "source": "https://en.wikipedia.org/wiki/Shuttlecock"
+  },
+  {
+   "id": "43e5dd0c-97e8-460d-add8-bc28474569fb",
+   "cat": "movies-music",
+   "q": "Na kterých zvířatech zkouší student Šimon ve filmu Slunce, seno, jahody vliv kultury?",
+   "options": [
+    "Na kravách",
+    "Na slepicích",
+    "Na ovcích"
+   ],
+   "answer": 0,
+   "story": "Šimon přijede do Hoštic s pokusem, který má ukázat, jestli krávy v kulturním prostředí dojí víc mléka.",
+   "source": "https://cs.wikipedia.org/wiki/Slunce,_seno,_jahody"
+  },
+  {
+   "id": "602e9994-b57d-47ba-a4ad-a1696ddcd8e7",
+   "cat": "entertainment",
+   "q": "Které zvíře je v názvu slavného hlavolamu z příběhů Rychlých šípů?",
+   "options": [
+    "Ježek",
+    "Had",
+    "Sova"
+   ],
+   "answer": 0,
+   "story": "Hlavolam se jmenuje ježek v kleci. Je to koule s ostny a úkolem je dostat ji z klece ven.",
+   "source": "https://en.wikipedia.org/wiki/Hedgehog_in_the_Cage"
+  },
+  {
+   "id": "09801168-7a16-42de-80c4-3c98cb734ecc",
+   "cat": "food-everyday",
+   "q": "Z jakého masa se dělá klasický hamburger, přestože anglické „ham“ znamená šunka?",
+   "options": [
+    "Z vepřového",
+    "Z krůtího",
+    "Z hovězího"
+   ],
+   "answer": 2,
+   "story": "Klasická placka je z mletého hovězího. Název hamburger nevznikl podle šunky, ale podle německého města Hamburk.",
+   "source": "https://en.wikipedia.org/wiki/Hamburger"
+  }
+ ],
+ [
+  {
+   "id": "6d43168c-2e69-405d-a7b7-d6779f86e8c2",
+   "cat": "movies-music",
+   "q": "Co kují královští rádci v písničce ze Šíleně smutné princezny?",
+   "options": [
+    "Zbraně",
+    "Podkovy",
+    "Pikle"
+   ],
+   "answer": 2,
+   "story": "Písnička se jmenuje Kujme pikle a rádci v ní zpívají o svých intrikách.",
+   "source": "https://cs.wikipedia.org/wiki/%C5%A0%C3%ADlen%C4%9B_smutn%C3%A1_princezna"
+  },
+  {
+   "id": "95672171-6671-4d84-bf71-c22d1dafabb0",
+   "cat": "history",
+   "q": "Autem které značky procestovali Jiří Hanzelka a Miroslav Zikmund Afriku a Jižní Ameriku?",
+   "options": [
+    "Škoda",
+    "Praga",
+    "Tatra"
+   ],
+   "answer": 2,
+   "story": "Na cestu vyrazili v roce 1947 a nejeli terénním autem, ale osobní Tatrou 87.",
+   "source": "https://en.wikipedia.org/wiki/Hanzelka_and_Zikmund"
+  },
+  {
+   "id": "132b27b7-e15a-450c-a676-9d42e6dd4c56",
+   "cat": "sports",
+   "q": "Ze kterého města si čeští turisté přivezli nápad postavit Petřínskou rozhlednu?",
+   "options": [
+    "Z Londýna",
+    "Z Vídně",
+    "Z Paříže"
+   ],
+   "answer": 2,
+   "story": "Členové Klubu českých turistů tam viděli Eiffelovu věž a chtěli mít v Praze podobnou.",
+   "source": "https://cs.wikipedia.org/wiki/Petřínská_rozhledna"
+  },
+  {
+   "id": "3e30339b-cd3c-490e-a63e-45ec4bf7577c",
+   "cat": "science-nature",
+   "q": "Který průsvitný mořský živočich nemá mozek ani srdce, a přesto umí pořádně požahat?",
+   "options": [
+    "Hvězdice",
+    "Mořský ježek",
+    "Medúza"
+   ],
+   "answer": 2,
+   "story": "Medúza má místo mozku jen jednoduchou síť nervů. Žahá buňkami, které má na chapadlech.",
+   "source": "https://en.wikipedia.org/wiki/Jellyfish"
+  },
+  {
+   "id": "1f03f190-e517-4405-b5f4-ea5f3ae10232",
+   "cat": "food-everyday",
+   "q": "Co na pizze Margherita zastupuje zelenou barvu italské vlajky?",
+   "options": [
+    "Špenát",
+    "Hrášek",
+    "Bazalka"
+   ],
+   "answer": 2,
+   "story": "Zelená je bazalka, bílá mozzarella a červená rajčata. Dohromady dávají barvy italské vlajky.",
+   "source": "https://en.wikipedia.org/wiki/Pizza_Margherita"
+  }
+ ],
+ [
+  {
+   "id": "bdbf08a7-bbe7-4fa3-9e72-de2b6941c738",
+   "cat": "history",
+   "q": "Proč lidé dřív psali telegramy tak stručně, často skoro bez předložek?",
+   "options": [
+    "Platilo se za slova",
+    "Dlouhé se nedoručovaly",
+    "Papír byl na příděl"
+   ],
+   "answer": 0,
+   "story": "Cena telegramu se počítala podle počtu slov. Kdo vynechal zbytečná slova, ušetřil.",
+   "source": "https://en.wikipedia.org/wiki/Telegram_style"
+  },
+  {
+   "id": "e6279a32-1efc-4360-94d7-05f48c404566",
+   "cat": "sports",
+   "q": "Jakou sportovní obuv obrazně dostane ten, s kým se partner rozejde?",
+   "options": [
+    "Tenisky",
+    "Brusle",
+    "Kopačky"
+   ],
+   "answer": 2,
+   "story": "Dát někomu kopačky znamená rozejít se s ním. Ty skutečné nosí na hřišti fotbalisté.",
+   "source": "https://cs.wiktionary.org/wiki/d%C3%A1t_kopa%C4%8Dky"
+  },
+  {
+   "id": "b6f7d81b-5bad-4691-8648-a82355469fb9",
+   "cat": "movies-music",
+   "q": "V čem je ve filmu Jurský park uvězněný pravěký komár?",
+   "options": [
+    "V ledu",
+    "V kameni",
+    "V jantaru"
+   ],
+   "answer": 2,
+   "story": "Jantar je zkamenělá pryskyřice. Vědci ve filmu získají z krve v komárovi dinosauří DNA.",
+   "source": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)"
+  },
+  {
+   "id": "ec4c8538-0623-463a-a385-33726578a8af",
+   "cat": "science-nature",
+   "q": "Které plechové zvíře na střeše tradičně ukazuje, odkud fouká vítr?",
+   "options": [
+    "Holub",
+    "Kohout",
+    "Kocour"
+   ],
+   "answer": 1,
+   "story": "Plechový kohout je korouhvička. Otáčí se podle větru a zobákem míří tam, odkud fouká.",
+   "source": "https://en.wikipedia.org/wiki/Weather_vane"
+  },
+  {
+   "id": "2ef760a1-e461-438e-8421-dd237d4c2a12",
+   "cat": "entertainment",
+   "q": "Čím policie v Gothamu v noci přivolává Batmana na pomoc?",
+   "options": [
+    "Světlem na obloze",
+    "Sirénou",
+    "Červeným telefonem"
+   ],
+   "answer": 0,
+   "story": "Policie rozsvítí silný světlomet, který na oblohu promítne znak netopýra. Říká se mu Bat-Signal.",
+   "source": "https://en.wikipedia.org/wiki/Bat-Signal"
+  }
+ ],
+ [
+  {
+   "id": "7bd96bc7-c90f-496f-97b0-9c43d9eb6f8a",
+   "cat": "sports",
+   "q": "Na které části těla má boxer Mike Tyson své nejznámější tetování?",
+   "options": [
+    "Na koleni",
+    "Na obličeji",
+    "Na chodidle"
+   ],
+   "answer": 1,
+   "story": "Tetování má kolem levého oka a jeho vzor je inspirovaný tetováním Maorů.",
+   "source": "https://en.wikipedia.org/wiki/Mike_Tyson%27s_tattoos"
+  },
+  {
+   "id": "03f4d6d6-261c-46fc-bdda-b25d0aca7b38",
+   "cat": "entertainment",
+   "q": "Které zvíře naučil Robinson Crusoe na pustém ostrově mluvit?",
+   "options": [
+    "Opici",
+    "Papouška",
+    "Kozu"
+   ],
+   "answer": 1,
+   "story": "Robinson si v románu Daniela Defoea papouška ochočil a naučil ho, aby na něj volal jménem.",
+   "source": "https://www.gutenberg.org/files/521/521-h/521-h.htm"
+  },
+  {
+   "id": "efb149bb-361e-4fc1-a71b-94dc28fd6110",
+   "cat": "movies-music",
+   "q": "Která část těla podle hitu zpěvačky Shakiry nelže?",
+   "options": [
+    "Oči",
+    "Ruce",
+    "Boky"
+   ],
+   "answer": 2,
+   "story": "Píseň se jmenuje Hips Don't Lie, česky „boky nelžou“. Shakira ji nazpívala s Wyclefem Jeanem.",
+   "source": "https://en.wikipedia.org/wiki/Hips_Don%27t_Lie"
+  },
+  {
+   "id": "3dc63d2d-bb58-45de-99ad-cb22aa989902",
+   "cat": "history",
+   "q": "Co posloužilo Přemyslu Oráčovi jako železný stůl z Libušiny věštby?",
+   "options": [
+    "Štít",
+    "Kovadlina",
+    "Pluh"
+   ],
+   "answer": 2,
+   "story": "Přemysl pluh obrátil a na železnou radlici si položil jídlo. Libušini poslové tak poznali, že našli budoucího knížete.",
+   "source": "https://cs.wikisource.org/wiki/Star%C3%A9_pov%C4%9Bsti_%C4%8Desk%C3%A9/O_P%C5%99emyslovi"
+  },
+  {
+   "id": "786c942c-7078-4d74-befe-d14f622c3267",
+   "cat": "geography-world",
+   "q": "Který africký strom vypadá, jako by rostl kořeny vzhůru?",
+   "options": [
+    "Baobab",
+    "Akácie",
+    "Eben"
+   ],
+   "answer": 0,
+   "story": "Baobab má mohutný kmen a v období sucha shodí listí. Jeho holé větve pak připomínají kořeny trčící k nebi.",
+   "source": "https://en.wikipedia.org/wiki/Adansonia_digitata"
+  }
+ ],
+ [
+  {
+   "id": "19b1f111-d186-40bd-aeba-1cefc8911b4a",
+   "cat": "sports",
+   "q": "Co z narozeninového dortu připomíná stoj na lopatkách s nohama nataženýma ke stropu?",
+   "options": [
+    "Třešnička",
+    "Svíčka",
+    "Krajková ozdoba"
+   ],
+   "answer": 1,
+   "story": "Tělo při tomhle cviku míří rovně vzhůru jako svíčka, a tak se mu také běžně říká.",
+   "source": "https://theses.cz/id/ao9kqu/Priloha_2_-_Metodicka_prirucka.pdf"
+  },
+  {
+   "id": "7260a84f-b37c-45b6-8f12-ae82021ecaaa",
+   "cat": "science-nature",
+   "q": "Kterou část těla skoro každý bezděčně zavře, když kýchne?",
+   "options": [
+    "Oči",
+    "Pusu",
+    "Dlaně"
+   ],
+   "answer": 0,
+   "story": "Zavření očí při kýchnutí je reflex, takže se o něj nemusíme nijak snažit.",
+   "source": "https://www.healthline.com/health/can-you-sneeze-with-your-eyes-open"
+  },
+  {
+   "id": "93021d44-d46b-49d1-96e9-0d7879ab8760",
+   "cat": "movies-music",
+   "q": "Kterých zvířat se Ron Weasley z Harryho Pottera panicky bojí?",
+   "options": [
+    "Hadů",
+    "Pavouků",
+    "Krys"
+   ],
+   "answer": 1,
+   "story": "Když byl Ron malý, bratr Fred mu proměnil plyšového medvídka ve velkého pavouka.",
+   "source": "https://en.wikipedia.org/wiki/Ron_Weasley"
+  },
+  {
+   "id": "19dd6320-ad8c-4a00-80c8-a27a2f1794e1",
+   "cat": "history",
+   "q": "Které květiny namaloval Vincent van Gogh, aby vyzdobil pokoj pro kamaráda Paula Gauguina?",
+   "options": [
+    "Kosatce",
+    "Slunečnice",
+    "Vlčí máky"
+   ],
+   "answer": 1,
+   "story": "Van Gogh čekal v Arles na příjezd malíře Paula Gauguina a obrazy slunečnic mu vyzdobil pokoj.",
+   "source": "https://en.wikipedia.org/wiki/Sunflowers_(Van_Gogh_series)"
+  },
+  {
+   "id": "28b78bb0-c024-409e-be1c-4415fd960fb0",
+   "cat": "entertainment",
+   "q": "Jaký vzor má šátek, který nosí kolem krku Ferda Mravenec?",
+   "options": [
+    "Proužky",
+    "Puntíky",
+    "Kostky"
+   ],
+   "answer": 1,
+   "story": "Ferda z knížek Ondřeje Sekory nosí kolem krku červený šátek s bílými puntíky.",
+   "source": "https://cs.wikipedia.org/wiki/Ferda_Mravenec"
+  }
+ ],
+ [
+  {
+   "id": "00284050-c82d-4d30-8034-30061a35c93b",
+   "cat": "history",
+   "q": "Který pozdější prezident pracoval v sedmdesátých letech jako dělník v trutnovském pivovaru?",
+   "options": [
+    "Miloš Zeman",
+    "Václav Klaus",
+    "Václav Havel"
+   ],
+   "answer": 2,
+   "story": "Havel tam pracoval v roce 1974. Zkušenost z pivovaru pak využil ve hře Audience, kde si dramatik povídá se sládkem.",
+   "source": "https://en.wikipedia.org/wiki/Pivovar_Krakono%C5%A1"
+  },
+  {
+   "id": "d852c9a7-f26e-4d72-8325-9553a57c704d",
+   "cat": "science-nature",
+   "q": "Který materiál z dětského hřiště je zároveň hlavní surovinou na výrobu skla?",
+   "options": [
+    "Štěrk",
+    "Písek",
+    "Hlína"
+   ],
+   "answer": 1,
+   "story": "Běžné sklo se vyrábí tavením křemenného písku s dalšími přísadami, třeba se sodou a vápencem.",
+   "source": "https://cs.wikipedia.org/wiki/Sklo"
+  },
+  {
+   "id": "2eb16620-8b11-4eb0-bb03-6422b199f282",
+   "cat": "movies-music",
+   "q": "Ve které místnosti v Bradavicích straší Ufňukaná Uršula?",
+   "options": [
+    "V knihovně",
+    "Na záchodě",
+    "Ve sklepení"
+   ],
+   "answer": 1,
+   "story": "Ufňukaná Uršula straší na dívčích záchodech. Její nářek je tak nepříjemný, že se jim studentky raději vyhýbají.",
+   "source": "https://www.harrypotter.com/fact-file/characters-and-pets/moaning-myrtle"
+  },
+  {
+   "id": "2f17fb42-9576-4937-8564-2dc08d1f1a82",
+   "cat": "entertainment",
+   "q": "Který módní doplněk Elton John sbírá a nosí v těch nejbláznivějších podobách?",
+   "options": [
+    "Motýlky",
+    "Deštníky",
+    "Brýle"
+   ],
+   "answer": 2,
+   "story": "Výstřední brýle patří k jeho vystupování stejně jako klavír a třpytivé kostýmy.",
+   "source": "https://collections.vam.ac.uk/item/O184381/spectacles-worn-by-elton-john-spectacles-frame-france"
+  },
+  {
+   "id": "9f216a66-4992-402c-86ad-c33b2d05a2f9",
+   "cat": "sports",
+   "q": "Co ze skoku do výšky nastavíme někomu moc vysoko, když po něm chceme nemožné?",
+   "options": [
+    "Síť",
+    "Branku",
+    "Laťku"
+   ],
+   "answer": 2,
+   "story": "Vysoko nastavená laťka znamená velké nároky. Skokan do výšky ji musí překonat a neshodit.",
+   "source": "https://ssjc.ujc.cas.cz/search.php?hledej=Hledat&heslo=la%C5%A5ka&sti=EMPTY&where=hesla&hsubstr=no"
+  }
+ ],
+ [
+  {
+   "id": "91994b25-232c-48fc-981c-7cb5e66cce7c",
+   "cat": "food-everyday",
+   "q": "V mléce kterého zvířete se podle legendy koupala Kleopatra?",
+   "options": [
+    "Kozy",
+    "Oslice",
+    "Velbloudice"
+   ],
+   "answer": 1,
+   "story": "Koupele v oslím mléce jí podle legendy měly pomáhat udržet krásnou pleť.",
+   "source": "https://en.wikipedia.org/wiki/Milk_bath"
+  },
+  {
+   "id": "f6f835eb-bd53-495e-8f57-68c1883727d6",
+   "cat": "geography-world",
+   "q": "Co má bernardýn na obrázcích z hor pověšené na krku?",
+   "options": [
+    "Zvonek",
+    "Soudek",
+    "Lékárničku"
+   ],
+   "answer": 1,
+   "story": "Bernardýni opravdu pomáhali mnichům v Alpách hledat lidi ztracené ve sněhu. Soudek s alkoholem je ale jen legenda.",
+   "source": "https://en.wikipedia.org/wiki/St._Bernard_(dog)"
+  },
+  {
+   "id": "ad0b86aa-c961-41d9-9d5a-10b0b95b8be0",
+   "cat": "movies-music",
+   "q": "Čím se Harry Potter s Ronem dostanou do Bradavic, když nestihnou vlak?",
+   "options": [
+    "Na koštěti",
+    "Létajícím autem",
+    "Na drakovi"
+   ],
+   "answer": 1,
+   "story": "Vezmou si kouzelný ford Anglia Ronova tatínka. Let skončí nárazem do Vrby mlátičky.",
+   "source": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets"
+  },
+  {
+   "id": "322639cc-b32e-4304-91c6-8d61751f4ca9",
+   "cat": "history",
+   "q": "Co podle pověsti nedokázali zlomit tři synové velkomoravského krále Svatopluka?",
+   "options": [
+    "Železný meč",
+    "Dubový kmen",
+    "Svázané pruty"
+   ],
+   "answer": 2,
+   "story": "Jednotlivé pruty synové zlomili snadno, ale celý svazek ne. Svatopluk jim tak ukázal, že silní budou, jen když budou držet spolu.",
+   "source": "https://en.wikipedia.org/wiki/Svatopluk_I_of_Moravia"
+  },
+  {
+   "id": "030ec7db-221f-4666-b140-d2245747d381",
+   "cat": "sports",
+   "q": "Která věc z bytu dala jméno jezdícímu pásu, který v Krkonoších vozí malé lyžaře do kopce?",
+   "options": [
+    "Matrace",
+    "Ubrus",
+    "Koberec"
+   ],
+   "answer": 2,
+   "story": "Říká se mu lyžařský nebo taky kouzelný koberec. Děti se na něj postaví i s lyžemi a pás je vyveze nahoru.",
+   "source": "https://wiki.openstreetmap.org/wiki/Cs:Tag:aerialway%3Dmagic_carpet"
+  }
+ ],
+ [
+  {
+   "id": "ef704a88-7a7a-4de2-a403-0eda3fa52f28",
+   "cat": "geography-world",
+   "q": "Které z těchto barevných moří na dnešní mapě světa nenajdete?",
+   "options": [
+    "Černé moře",
+    "Zelené moře",
+    "Žluté moře"
+   ],
+   "answer": 1,
+   "story": "Žluté moře opravdu existuje, leží mezi Čínou a Korejským poloostrovem. Jméno má podle nažloutlých usazenin, které do něj přinášejí řeky.",
+   "source": "https://en.wikipedia.org/wiki/List_of_seas"
+  },
+  {
+   "id": "e017e3aa-5986-46fa-86a3-9e65e6086312",
+   "cat": "science-nature",
+   "q": "Který strom nám dává proutky na pomlázku a jeho kůrou se kdysi léčila bolest?",
+   "options": [
+    "Vrba",
+    "Olše",
+    "Habr"
+   ],
+   "answer": 0,
+   "story": "Vrbová kůra obsahuje salicin, látku příbuznou s účinnou látkou aspirinu. A mladé vrbové proutky jsou ohebné, takže se z nich dobře plete.",
+   "source": "https://cs.wikipedia.org/wiki/Pomlázka"
+  },
+  {
+   "id": "40f8ca34-fa48-4abd-ab9d-befee2fd58f4",
+   "cat": "history",
+   "q": "Na jakém postu hrával filmový komik Vlasta Burian fotbal za Spartu?",
+   "options": [
+    "Útočník",
+    "Obránce",
+    "Brankář"
+   ],
+   "answer": 2,
+   "story": "Král komiků byl i nadaný sportovec a za Spartu chytal v bráně.",
+   "source": "https://cs.wikipedia.org/wiki/Vlasta_Burian"
+  },
+  {
+   "id": "14df319c-f3d8-413a-a159-179776ebd63e",
+   "cat": "movies-music",
+   "q": "Jak něžně říká Glum prstenu v Pánovi prstenů?",
+   "options": [
+    "Broučku",
+    "Poklad",
+    "Milášek"
+   ],
+   "answer": 2,
+   "story": "Glum je prstenem úplně posedlý a v originále mu říká „my precious“.",
+   "source": "https://cteni-online.webnode.cz/pan-prstenu-dve-veze/kniha-ctvrta/kapitola-prvni/"
+  },
+  {
+   "id": "f7ed4b44-2daa-468c-b5de-540bb1e5dab5",
+   "cat": "food-everyday",
+   "q": "Ke kterému kusu nábytku se v úvodní znělce sbíhá celá rodina Simpsonových?",
+   "options": [
+    "K jídelnímu stolu",
+    "K posteli",
+    "Ke gauči"
+   ],
+   "answer": 2,
+   "story": "Scénka s gaučem na konci znělky se obměňuje, takže rodinu u něj pokaždé může čekat jiné překvapení.",
+   "source": "https://en.wikipedia.org/wiki/The_Simpsons_opening_sequence"
+  }
+ ],
+ [
+  {
+   "id": "321950f1-8a13-4df4-9d6f-77cc88173154",
+   "cat": "entertainment",
+   "q": "Jaké obří sochy lezou po žižkovské televizní věži v Praze?",
+   "options": [
+    "Kočky",
+    "Miminka",
+    "Opice"
+   ],
+   "answer": 1,
+   "story": "Obří lezoucí miminka vytvořil sochař David Černý.",
+   "source": "https://en.wikipedia.org/wiki/Babies_(%C4%8Cern%C3%BD)"
+  },
+  {
+   "id": "80bfa640-ab33-4920-ba88-aaf6333573df",
+   "cat": "science-nature",
+   "q": "Kterou školní potřebou píšete stejným prvkem, ze kterého je diamant?",
+   "options": [
+    "Křídou",
+    "Štětcem",
+    "Tužkou"
+   ],
+   "answer": 2,
+   "story": "V tuze je grafit a ten je stejně jako diamant z uhlíku. Liší se tím, jak jsou v nich atomy uspořádané.",
+   "source": "https://cs.wikipedia.org/wiki/Grafit"
+  },
+  {
+   "id": "dc3d161c-a499-47c6-80b3-a0debb569917",
+   "cat": "movies-music",
+   "q": "Kterou řeku máme přejít podle známé písně Heleny Vondráčkové?",
+   "options": [
+    "Jordán",
+    "Vltavu",
+    "Dunaj"
+   ],
+   "answer": 0,
+   "story": "Píseň se jmenuje Přejdi Jordán. Jordán je řeka na Blízkém východě, kterou známe z Bible.",
+   "source": "https://english.radio.cz/take-your-legs-your-shoulders-8596059"
+  },
+  {
+   "id": "5ac0d1e8-c3ce-4e3b-ba4f-a4e4148bbf42",
+   "cat": "history",
+   "q": "Kteří ptáci podle pověsti zachránili Řím tím, že v noci spustili křik?",
+   "options": [
+    "Vrány",
+    "Husy",
+    "Orli"
+   ],
+   "answer": 1,
+   "story": "Husy na pahorku Kapitol podle pověsti probudily obránce, když se k nim v noci plížili Galové.",
+   "source": "https://en.wikipedia.org/wiki/Marcus_Manlius_Capitolinus"
+  },
+  {
+   "id": "7e12d680-a6f3-4fe4-a08b-f46d2bece50c",
+   "cat": "sports",
+   "q": "Které pivo se jmenuje stejně jako pohanský bůh, jehož socha stojí u cesty z Pusteven?",
+   "options": [
+    "Gambrinus",
+    "Krušovice",
+    "Radegast"
+   ],
+   "answer": 2,
+   "story": "Socha boha Radegasta stojí u hřebenové cesty z Pusteven na Radhošť a pivo Radegast se vaří v Nošovicích.",
+   "source": "https://en.wikipedia.org/wiki/Radegast_(statue)"
+  }
+ ],
+ [
+  {
+   "id": "771bf997-bb75-4c64-a14f-cb275f5f662e",
+   "cat": "geography-world",
+   "q": "Z čeho je vyrobený slavný lustr v Sedlci u Kutné Hory?",
+   "options": [
+    "Z lidských kostí",
+    "Z jeleního paroží",
+    "Z křišťálu"
+   ],
+   "answer": 0,
+   "story": "Lustr visí v sedlecké kostnici. Z kostí je tam i erb rodu Schwarzenbergů.",
+   "source": "https://en.wikipedia.org/wiki/Sedlec_Ossuary"
+  },
+  {
+   "id": "c6807fc6-2b0c-4271-9164-e7e08b52d0bd",
+   "cat": "food-everyday",
+   "q": "Který zákusek se jmenuje stejně jako dětská hračka, která se točí ve větru?",
+   "options": [
+    "Věneček",
+    "Laskonka",
+    "Větrník"
+   ],
+   "answer": 2,
+   "story": "Větrník z cukrárny je z odpalovaného těsta, uvnitř má krém a nahoře karamelovou polevu.",
+   "source": "https://cs.wiktionary.org/wiki/v%C4%9Btrn%C3%ADk"
+  },
+  {
+   "id": "bdebe3f6-b090-4009-8da1-0b80e1514991",
+   "cat": "movies-music",
+   "q": "Co probouzí k životu Golema ve filmu Císařův pekař a pekařův císař?",
+   "options": [
+    "Šém",
+    "Kouzelný prsten",
+    "Zlatý klíč"
+   ],
+   "answer": 0,
+   "story": "Bez šému je Golem jen nehybná hliněná socha. Ve filmu ho shání císař Rudolf druhý, kterého hraje Jan Werich.",
+   "source": "https://ct24.ceskatelevize.cz/clanek/kultura/werich-se-strida-v-roli-cisare-a-pekare-uz-70-let-sam-si-vymohl-vymenu-rezisera-a-navrat-natasi-goll-25684"
+  },
+  {
+   "id": "46737993-b405-4e91-bd03-a5c01f7957ae",
+   "cat": "history",
+   "q": "Který slavný český skladatel miloval parní lokomotivy?",
+   "options": [
+    "Bedřich Smetana",
+    "Leoš Janáček",
+    "Antonín Dvořák"
+   ],
+   "answer": 2,
+   "story": "Antonín Dvořák byl velký obdivovatel parních lokomotiv. V Praze se na ně chodil dívat na nádraží.",
+   "source": "https://en.wikipedia.org/wiki/Anton%C3%ADn_Dvo%C5%99%C3%A1k"
+  },
+  {
+   "id": "4347b19a-38f3-499b-908f-db205eba74e5",
+   "cat": "entertainment",
+   "q": "Co ve Scooby-Doo každou chvíli ztrácí chytrá Velma?",
+   "options": [
+    "Baterku",
+    "Brýle",
+    "Lupu"
+   ],
+   "answer": 1,
+   "story": "Velma bez brýlí skoro nic nevidí, a tak je pak musí hledat poslepu po zemi.",
+   "source": "https://en.wikipedia.org/wiki/Velma_Dinkley"
+  }
+ ],
+ [
+  {
+   "id": "86b9907e-883f-4b4d-b324-4453c58a2b92",
+   "cat": "science-nature",
+   "q": "U které kočkovité šelmy poznáte samce na první pohled podle účesu?",
+   "options": [
+    "Tygr",
+    "Levhart",
+    "Lev"
+   ],
+   "answer": 2,
+   "story": "Dospělý lev má kolem hlavy a krku hustou hřívu, zatímco lvice ji obvykle nemá.",
+   "source": "https://en.wikipedia.org/wiki/Lion"
+  },
+  {
+   "id": "e7ad6589-02f3-4add-8be5-73ba9cfbb42f",
+   "cat": "sports",
+   "q": "Který komiksový hrdina dal jméno cviku, při kterém vleže na břiše zvedáte natažené ruce i nohy?",
+   "options": [
+    "Superman",
+    "Batman",
+    "Spider-Man"
+   ],
+   "answer": 0,
+   "story": "Cvik se jmenuje superman, protože s nataženýma rukama i nohama nad zemí vypadáte jako Superman, když letí. Posilujete při něm hlavně záda a hýždě.",
+   "source": "https://www.healthline.com/health/fitness/superman-exercise"
+  },
+  {
+   "id": "99472831-bf1e-402f-b9be-81013318d39c",
+   "cat": "history",
+   "q": "Co si Horymír přál naposledy udělat, než ho popraví?",
+   "options": [
+    "Napít se vína",
+    "Projet se na koni",
+    "Rozloučit se s manželkou"
+   ],
+   "answer": 1,
+   "story": "Kníže Křesomysl mu poslední jízdu dovolil. Kůň Šemík pak s Horymírem přeskočil hradby Vyšehradu a zachránil mu život.",
+   "source": "https://english.radio.cz/node/8125137"
+  },
+  {
+   "id": "f5de2c59-f002-4bb4-aa5a-f4a8229f3aa2",
+   "cat": "movies-music",
+   "q": "Na čem jezdí do školy Marty z filmu Návrat do budoucnosti?",
+   "options": [
+    "Na kole",
+    "Na kolečkových bruslích",
+    "Na skateboardu"
+   ],
+   "answer": 2,
+   "story": "Marty se na skateboardu přidržuje projíždějících aut a nechá se od nich táhnout.",
+   "source": "https://www.shmoop.com/study-guides/back-to-the-future/scene-2-summary.html"
+  },
+  {
+   "id": "fbb02314-9da1-471a-a8ce-94fea964c612",
+   "cat": "food-everyday",
+   "q": "Kolikrát za den ukážou správný čas ručičkové hodiny, které stojí?",
+   "options": [
+    "Jednou",
+    "Ani jednou",
+    "Dvakrát"
+   ],
+   "answer": 2,
+   "story": "Ciferník má jen dvanáct hodin, ale den jich má čtyřiadvacet. Každý čas na ciferníku tak přijde na řadu jednou dopoledne a jednou odpoledne.",
+   "source": "https://www.cut-the-knot.org/do_you_know/watch.shtml"
+  }
+ ],
+ [
+  {
+   "id": "bf44d3a6-4068-4ec9-9e3c-9df7645536f3",
+   "cat": "sports",
+   "q": "Jak se jmenuje český komediální seriál o vesnických fotbalistech z Houslic?",
+   "options": [
+    "Okresní přebor",
+    "Hlavní výhra",
+    "Horákovi"
+   ],
+   "answer": 0,
+   "story": "Trenéra a kapitána houslických fotbalistů Jiřího Luňáka v něm hraje Ondřej Vetchý.",
+   "source": "https://cs.wikipedia.org/wiki/Okresn%C3%AD_p%C5%99ebor"
+  },
+  {
+   "id": "e2a2091e-be62-4d56-86a2-16b0c3c620a8",
+   "cat": "food-everyday",
+   "q": "Darovanému koni na zuby nehleď. Co se dá podle zubů u koně odhadnout?",
+   "options": [
+    "Jeho rychlost",
+    "Jeho věk",
+    "Jeho cena"
+   ],
+   "answer": 1,
+   "story": "Koňské zuby se s věkem opotřebovávají a mění. Přísloví radí, abychom u dárku nehledali chyby.",
+   "source": "https://en.wikipedia.org/wiki/Horse_teeth"
+  },
+  {
+   "id": "16a832a8-17c5-45d6-9dc0-3805b8e211c4",
+   "cat": "movies-music",
+   "q": "Která tekutina způsobí, že se chlupatý mazlíček ve filmu Gremlins začne množit?",
+   "options": [
+    "Mléko",
+    "Olej",
+    "Voda"
+   ],
+   "answer": 2,
+   "story": "Když se mazlíček Gizmo namočí, vyskočí z něj další chlupatí tvorové. Ti se po jídle snědeném po půlnoci promění ve zlé gremliny.",
+   "source": "https://en.wikipedia.org/wiki/Gremlins"
+  },
+  {
+   "id": "e48e16ad-71e7-4880-95c1-632bb883e4b7",
+   "cat": "history",
+   "q": "Kde leží klobouk ve slavné písničce Voskovce, Wericha a Ježka?",
+   "options": [
+    "Na lavičce",
+    "Pod mostem",
+    "Ve křoví"
+   ],
+   "answer": 2,
+   "story": "Písnička se jmenuje Klobouk ve křoví. Text napsali Voskovec s Werichem a hudbu složil Jaroslav Ježek.",
+   "source": "https://english.radio.cz/node/8571575"
+  },
+  {
+   "id": "89b86c1b-2113-4534-a4e7-2e2c674ba13d",
+   "cat": "entertainment",
+   "q": "Jakou barvu má čepice Taťky Šmouly?",
+   "options": [
+    "Modrá",
+    "Červená",
+    "Bílá"
+   ],
+   "answer": 1,
+   "story": "Taťka Šmoula má červenou čepici i kalhoty, zatímco ostatní Šmoulové obvykle nosí bílé.",
+   "source": "https://en.wikipedia.org/wiki/Papa_Smurf"
+  }
+ ],
+ [
+  {
+   "id": "7f35974e-431f-45b4-b955-dee92c240b0c",
+   "cat": "geography-world",
+   "q": "Jaké zvíře je ve skutečnosti brněnský drak, který visí ve Staré radnici?",
+   "options": [
+    "Varan",
+    "Krokodýl",
+    "Velryba"
+   ],
+   "answer": 1,
+   "story": "V průchodu Staré radnice visí vycpaný krokodýl. Brňané mu ale podle pověsti říkají drak.",
+   "source": "https://cs.wikipedia.org/wiki/Brn%C4%9Bnsk%C3%BD_drak"
+  },
+  {
+   "id": "c2d8fd7d-d5cd-4d13-8ee2-e449e9edfe3b",
+   "cat": "science-nature",
+   "q": "Kterou vysokou houbu s velkým šupinatým kloboukem smažíme v trojobalu jako řízek?",
+   "options": [
+    "Bedla",
+    "Liška",
+    "Klouzek"
+   ],
+   "answer": 0,
+   "story": "Bedla vysoká má velký plochý klobouk, který se dá obalit a usmažit vcelku. Její tuhý třeň se na řízek nehodí.",
+   "source": "https://cs.wikipedia.org/wiki/Bedla_vysok%C3%A1"
+  },
+  {
+   "id": "461b2f39-c172-49c7-a751-15890ea6eefd",
+   "cat": "movies-music",
+   "q": "Které zvíře dostane čeledín za první léto v písničce Když jsem já sloužil?",
+   "options": [
+    "Kachna",
+    "Husa",
+    "Kuře"
+   ],
+   "answer": 2,
+   "story": "V první sloce se zpívá: „Vysloužil jsem si kuřátko za to.“",
+   "source": "https://www.yousongs.cz/pisen/262-Lidove-pisne-Kdyz-jsem-ja-slouzil.aspx"
+  },
+  {
+   "id": "5066962d-b4ec-469f-b4fb-9ea4ceed9ba0",
+   "cat": "history",
+   "q": "Jaký obrázek Václav Havel rád přikresloval ke svému podpisu?",
+   "options": [
+    "Srdíčko",
+    "Usměváček",
+    "Sluníčko"
+   ],
+   "answer": 0,
+   "story": "Srdíčko u podpisu se stalo Havlovým poznávacím znamením. Kreslil ho i čtenářům do knih.",
+   "source": "https://ct24.ceskatelevize.cz/clanek/kultura/teckou-za-havlovym-podpisem-byvalo-srdce-259775"
+  },
+  {
+   "id": "42d54e28-c3af-43e6-825b-dfebdd2884f9",
+   "cat": "food-everyday",
+   "q": "Kam se doporučuje dát kalhoty s přilepenou žvýkačkou, aby šla snadno odloupnout?",
+   "options": [
+    "Do mrazáku",
+    "Do trouby",
+    "Do sušičky"
+   ],
+   "answer": 0,
+   "story": "Žvýkačka v mrazu ztvrdne a přestane se lepit, takže se dá z látky odloupnout nebo opatrně seškrábnout.",
+   "source": "https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/chewing-gum-stains"
+  }
+ ],
+ [
+  {
+   "id": "f20ee29e-df7d-4f76-82f1-f4f171596a67",
+   "cat": "sports",
+   "q": "Které zvíře má ve znaku hokejový klub z Pittsburghu, za který hrál Jaromír Jágr?",
+   "options": [
+    "Tučňák",
+    "Mrož",
+    "Lední medvěd"
+   ],
+   "answer": 0,
+   "story": "Klub se jmenuje Pittsburgh Penguins, česky Tučňáci. Tučňák v jeho znaku má na nohou brusle a drží hokejku.",
+   "source": "https://en.wikipedia.org/wiki/Pittsburgh_Penguins"
+  },
+  {
+   "id": "636c39a3-be26-42ff-a83e-736c5ba1e5e6",
+   "cat": "science-nature",
+   "q": "Do které části těla se praštíte, když vám náraz rozbrní ruku až po malíček?",
+   "options": [
+    "Loket",
+    "Rameno",
+    "Zápěstí"
+   ],
+   "answer": 0,
+   "story": "V lokti vede těsně pod kůží loketní nerv. Když do něj narazíte, brnění vystřelí až do malíčku.",
+   "source": "https://en.wikipedia.org/wiki/Ulnar_nerve"
+  },
+  {
+   "id": "eedded9f-7297-4927-8d81-0db966c7524c",
+   "cat": "geography-world",
+   "q": "Které zvíře mají ve znaku na dresu francouzští fotbalisté?",
+   "options": [
+    "Kohouta",
+    "Lva",
+    "Orla"
+   ],
+   "answer": 0,
+   "story": "Kohout je neoficiální symbol Francie. Latinské slovo gallus totiž znamenalo kohouta i obyvatele Galie.",
+   "source": "https://en.wikipedia.org/wiki/France_national_football_team"
+  },
+  {
+   "id": "8b2fb9b4-fbe4-43f3-b0c9-8f1e4f47bafe",
+   "cat": "movies-music",
+   "q": "Ze které země pochází herec, který hrál Otíka ve filmu Vesničko má středisková?",
+   "options": [
+    "Z Polska",
+    "Z Rumunska",
+    "Z Maďarska"
+   ],
+   "answer": 2,
+   "story": "Otíka hrál maďarský herec János Bán.",
+   "source": "https://cs.wikipedia.org/wiki/J%C3%A1nos_B%C3%A1n"
+  },
+  {
+   "id": "5ba900a8-519a-48b2-9b42-6bca2fafacb8",
+   "cat": "entertainment",
+   "q": "Jaký kus oblečení si Krtek přál kvůli velkým kapsám?",
+   "options": [
+    "Kabát",
+    "Zástěru",
+    "Kalhoty"
+   ],
+   "answer": 2,
+   "story": "Vypráví o tom film Jak krtek ke kalhotkám přišel. Krtek chtěl mít kapsy na své věci a s výrobou kalhotek mu pomohla ostatní zvířátka.",
+   "source": "https://www.megaknihy.cz/krtek/325638-jak-krtek-ke-kalhotkam-prisel.html"
+  }
+ ]
+]

@@ -14,6 +14,7 @@ import shutil
 import sys
 from pathlib import Path
 
+import daily
 import fresh
 import topics
 
@@ -91,6 +92,8 @@ def with_beacon_csp(page: str) -> str:
         page = page.replace("script-src 'unsafe-inline'", f"script-src 'unsafe-inline' {script}", 1)
     else:
         page = page.replace("style-src 'unsafe-inline';", f"style-src 'unsafe-inline'; script-src {script};", 1)
+    if "connect-src 'self'" in page:  # the daily quiz loads its questions and sends its counters
+        return page.replace("connect-src 'self'", f"connect-src 'self' {connect}", 1)
     return page.replace("base-uri 'none'", f"connect-src {connect}; base-uri 'none'", 1)
 
 
@@ -155,6 +158,8 @@ def footer(lang: str) -> str:
     part = (SRC / "footer.html").read_text("utf-8").strip()
     label = html.escape(topics.load(SRC, lang)[0]["title.prefix"])  # #223: question pages
     hub = f'<a href="{topics.hub(lang)}">{label}</a>\n        '
+    if lang in daily.SLUGS:  # #220
+        hub = f'<a href="{daily.path(lang)}">{html.escape(daily.load(SRC, lang)[0]["page.name"])}</a>\n        ' + hub
     part = part + beacon()  # the footer ends every page that uses it, just before </body>
     part = part.replace("{{gen.made}}", LANGS[lang] + ARTICLE[lang])
     return part.replace("{{gen.home}}", LANGS[lang]).replace("{{gen.social}}", social).replace("{{gen.topics}}", hub)
@@ -193,6 +198,8 @@ def sitemap() -> str:
     for p in topics.pages(SRC, SITE, STORE):
         links = "".join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{SITE + u}"/>' for c, u in p["alternates"].items())
         urls.append(f"<url><loc>{SITE + p['path']}</loc>{links}</url>")
+    links = "".join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{SITE + daily.path(c)}"/>' for c in daily.SLUGS)
+    urls += [f"<url><loc>{SITE + daily.path(c)}</loc>{links}</url>" for c in daily.SLUGS]
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
             + "\n".join(urls) + "\n</urlset>\n")
@@ -338,6 +345,19 @@ def write_topics(strings: dict, live: dict | None = None, only_fresh: bool = Fal
         target.write_text(with_beacon_csp(strings_pass(page, lang, strings[lang], set())), "utf-8")
 
 
+def write_daily(strings: dict) -> None:
+    """The daily quiz (#220): one page per language in daily.SLUGS and a small question file per day."""
+    shell = (SRC / "daily.html").read_text("utf-8")
+    for lang in daily.SLUGS:
+        base = {"gen.fonts": FONTS, "gen.store": html.escape(topics.store(lang, STORE[lang], "daily")),
+                "gen.store.id": APP_STORE_ID, "gen.footer": footer(lang), "gen.site": SITE, "gen.langs": LANGS}
+        page = daily.render(shell, SRC, lang, base, KEY)
+        target = OUT / daily.path(lang).strip("/") / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(with_beacon_csp(strings_pass(page, lang, strings[lang], set())), "utf-8")
+        daily.write_days(SRC, OUT, lang)
+
+
 def render(template: str, lang: str, strings: dict) -> str:
     # Offer (never force) the browser's language: every page carries the three one-line prompts.
     suggest = {code: {"text": load(code)["suggest.text"], "go": load(code)["suggest.go"], "url": path}
@@ -358,7 +378,7 @@ def render(template: str, lang: str, strings: dict) -> str:
         "gen.store": html.escape(topics.store(lang, STORE[lang], "home")),
         "gen.store.id": APP_STORE_ID,
         "gen.beta": BETA,
-        "gen.fresh": topics.fresh_link(SRC, lang),
+        "gen.fresh": daily.pill(SRC, lang) or topics.fresh_link(SRC, lang),
         "gen.qnav": nav,
         "gen.qsection": section,
     }
@@ -382,6 +402,7 @@ def main() -> int:
     base = set(strings["en"])
     errors = [e for lang in LANGS for e in lint(lang, strings[lang], base)]
     errors += topics.lint(SRC, DASH, TAG)
+    errors += daily.lint(SRC, DASH)
     art_base = set(article_strings("en"))
     errors += [e.replace(f"{lang}:", f"articles/how-made.{lang}:", 1) for lang in LANGS for e in lint(lang, article_strings(lang), art_base)]
     if errors:
@@ -403,6 +424,7 @@ def main() -> int:
             target.write_text(render_legal(legal, page, lang, strings[lang]), "utf-8")
             print(f"wrote {target.relative_to(ROOT)} ({target.stat().st_size:,} bytes)")
     write_topics(strings)
+    write_daily(strings)
     for lang, path in LANGS.items():
         target = OUT / path.strip("/") / f"{ARTICLE[lang]}.html"
         target.write_text(render_article(lang, strings[lang]), "utf-8")

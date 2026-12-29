@@ -136,7 +136,8 @@ def test_the_ordinary_draw_never_admits_a_sound():
 async def test_the_drawn_sound_is_what_the_player_gets():
     retriever = QuestionRetriever(question_store=MagicMock())
     retriever._sound_question = AsyncMock(return_value=_question("snd1"))
-    assert (await retriever.get_next_question(_session())).id == "snd1"
+    regular = _session(server_excluded_ids=["played-before"])
+    assert (await retriever.get_next_question(regular)).id == "snd1"
 
 
 @pytest.mark.asyncio

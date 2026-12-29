@@ -1,0 +1,69 @@
+{
+ "keep": [
+  "a421a6ef-6b5a-4caf-9daf-5cba9f0e2657",
+  "d633d9b0-3fcf-41e1-8162-563baa134705",
+  "399b5bc4-582a-4849-bdca-17096839974c",
+  "901b8571-89aa-4c5d-b5ea-4a30b2e85a98",
+  "d36efc93-1632-4d6a-a41e-838c254529c5",
+  "6c6af377-1bef-4799-bb00-dfb9d17a1e62",
+  "ace68e73-e8b6-4ad5-bb30-40c37a81e31a",
+  "e26b0da1-8454-4a96-b2f6-ab08f214487a",
+  "efbbbc89-0a64-4301-bb19-5f76de31917b",
+  "663358b5-786c-4185-a713-393cc63da419",
+  "e7970fea-cc6b-41f7-b8bc-0cf76e535064",
+  "d4294e13-b522-4607-b05f-649dc0dcef2f",
+  "320f7cb3-e36e-489b-ae47-8c74c1fa67aa",
+  "a6c94990-5b09-47b3-b017-84059a08fa8f",
+  "8673f61f-f25e-4317-a2c7-82680f374f6a",
+  "99afb33b-caed-42ac-9eda-9417eb93d425",
+  "e1d8764a-6ff0-4c5a-b46f-d688e82cb198",
+  "4fc44730-ed47-4ea7-b4a9-236fc4359ea0",
+  "1d628c2e-38db-456d-852a-89455e14dfab",
+  "64b831bb-d196-4075-aa58-3d72926904b9",
+  "91e92d4e-9bc8-4255-999b-332967ead963",
+  "ab2e80a5-1364-43e7-969e-29337baf370f",
+  "429d80ee-d0fa-4039-9401-869f51631b2e",
+  "90457deb-9eff-4bae-826c-ae549ac625b5",
+  "e1151789-ca0a-4207-be40-a50bb96ba021",
+  "039b380b-2d9b-4dda-b79e-579ede9b05c1",
+  "419d9320-0573-4aa5-b59c-6820ccbb9eaf",
+  "c7df8ba6-3065-41a6-99fb-3e7496bdb609",
+  "d75a4166-99e2-435a-95c5-44b597e89d6f",
+  "5c770868-8480-4a22-8a8e-15eed85a13b4",
+  "3dca42cb-f481-4e6d-951c-aef963575ae5"
+ ],
+ "drop": [
+  {
+   "id": "941087ba-8689-4dce-b9ab-956271ed7f58",
+   "why": "dup_set",
+   "note": "Same fact as 320f7cb3. The shorter one is kept.",
+   "pass": 1
+  },
+  {
+   "id": "8263c342-7b32-49e9-b62a-3625e2af479f",
+   "why": "dup_live",
+   "note": "LIVE already asks which runner celebrated with a lightning gesture.",
+   "pass": 1
+  },
+  {
+   "id": "963c091c-f2e6-4bd8-80dc-656924a36abb",
+   "why": "dup_live",
+   "note": "LIVE already has the question about Paul the Octopus at the 2010 World Cup.",
+   "pass": 1
+  },
+  {
+   "id": "00981218-b9df-4738-b456-8861e071bdcc",
+   "why": "dup_set",
+   "note": "Same as 91e92d4e, which is kept because its wording with «часто» is more accurate.",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "a421a6ef-6b5a-4caf-9daf-5cba9f0e2657",
+   "field": "explanation",
+   "new": "Суддя бризкає піну з балончика, який носить на поясі. Приблизно за хвилину вона зникає сама.",
+   "why": "Факт вірний (піна з балончика на поясі судді), але Wikipedia каже, що відмітка зникає приблизно за хвилину, а не за кілька хвилин."
+  }
+ ]
+}

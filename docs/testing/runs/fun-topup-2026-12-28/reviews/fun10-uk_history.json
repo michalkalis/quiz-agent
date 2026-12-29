@@ -1,0 +1,76 @@
+{
+ "keep": [
+  "eb806e8d-415d-49f7-ad67-fcce3ebefbba",
+  "d93c0a3b-6c80-4e1f-9139-b5cfe0026786",
+  "e50ec22a-5ad1-4863-9456-6fc108450e94",
+  "20ec54ef-cca5-4786-a249-96927dbb84ad",
+  "2a4130fe-620b-41ff-b2d9-8eaa2b4c3b4e",
+  "20911c0f-36c0-47e3-89fa-9a55a349e119",
+  "a27f85be-0aa4-4f4b-b6a2-bf8d95db7d72",
+  "3cfc3883-a722-4029-bace-921d0dc71265",
+  "655d0e30-f73b-4b5a-b911-b3f0f70726b4",
+  "abc339c6-74a2-4467-8c94-b7aad0f33dfa",
+  "fe8ebb73-e2d9-4b6c-a02d-d57441109cba",
+  "67e2dd82-bff5-4872-b385-dafdcb026ed1",
+  "578984fe-c88b-4c9f-8b22-6e6638a1bad2",
+  "efe16125-ccd9-45f9-adad-4b9a0d08862c",
+  "94d6bed1-d48e-49cd-a5be-af064f8a2ee9",
+  "3d3fcbcd-769a-4f6c-97dc-5d7984ed250e",
+  "a0e78271-cd20-4559-bc95-31e86d6bd048",
+  "05e74ec0-b28f-4747-bf6d-305b5dd20715",
+  "7f2d9340-5674-43b6-88b9-26877dbfb958",
+  "05972ac6-a404-4b27-b5d3-33ffe4ca9a00",
+  "78ea7b4a-5c7d-4c34-8256-a90b9b08663e",
+  "26a63520-0256-4298-84e0-43a599d8ef2d",
+  "adba66d5-52f5-42a5-8890-9840fa21a204",
+  "3a302e43-6157-4d5c-bb2f-cf29b33d3ac5",
+  "116b694c-ce09-4f4d-977a-e0c227a206a6",
+  "7c3a7204-6efb-40d3-bd8a-969f081ec514",
+  "9a330a60-45ce-4705-8a0b-d4e336b45e0d",
+  "561c3ef5-03be-4e70-9854-4839a26a5bbb",
+  "13024009-48a0-43fc-b06f-413279a5db1d",
+  "d1a264e0-995a-44b9-80a4-d4d617740d3c",
+  "ee9404c6-820c-4c52-8397-393e6b7ae87a",
+  "dac76b04-58dd-4d50-81f3-55df729c9dcb"
+ ],
+ "drop": [
+  {
+   "id": "b375c70f-8441-4a26-a470-c3cf7267e3d6",
+   "why": "dup_set",
+   "note": "Same Cleopatra milk-bath fact as 3cfc3883",
+   "pass": 1
+  },
+  {
+   "id": "b0fb3d4c-586d-4938-992d-1a51e74befd7",
+   "why": "violence",
+   "note": "Titanic disaster and the people who could not be saved",
+   "pass": 1
+  },
+  {
+   "id": "ff81aa3b-a755-4e90-8007-f75c56ba31e0",
+   "why": "dup_live",
+   "note": "The live Roksolana/Hurrem question already states that Roksolana is Hurrem",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "7c3a7204-6efb-40d3-bd8a-969f081ec514",
+   "field": "source_url",
+   "new": "https://www.woodrowwilson.org/blog-podcast/2019/4/2/wilsons-sheep",
+   "why": "Вівці справді косили газони; джерело не згадує Вілсона, тому для пояснення краще сторінка Woodrow Wilson Library (отара з 1918)."
+  },
+  {
+   "id": "7c3a7204-6efb-40d3-bd8a-969f081ec514",
+   "field": "source_excerpt",
+   "new": "The flock began grazing in spring 1918 and helped conserve manpower.",
+   "why": "Вівці справді косили газони; джерело не згадує Вілсона, тому для пояснення краще сторінка Woodrow Wilson Library (отара з 1918)."
+  },
+  {
+   "id": "d1a264e0-995a-44b9-80a4-d4d617740d3c",
+   "field": "explanation",
+   "new": "За легендою, це віщувало, що Сірко все життя «гризтиме» ворогів.",
+   "why": "Легенда про зуби підтверджена, але в джерелі немає слів батька; пояснення треба привести до джерела (сам Сірко «гризтиме» ворогів)."
+  }
+ ]
+}

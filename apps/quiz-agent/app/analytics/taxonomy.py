@@ -100,6 +100,12 @@ SERVER_EVENTS: dict[str, frozenset[str]] = {
     "quiz_shared": frozenset({"kind", "language", "question_count"}),
     "shared_quiz_opened": frozenset({"kind", "source"}),
     "shared_quiz_finished": frozenset({"kind", "players", "questions_asked"}),
+    # #220: the daily quiz on trubbo.app, always anonymous. step = opened |
+    # finished | shared | store (the App Store button) | rated (a tap on "did you
+    # like this question"); score only on finished, question_id + liked on rated.
+    "web_daily": frozenset(
+        {"step", "language", "platform", "score", "question_id", "liked"}
+    ),
     # #239: the daily crew. viewed = the week's table was loaded (members =
     # people in it besides the player); removed = one person taken out.
     "daily_crew_viewed": frozenset({"members"}),

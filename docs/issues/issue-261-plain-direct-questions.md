@@ -1,7 +1,7 @@
 # #261 — Priame, jednoduché otázky
 
 **Triage:** enhancement · in-progress
-**Status:** 2026-12-28: prvá týždenná dávka je v produkcii: 394 z 580 skrátených otázok a 181 zo 198 opráv textu prešlo bránami ([záznam](../testing/runs/shorten-week1-2026-12-26/README.md)). Zo 106 otázok s vecným nálezom je 92 opravených, 8 ostáva mimo hry a 6 hrá v starom znení. Ďalej: ďalšie dávky z asi 2 000 dlhých otázok.
+**Status:** 2026-12-29: v produkcii sú dve dávky skrátených otázok, [prvá](../testing/runs/shorten-week1-2026-12-26/README.md) (394) a [druhá](../testing/runs/shorten-week2-2026-12-28/README.md) (677), a všetky sporné otázky z prvej sú opravené. Founder schválil „priamo, bez ozdôb“ pre otázky v hre aj zadania pre generovanie, prepis beží ([audit](../testing/runs/direct-questions-2026-12-29/README.md)).
 **Zdroj:** founder 2026-12-13 (pripomienky testerov): otázky sú písané komplikovane, pred otázkou býva príbeh alebo zaujímavosť. „Čím jednoduchšia otázka, tým lepšie.“ Nové ukrajinské otázky už v tomto štýle.
 
 ## Stav (merané 2026-12-13 na vzorkách z repozitára, nie na celej produkcii)
@@ -22,6 +22,11 @@ Otázka je väčšinou jedna priama veta, ktorú hráč pochopí na jedno počut
 3. **Existujúce otázky prepísať všetky, od najdlhších.** Dlhé otázky vypadnú z App Store verzie, kým nie sú skrátené a znova skontrolované.
 4. **500 nových ukrajinských otázok** podľa nového pravidla.
 5. **Hranica dlhej otázky: teraz 30 slov, potom postupne prísnejšie** (cieľ: jedna veta do 18 slov alebo dve vety spolu do 22). Text otázky nad hranicou (slová = medzerami oddelené časti textu otázky, bez možností) vypadne z App Store verzie; skrátené otázky sa vracajú, keď prejdú kontrolami. Merané 2026-12-13 (schválené texty pre dospelých): en 1 852 → 1 314, sk 1 667 → 1 289, cs 1 653 → 1 328, uk 300 → 271; pod 30 otázok padne len uk jedlo (19 z 20).
+
+## Priamo, bez ozdôb a nič nepravdivé (founder 2026-12-29)
+
+- Platí pre všetky nové otázky, znenie je v `docs/PRODUCT.md` (časť Questions). Krátky kontext ostáva len tam, kde bez neho otázka nemá jednu správnu odpoveď alebo sa jej nedá rozumieť.
+- **Schválené 2026-12-29:** (1) prepísať všetky ozdobené otázky v hre (3 116), beží; (2) 12 zvukových otázok, hotové; (3) pravidlo aj v zadaniach pre automatické písanie, detské otázky a skracovanie: [porovnanie naslepo](../testing/runs/direct-prompt-compare-2026-12-29/README.md) dopadlo nie horšie (ozdobených 16 % → 8 %), verzia pravidla `2026-12-29`.
 
 ## Zadržanie dlhých otázok (rozhodnutie 5)
 
@@ -44,7 +49,7 @@ Prekvapenie ostáva vo výbere faktu a vo vysvetlení, nie v znení otázky: hod
    - zapnuté pre všetky dospelé cesty a jazyky, týždenný beh ho má pripnuté (`fresh_pins`); `GEN_PLAIN_STEM=0` je vypínač;
    - detské zadanie a otvorená hádanková časť (asi 4 % dospelej objednávky, hádanka potrebuje úvod) ostávajú bez pravidla;
    - rubrika (`question_critique_v2.md`, `multi_model_scorer`): prekvapenie sa hodnotí podľa faktu a vysvetlenia, priama otázka nie je chyba, príbeh pred otázkou je výplň.
-4. [~] Dávka 500 ukrajinských otázok z predplatného, slabé kategórie prvé (geografia 19, jedlo 22, zábava 23), import cez kontrolné brány. **Pripravené na suchý beh, zatiaľ neimportované** (`docs/testing/runs/uk-plain-500-2026-12-13/`): ostalo 505 z 590 vyrobených, 30 % s výberom možností, medián 9 slov. Šesť redaktorov otvorilo zdroj pri 372 otázkach a našlo 55 vecných chýb, väčšinou vo vysvetlení; druhé kolo piatich redaktorov overilo zdroj pri zvyšných 220 (27 ďalších chýb opravených), takže zdroj má overený každá ponechaná otázka. Otázok s krátkym kontextom je len 1 %, model ten tvar sám skoro nevolí. Import (`run_import.sh --execute`) spustí agent až na pokyn foundera.
+4. ✅ Dávka 500 ukrajinských otázok z predplatného, slabé kategórie prvé (geografia 19, jedlo 22, zábava 23), import cez kontrolné brány. **Nahraté do produkcie 13. a 14. 12.** Stav 29. 12.: 266 schválených, 155 čaká (len beta), 84 vyradených ako slabé. (`docs/testing/runs/uk-plain-500-2026-12-13/`): ostalo 505 z 590 vyrobených, 30 % s výberom možností, medián 9 slov. Šesť redaktorov otvorilo zdroj pri 372 otázkach a našlo 55 vecných chýb, väčšinou vo vysvetlení; druhé kolo piatich redaktorov overilo zdroj pri zvyšných 220 (27 ďalších chýb opravených), takže zdroj má overený každá ponechaná otázka. Otázok s krátkym kontextom je len 1 %, model ten tvar sám skoro nevolí.
 5. ✅ Zadržanie otázok nad 30 slov z App Store verzie, **zapísané v produkcii 2026-12-13**: 1 090 otázok (en 538, sk 283, cs 240, uk 29) → `pending_review` so záznamom `overlong_hold`, 180 prekladov (sk 95, cs 85) → `pending` s `verification.overlong_hold`.
 5b. **Nástroj na skrátenie existujúcich otázok** (`apps/quiz-pack-api/scripts/shorten_questions.py`, jadro `app/corpus/shorten*.py`, zadania `prompts/question_shorten.md` a `question_shorten_verify.md`). Pracovný zoznam (JSON) drží stav každého textu, každý krok sa dá zopakovať a pokračovať:
    - `plan` (len čítanie): otázky en/sk/cs/uk a uložené preklady sk/cs, ktoré porušujú pravidlo; len pre dospelých, bez balíkov; zadržané prvé, potom najdlhšie.

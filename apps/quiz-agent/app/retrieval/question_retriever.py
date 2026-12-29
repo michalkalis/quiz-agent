@@ -37,6 +37,9 @@ MIXED_DIFFICULTY_WEIGHTS = {"easy": 0.50, "medium": 0.35, "hard": 0.15}
 # #267: at most one sound question in every ten.
 SOUND_BLOCK = 10
 
+# #268.5: how many easy questions open a player's very first quiz.
+FIRST_QUIZ_OPENING = 2
+
 
 def _record_difficulty_fallback(
     requested: Optional[str],
@@ -407,6 +410,8 @@ class QuestionRetriever:
             )
         )
 
+        if opening := await self._opening_question(session, all_excluded_ids):
+            return opening
         if sound := await self._sound_question(session, all_excluded_ids):
             return sound
 
@@ -462,6 +467,33 @@ class QuestionRetriever:
         selected = await self._select_with_semantic_diversity(candidates, session)
 
         return selected
+
+    async def _opening_question(
+        self, session: QuizSession, excluded_ids: List[str]
+    ) -> Optional[Question]:
+        """An easy question of any type for the start of a player's very first
+        quiz, or None (#268.5, founder 2026-12-29: not only ones with options).
+
+        New = neither the phone nor the server remembers a question (in a game
+        together: for none of the players). A chosen difficulty is respected.
+        With nothing fitting, the normal selection takes over.
+        """
+        if (
+            len(session.asked_question_ids) >= FIRST_QUIZ_OPENING
+            or session.client_excluded_ids
+            or session.server_excluded_ids
+            or session.current_difficulty != "random"
+            or session.pack_id
+            or session.age_band
+        ):
+            return None
+        filters = self._build_metadata_filters("easy", session, exclude_pulled=True)
+        rows = await self._retrieve_candidates_semantic(
+            None, filters, 50, excluded_ids, category_balanced=True
+        )
+        return await self._select_with_semantic_diversity(
+            [q for q in rows if not q.is_expired()], session
+        )
 
     async def _sound_question(
         self, session: QuizSession, excluded_ids: List[str]

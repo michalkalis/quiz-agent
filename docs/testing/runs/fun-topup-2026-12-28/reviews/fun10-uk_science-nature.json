@@ -1,0 +1,89 @@
+{
+ "keep": [
+  "6a5557e9-1aee-497a-92c1-69ebff18ce73",
+  "b6993f05-d9e3-4e4e-a030-265c2aad5650",
+  "783b3644-dd6b-4062-9339-78a202830922",
+  "bcf04e2e-e2a7-4221-ac3b-41d4524c5b84",
+  "e86e6b7c-5ae3-4502-8c9c-5bfc8e4d7f8d",
+  "11e2a36e-917e-487e-9c40-4727f9bbbf53",
+  "00dc4535-76de-4e6d-97d5-498792d40f74",
+  "4db3f6fc-fea3-427a-b48e-6de9ddc4deae",
+  "eaa331a3-508f-440e-a937-b625e5fbd1b1",
+  "c4797efc-7883-4c3b-8234-3f418fab212b",
+  "ebb59835-403f-408e-bd37-b0301df9cd65",
+  "af923f73-d99d-448e-ae77-f54a75ef266d",
+  "eb344aa6-7283-4a8a-b623-74acd084f6d1",
+  "3dd6f63b-c52e-4b06-80f7-a16fc3a8876b",
+  "d1dbd74c-fd50-46d6-b094-fa1d15b1c6d0",
+  "e5354cd0-b1cb-4621-bc86-9f00f7ae63ca",
+  "edd56a7d-c9cf-4eee-85b7-4e9ed7a9dcd2",
+  "a1c2a344-8d29-4f0d-a822-039fb901d46d",
+  "414a9d06-36af-4493-bdc2-219cc39ee08d",
+  "a4d75e80-5cf2-4ac9-b7f2-2735bdd34fc9",
+  "8734f788-0258-4ea4-8ce8-6bd15ded2682",
+  "00c550eb-9155-42c6-b72f-4863d6a15628",
+  "c6db8329-b638-4ab1-80e3-20ef4fb09d60",
+  "ac00e347-47d7-4c08-a5c0-9bc082290036"
+ ],
+ "drop": [
+  {
+   "id": "b6b2702f-4f81-417b-9125-e5b2904bd511",
+   "why": "fact_doubt",
+   "note": "Fact is right, but source_url is missing and every question needs one. Keep it if a source is added.",
+   "pass": 1
+  },
+  {
+   "id": "91662ef1-bfcb-4d42-a38f-ab3382dc7b9d",
+   "why": "dup_live",
+   "note": "LIVE already asks why you cannot tickle yourself (the cerebellum question).",
+   "pass": 1
+  },
+  {
+   "id": "f0e34bbb-34d1-470d-b223-0de66a987b2a",
+   "why": "dup_live",
+   "note": "LIVE already has the contagious-yawning question (yawning passed to a dog).",
+   "pass": 1
+  },
+  {
+   "id": "2de3263c-435f-4a36-b545-46950f7671de",
+   "why": "dup_set",
+   "note": "Same fact as 3dd6f63b (adult cats meow mainly to people). Kept the multiple-choice version.",
+   "pass": 1
+  },
+  {
+   "id": "747889bc-8ad3-4f92-8211-517d07e78330",
+   "why": "dup_live",
+   "note": "LIVE already asks why an owl turns its whole head.",
+   "pass": 1
+  }
+ ],
+ "fix": [
+  {
+   "id": "bcf04e2e-e2a7-4221-ac3b-41d4524c5b84",
+   "field": "question",
+   "new": "Для чого слону хобот, коли він пливе глибокою річкою?",
+   "why": "Fact confirmed (trunk as snorkel). The question is ungrammatical: 'для чого слонові' mixes a dative with 'для'."
+  },
+  {
+   "id": "a1c2a344-8d29-4f0d-a822-039fb901d46d",
+   "field": "alternative_answers",
+   "new": [
+    "Павич-самець",
+    "Павичі"
+   ],
+   "why": "The fact is right, but the alternative answer «Пава» means the female, which doesn't have the fan. I removed it."
+  },
+  {
+   "id": "414a9d06-36af-4493-bdc2-219cc39ee08d",
+   "field": "source_url",
+   "new": "https://en.wikipedia.org/wiki/Hummingbird",
+   "why": "Hummingbirds are the only birds that can fly backwards, so the fact is right. The source is a niche page, so I replaced it with Wikipedia."
+  },
+  {
+   "id": "414a9d06-36af-4493-bdc2-219cc39ee08d",
+   "field": "source_excerpt",
+   "new": "the only group of birds able to fly backwards",
+   "why": "Hummingbirds are the only birds that can fly backwards, so the fact is right. The source is a niche page, so I replaced it with Wikipedia."
+  }
+ ]
+}

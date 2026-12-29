@@ -4,9 +4,9 @@ Why this test exists
 --------------------
 Testers found questions overcomplicated: a story or fun fact in front of the
 actual question (founder 2026-12-13, "the simpler the question, the better").
-The founder then chose the style "mostly direct, occasionally with a story"
-and made it the rule for every NEW question in every language. So the tests
-pin:
+The founder made it the rule for every NEW question in every language, and on
+2026-12-29 tightened it: ask directly, no decoration, nothing untrue; context
+only when the question needs it, never for variety. So the tests pin:
 
 - DEFAULT (unset) = ON: the rule block is the LAST section of the direct,
   fact-first, entertainment and MCQ prompts (last so it outranks the
@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import random
 import uuid
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -114,9 +115,12 @@ def test_default_on_appends_rule_last_and_off_switch_restores_baseline(
     assert "PLAIN QUESTION RULE" not in off
     assert default == off + _PLAIN_STEM_SECTION
     # It must tell the model to override the long-stem pressure above it,
-    # and set the founder's mix: mostly direct, a few with a short context.
+    # keep the length caps, and allow context only out of need (founder
+    # 2026-12-29): "for variety" is what let decorated questions in.
     assert "ONE sentence" in default and "18 words is the hard limit" in default
-    assert "At most one in five" in default and "22 words" in default
+    assert "at most one in five" in default and "22 words" in default
+    assert "No decoration" in default and "literally true" in default
+    assert "Never for variety" in default
     assert "overrides the instructions above about reveals" in default
 
 
@@ -279,3 +283,16 @@ def test_weekly_job_pins_the_plain_rule_on() -> None:
     # All new questions follow the rule, the weekly fresh job included; a
     # worker secret GEN_PLAIN_STEM=0 must not reach it.
     assert fresh_pins.ENV_PINS["GEN_PLAIN_STEM"] == "1"
+
+
+@pytest.mark.parametrize("prompt_file", [
+    "question_generation_direct_kids.md", "question_generation_kids.md", "question_shorten.md",
+])
+def test_kids_and_shortening_prompts_ask_directly_too(prompt_file) -> None:
+    # Founder 2026-12-29: the rule holds for every question in the project. The
+    # kids prompts never get the appended block and the shortener has its own
+    # text, so each must carry the rule itself or decorated questions return
+    # through that door.
+    text = " ".join((Path(advanced_generator.__file__).parents[2] / "prompts" / prompt_file)
+                    .read_text().split())
+    assert "decoration" in text and "literally true" in text

@@ -22,6 +22,7 @@ Práva: [právny prieskum obrázkov a zvukov](../research/image-audio-questions-
 - Test pri písaní: keby zvuk chýbal, bola by otázka horšia alebo nezodpovedateľná? Ak nie, je to textová otázka.
 - Ukážka má najviac 12 sekúnd.
 - Znenie nesmie prezradiť to, čo má byť počuť.
+- Pýtať sa priamo, bez ozdôb a bez nepravdivých tvrdení (founder 2026-12-29, `docs/PRODUCT.md`): „Ktorá mačkovitá šelma vydáva tento zvuk?“, nie „Znie to, akoby niekto pílil drevo“.
 - Syntetický zvuk skutočnej veci musí niekto vypočuť. Siréna striedala dva tóny (435 a 580 Hz) a tým prekryla pokles výšky, o ktorý v otázke išlo.
 
 ## Navrhnuté správanie
@@ -60,6 +61,9 @@ Práva: [právny prieskum obrázkov a zvukov](../research/image-audio-questions-
 - [ ] 267.3 Obsah: 15 ukážok je na serveri (5 zvierat, 9 obľúbených, vlak), doplniť na asi 20. Veža s hodinami je skrátená na tri hodiny, aby mala do 12 sekúnd. Znenia, overenie faktov, preklady (otázky viazané na jazyk len tam, kde sedia), slepé hodnotenie obťažnosti.
   - 2026-12-27: 15 otázok prešlo nezávislým overením faktov (dve znenia opravené: abeceda, hoboj). Súbor na vloženie: `docs/testing/runs/sound-questions-2026-12-27/en.json`, slovenské znenia v `sk-reference.json`. Founder schválil nasadenie servera, vloženie len pre betu a zapnutie prepínača. Chýba asi 5 zvukov (Wikimedia zatiaľ odmieta sťahovanie).
   - 2026-12-27: všetkých 15 je v produkcii ako `pending_review` (len beta), preklady sk a cs schválila automatická kontrola (15 z 15 v oboch). Ukrajinčina sa neprekladá, tam sa hrajú len otázky písané priamo po ukrajinsky. Identifikátory: `ids.txt` v tom istom priečinku.
+  - 2026-12-29: founder chcel pesničky. Hodnotil 7 podôb: **baví** stará voľná predloha známeho hitu (Elvis, Maroon 5) a známa pesnička zahraná v inej nálade; **ujde** dve pesničky naraz a pesnička o zvierati; **nuda** počítanie chýbajúcich tónov. Hity prerozprávané slovami bez zvuku zamietol (ťažké a nudné), k hitom sa má ísť zvukom. Tri obľúbené (clip-16 až 18) prešli nezávislým overením faktov a práv a od 2026-12-29 sú v produkcii ako `pending_review` (len beta), preklady sk a cs schválené 3 z 3: `docs/testing/runs/sound-questions-2026-12-29/`.
+  - Pravidlo pre melódie: autori mŕtvi viac ako 70 rokov alebo ľudová pieseň, v USA vydané pred rokom 1931, vlastné prevedenie. Pri predlohe hitu sa noty berú len zo starej skladby, nikdy z hitu. Prerobené chránené hity nie: treba súhlas vydavateľa pri každej piesni. Melódiu Tetrisu nepoužiť (zvuková ochranná známka pre hry).
+  - 2026-12-29, druhé kolo (zvuk veci z názvu hitu, napríklad dážď pre Umbrella): founder zamietol celé, nevidel v otázkach zmysel. Nenavrhovať znova. Z ciest k hitom ostávajú len staré voľné predlohy. Znenia clip-16 až 18 sú skrátené na priamu otázku bez vsuviek a bez tvrdení, ktoré nie sú pravda; founder ich schválil 2026-12-29.
 - [ ] 267.4 Beta: founder skúša v telefóne aj v aute cez Bluetooth, kde môže byť zvuk pri zapnutom mikrofóne horší. Až potom App Store.
 
 **Peniaze:** zatiaľ nič. Hlas otázky ide cez dnešné čítanie, platené zdroje zvukov nie sú potrebné.

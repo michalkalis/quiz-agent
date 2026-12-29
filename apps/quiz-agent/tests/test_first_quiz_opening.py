@@ -1,4 +1,4 @@
-"""#268.5: a player's very first quiz opens with two easy questions with options.
+"""#268.5: a player's very first quiz opens with two easy questions of any type.
 
 Why: the first questions decide whether a new player stays. Somebody who has
 played before, or who chose a difficulty, must not get a different game.
@@ -29,7 +29,10 @@ def _question(qid: str, difficulty: str, type: str) -> Question:
     )
 
 
-OPENERS = [_question(f"open{i}", "easy", "text_multichoice") for i in range(4)]
+OPENERS = [
+    _question(f"open{i}", "easy", t)
+    for i, t in enumerate(["text", "text_multichoice"] * 2)
+]
 # The openers are the only easy ones, so any other pick is visible.
 REST = [_question(f"rest{i}", d, "text") for d in ("medium", "hard") for i in range(9)]
 
@@ -54,7 +57,7 @@ class Store:
 
 
 async def _play(rows=(*OPENERS, *REST), rounds=4, **session) -> list[bool]:
-    """Which of the first questions were easy ones with options."""
+    """Which of the first questions were easy."""
     s = QuizSession(
         session_id="s", language="en", **{"current_difficulty": "random", **session}
     )
@@ -94,6 +97,14 @@ async def test_the_first_quiz_opens_easy_and_then_goes_on_as_usual():
 )
 async def test_everybody_else_plays_as_before(known):
     assert await _play(**known) == [False] * 4
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("only", ["text", "text_multichoice"])
+async def test_any_type_of_easy_question_can_open(only):
+    """Founder 2026-12-29: not only questions with options."""
+    openers = [q for q in OPENERS if q.type == only]
+    assert await _play(rows=[*openers, *REST]) == [True, True, False, False]
 
 
 @pytest.mark.asyncio

@@ -16,7 +16,6 @@ const DRAWINGS: Record<string, (accent: string) => React.ReactNode> = {
 			<path d="M120 14 C152 14 160 42 160 78 C160 118 146 138 120 138 C94 138 80 118 80 78 C80 42 88 14 120 14 Z" fill={accent} />
 			<path d="M122 50 C144 44 148 66 147 86 C146 116 138 134 122 134 C106 134 98 116 97 86 C96 66 100 44 122 50 Z" fill={PAPER} />
 			<path d="M82 66 C66 80 62 98 66 112 C76 106 82 96 84 84 Z M160 66 C176 80 180 98 176 112 C166 106 160 96 158 84 Z" fill={NAVY} style={over} />
-			<path d="M98 82 C104 72 138 72 146 82" {...line} strokeWidth={6} />
 			<circle cx="108" cy="42" r="5" fill={NAVY} />
 			<circle cx="134" cy="42" r="5" fill={NAVY} />
 			<path d="M112 52 L132 52 L122 66 Z" fill="#FF6B2C" />
@@ -31,7 +30,8 @@ const DRAWINGS: Record<string, (accent: string) => React.ReactNode> = {
 			<circle cx="136" cy="40" r="4.5" fill={NAVY} />
 			<path d="M72 84 C84 106 112 106 122 82 C106 78 88 78 72 84 Z" fill={NAVY} style={over} />
 			<path d="M92 118 V136 M112 117 V136" {...line} />
-			<ellipse cx="178" cy="122" rx="15" ry="19" fill={PAPER} stroke={NAVY} strokeWidth="5" />
+			<path d="M182 88 C196 88 204 108 204 120 C204 132 195 139 182 139 C169 139 160 132 160 120 C160 108 168 88 182 88 Z" fill="#FFFFFF" stroke={NAVY} strokeWidth="5" />
+			<path d="M172 118 C171 110 174 102 179 98" {...line} strokeWidth={4} />
 		</>
 	),
 	nokia: (accent) => (
@@ -71,16 +71,18 @@ const DRAWINGS: Record<string, (accent: string) => React.ReactNode> = {
 	),
 	cheetah: (accent) => (
 		<>
-			<circle cx="90" cy="38" r="13" fill={accent} />
-			<circle cx="150" cy="38" r="13" fill={accent} />
-			<path d="M120 22 C150 22 162 48 160 78 C158 114 140 138 120 138 C100 138 82 114 80 78 C78 48 90 22 120 22 Z" fill={accent} />
-			<ellipse cx="120" cy="114" rx="21" ry="17" fill={PAPER} />
+			<circle cx="82" cy="40" r="15" fill={accent} />
+			<circle cx="158" cy="40" r="15" fill={accent} />
+			<circle cx="83" cy="41" r="7" fill={NAVY} style={over} />
+			<circle cx="157" cy="41" r="7" fill={NAVY} style={over} />
+			<path d="M120 20 C156 20 172 48 170 78 C168 114 146 138 120 138 C94 138 72 114 70 78 C68 48 84 20 120 20 Z" fill={accent} />
+			<ellipse cx="120" cy="115" rx="25" ry="18" fill={PAPER} />
 			<circle cx="103" cy="74" r="6.5" fill={NAVY} />
 			<circle cx="137" cy="74" r="6.5" fill={NAVY} />
-			<path d="M104 80 C108 92 104 104 100 116 M136 80 C132 92 136 104 140 116" {...line} strokeWidth={6} />
+			<path d="M106 82 C110 90 108 98 104 105 M134 82 C130 90 132 98 136 105" {...line} strokeWidth={4} />
 			<path d="M111 99 H129 L120 109 Z" fill={NAVY} />
-			<path d="M120 109 V118" {...line} strokeWidth={4} />
-			{spots([[120, 34, 3.4], [108, 40, 3.4], [132, 40, 3.4], [114, 50, 3.4], [126, 50, 3.4], [98, 52, 3.4], [142, 52, 3.4], [90, 64, 3.2], [150, 64, 3.2], [90, 86, 3.2], [150, 86, 3.2]])}
+			<path d="M120 109 V115 M120 115 q-7 8 -14 3 M120 115 q7 8 14 3" {...line} strokeWidth={4} />
+			{spots([[120, 34, 3.4], [108, 40, 3.4], [132, 40, 3.4], [114, 50, 3.4], [126, 50, 3.4], [98, 52, 3.4], [142, 52, 3.4], [84, 66, 3.4], [156, 66, 3.4], [82, 82, 3.4], [158, 82, 3.4], [88, 98, 3.2], [152, 98, 3.2]])}
 		</>
 	),
 	train: (accent) => (

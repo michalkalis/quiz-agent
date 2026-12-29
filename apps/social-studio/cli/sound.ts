@@ -14,6 +14,7 @@ import {parseArgs} from 'node:util';
 import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import type {Language, SoundItem, SoundProps} from '../src/types';
+import {SOUND_HOOK_MAX_MS} from '../src/timing';
 import {barsOf, levelsOf} from './loudness';
 import {APP_DIR, BATCH_DIR, PUBLIC_AUDIO_DIR, VOICE_LEDGER} from './paths';
 import {caption, youtubeTitle} from './captions';
@@ -22,7 +23,7 @@ import {ownClip} from './voice';
 import {audioDurationMs} from './whisper';
 
 type Texts = {hook: string; question: string; answer: string; explanation: string};
-export type SoundQuestion = {id: string; source_url: string; clip: string; art: string; tint: string} & Partial<Record<Language, Texts>>;
+export type SoundQuestion = {id: string; source_url: string; clip: string; art: string; tint: string; hookPart?: [number, number]} & Partial<Record<Language, Texts>>;
 
 const {values, positionals} = parseArgs({
 	allowPositionals: true,
@@ -40,8 +41,12 @@ const ROUND_HOOK: Record<Language, (n: number) => string> = {
 	sk: (n) => `${n}\u00a0zvuky. Uhádneš všetky?`,
 	cs: (n) => `${n}\u00a0zvuky. Uhodneš všechny?`,
 };
-/** Cover = the opening screen while the sound plays. */
-const COVER_MS = 600;
+/** Cover = the opening screen at the loudest moment of its first two seconds, when the picture moves most. */
+const coverMs = ({clip}: SoundItem) => {
+	const from = Math.round((clip.hook.fromMs / 1000) * FPS);
+	const start = clip.levels.slice(from, from + 2 * FPS);
+	return (start.indexOf(Math.max(...start)) / FPS) * 1000;
+};
 const out = path.resolve(values.out ?? path.join(APP_DIR, 'out', plan?.week ?? 'sounds'));
 /** A machine without Remotion's own Chrome (the cloud) names its headless shell here. */
 const browserExecutable = process.env.REMOTION_BROWSER ?? null;
@@ -82,13 +87,15 @@ async function loadItem(art: string, language: Language): Promise<{hook: string;
 	const src = path.join(SOUNDS, 'clips', q.clip);
 	copyFileSync(src, path.join(PUBLIC_AUDIO_DIR, q.clip));
 	const pcm = samples(src);
+	const clipMs = audioDurationMs(src);
+	const [from, to] = q.hookPart ?? [0, Math.min(clipMs, SOUND_HOOK_MAX_MS)];
 	return {
 		hook,
 		item: {
 			...shown,
 			art,
 			tint: q.tint,
-			clip: {src: `audio/${q.clip}`, ms: audioDurationMs(src), levels: levelsOf(pcm, 16000 / FPS), bars: barsOf(pcm, WAVE_BARS)},
+			clip: {src: `audio/${q.clip}`, ms: clipMs, levels: levelsOf(pcm, 16000 / FPS), bars: barsOf(pcm, WAVE_BARS), hook: {fromMs: from, ms: to - from}, plays: clipMs < 2000 ? 2 : 1},
 			questionVoice: await voice(q.id, shown.question, language),
 			answerVoice: await voice(q.id, `${shown.answer}. ${shown.explanation}`, language),
 			credit: creditLine(rights[q.clip], language),
@@ -152,6 +159,6 @@ for (const {name, props} of jobs) {
 		continue;
 	}
 	await renderMedia({serveUrl, composition, inputProps: props, codec: 'h264', crf: 18, outputLocation: path.join(out, `${name}.mp4`), browserExecutable});
-	await still(COVER_MS, `${name}.jpg`);
+	await still(coverMs(props.items[0]), `${name}.jpg`);
 	console.log(`✓ ${name}.mp4 (${(composition.durationInFrames / FPS).toFixed(1)} s)`);
 }

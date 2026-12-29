@@ -110,7 +110,14 @@ export type SoundItem = {
 	/** A question category; only its colour is used. */
 	tint: string;
 	/** `levels`: loudness per frame, `bars`: the whole clip as wave bars, both 0 to 1. */
-	clip: VoiceClip & {levels: number[]; bars: number[]};
+	clip: VoiceClip & {
+		levels: number[];
+		bars: number[];
+		/** The part that opens the video: it must sound at once, fit the opening line and not give the answer away. */
+		hook: {fromMs: number; ms: number};
+		/** How many times in a row it plays while the time runs (a very short one twice). */
+		plays: number;
+	};
 	questionVoice: VoiceClip | null;
 	/** The answer and its explanation. */
 	answerVoice: VoiceClip | null;

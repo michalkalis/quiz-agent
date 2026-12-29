@@ -1,5 +1,5 @@
-// "Guess the sound" reel (9:16): the sound itself opens the video, then the question, the whole sound again
-// while the time runs, the answer with its drawing. The sound is the hook, so nobody has to be filmed.
+// "Guess the sound" reel (9:16). The sound opens the video under the series name, so it is clear at once that you
+// listen and guess; then the question, the whole sound again with a countdown, the answer jumping out with its drawing.
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {COPY} from './copy';
@@ -7,7 +7,8 @@ import {fitWhy} from './fitWhy';
 import {Monkey} from './Monkey';
 import {SAFE, f, ms} from './ReelParts';
 import {SoundArt} from './SoundArt';
-import {FONT, INK, INK2, OK, SURF, tintFor} from './theme';
+import {Box, Burst, Rays, secondOf} from './SoundStage';
+import {FONT, INK, SURF, tintFor} from './theme';
 import {soundTimeline} from './timing';
 import type {SoundItem, SoundProps} from './types';
 
@@ -15,7 +16,7 @@ const LEFT = SAFE.left;
 const WIDTH = 1080 - SAFE.left - (SAFE.right - 50);
 /** Drawings that need their own colour whatever the background is (a green jaguar reads wrong). */
 const ART_ACCENT: Record<string, string> = {jaguar: '#FF9A3D', cheetah: '#FFD23F'};
-const CARD: React.CSSProperties = {background: SURF, borderRadius: 44, color: INK};
+const COUNT_FROM = 3;
 
 /** ľ, ď and ť run into a tall next letter at display size ("Koľko" read as "Kolko"), so they get a little room. */
 const Big: React.FC<{text: string}> = ({text}) => (
@@ -24,17 +25,27 @@ const Big: React.FC<{text: string}> = ({text}) => (
 	</>
 );
 
+/** Loudspeaker drawn in the house line; its waves follow the sound. */
+const SpeakerIcon: React.FC<{size: number; color: string; level: number}> = ({size, color, level}) => (
+	<svg viewBox="0 0 48 40" width={(size * 48) / 40} height={size} style={{flexShrink: 0}}>
+		<path d="M4 14 H11 L21 5 V35 L11 26 H4 Z" fill={color} stroke={color} strokeWidth={4} strokeLinejoin="round" />
+		<path d="M29 13 a10 10 0 0 1 0 14" fill="none" stroke={color} strokeWidth={4.5} strokeLinecap="round" opacity={0.35 + 0.65 * Math.min(1, level * 2)} />
+		<path d="M36 6 a20 20 0 0 1 0 28" fill="none" stroke={color} strokeWidth={4.5} strokeLinecap="round" opacity={0.35 + 0.65 * Math.min(1, level * 1.2)} />
+	</svg>
+);
+
 /** The clip as bars, like a voice message: what has played is solid. */
-const Wave: React.FC<{bars: number[]; progress: number; color: string; height: number}> = ({bars, progress, color, height}) => (
-	<div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', height, width: '100%'}}>
+const Wave: React.FC<{bars: number[]; progress: number; height: number}> = ({bars, progress, height}) => (
+	<div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', height, flex: 1}}>
 		{bars.map((b, i) => (
-			<div key={i} style={{width: 12, borderRadius: 6, height: Math.max(12, b * height), background: color, opacity: i / bars.length < progress ? 1 : 0.32}} />
+			<div key={i} style={{width: 8, borderRadius: 4, height: Math.max(8, b * height), background: SURF, opacity: i / bars.length < progress ? 1 : 0.35}} />
 		))}
 	</div>
 );
 
 export const soundLengths = (it: SoundItem) => ({
-	clipMs: it.clip.ms,
+	hookMs: it.clip.hook.ms,
+	clipMs: it.clip.ms * it.clip.plays,
 	questionMs: it.questionVoice?.ms ?? 0,
 	answerMs: it.answerVoice?.ms ?? 0,
 	questionChars: it.question.length,
@@ -51,19 +62,26 @@ export const Sound: React.FC<SoundProps> = ({language, hook, items}) => {
 	const step = t.steps[k];
 	const {question, answer, explanation, art, clip, credit, tint: category} = items[k];
 	const tint = tintFor(category);
+	const second = secondOf(tint.bg);
 	const enter = (at: number, damping = 18) => spring({frame: frame - f(at, fps), fps, config: {damping, mass: 0.7}});
 	const phase = now >= t.end ? 'end' : now >= step.reveal ? 'answer' : now >= step.question ? 'question' : 'hook';
 
-	/** Loudness of the opening sound at this moment. */
-	const level = now < t.hookClipEnd ? (clip.levels[Math.floor((now / 1000) * fps)] ?? 0) : 0;
-	const ring = (size: number, n: number) => <circle r={size + level * 30 * n} fill="none" stroke={tint.onBg} strokeWidth={12} opacity={level * (0.75 - 0.22 * n)} />;
+	/** Loudness at a frame, whichever playing of the clip it falls into; falls off over a few frames so it does not flicker. */
+	const raw = (fr: number) => {
+		const at = ms(fr, fps);
+		if (at < t.hookClipEnd) return items[0].clip.levels[Math.floor(((at + items[0].clip.hook.fromMs) / 1000) * fps)] ?? 0;
+		const heard = at - step.listen;
+		return heard >= 0 && heard < clip.ms * clip.plays ? (clip.levels[Math.floor(((heard % clip.ms) / 1000) * fps)] ?? 0) : 0;
+	};
+	const level = (ago: number) => (phase === 'end' ? 0 : Math.max(...[0, 1, 2, 3, 4].map((d) => (frame - ago - d < 0 ? 0 : raw(frame - ago - d) * 0.78 ** d))));
+	let turn = 0;
+	for (let fr = 0; fr <= frame; fr++) turn += raw(fr) * 0.012;
 
-	// A round's two sentences get a line each; a single hook may wrap once.
-	const sentences = hook.split(/(?<=[.?!])\s+/);
-	const hookSize = Math.min(...sentences.map((line) => fitWhy(line, {width: WIDTH, maxLines: sentences.length > 1 ? 1 : 2, size: 136, minSize: 84, weight: 800}).size));
-	const questionSize = fitWhy(question, {width: WIDTH - 112, maxLines: 5, size: 66, minSize: 50, weight: 700}).size;
-	const answerSize = fitWhy(answer, {width: WIDTH - 112, maxLines: 1, size: 104, minSize: 60, weight: 800}).size;
-	const why = fitWhy(explanation, {width: WIDTH - 112, maxLines: 7, size: 46, minSize: 34, weight: 500});
+	const titleSize = Math.min(...copy.sound.title.map((line) => fitWhy(line, {width: WIDTH, maxLines: 1, size: 250, minSize: 120, weight: 800}).size));
+	const hookSize = fitWhy(hook, {width: WIDTH - 130, maxLines: 1, size: 78, minSize: 50, weight: 700}).size;
+	const questionSize = fitWhy(question, {width: WIDTH - 104, maxLines: 5, size: 68, minSize: 50, weight: 700}).size;
+	const answerSize = fitWhy(answer, {width: WIDTH - 112, maxLines: 1, size: 170, minSize: 60, weight: 800}).size;
+	const why = fitWhy(explanation, {width: WIDTH - 112, maxLines: 6, size: 54, minSize: 38, weight: 600});
 	const voice = (v: {src: string} | null, at: number, key: string) =>
 		v ? (
 			<Sequence key={key} from={f(at, fps)}>
@@ -71,90 +89,116 @@ export const Sound: React.FC<SoundProps> = ({language, hook, items}) => {
 			</Sequence>
 		) : null;
 
+	const left = Math.ceil((step.reveal - now) / 1000);
+	const counting = phase === 'question' && now >= step.listen && left <= COUNT_FROM;
+	const listening = phase === 'question' && now >= step.listen;
+	const sign = counting ? String(Math.max(1, left)) : '?';
+	const reveal = phase === 'answer' ? enter(step.reveal, 13) : 0;
+
 	return (
-		<AbsoluteFill style={{backgroundColor: tint.bg, fontFamily: FONT, color: tint.onBg}}>
+		<AbsoluteFill style={{backgroundColor: tint.bg, fontFamily: FONT, color: tint.onBg, overflow: 'hidden'}}>
 			<Sequence durationInFrames={f(t.hookClipEnd, fps)}>
-				<Audio src={staticFile(items[0].clip.src)} volume={(fr) => interpolate(ms(fr, fps), [t.hookClipEnd - 250, t.hookClipEnd], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
+				<Audio src={staticFile(items[0].clip.src)} trimBefore={f(items[0].clip.hook.fromMs, fps)} volume={(fr) => interpolate(ms(fr, fps), [t.hookClipEnd - 250, t.hookClipEnd], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
 			</Sequence>
 			{items.map((it, i) => (
 				<React.Fragment key={it.clip.src}>
-					<Sequence from={f(t.steps[i].listen, fps)} durationInFrames={f(it.clip.ms, fps)}>
-						<Audio src={staticFile(it.clip.src)} />
-					</Sequence>
+					{Array.from({length: it.clip.plays}, (_, n) => (
+						<Sequence key={n} from={f(t.steps[i].listen + n * it.clip.ms, fps)} durationInFrames={f(it.clip.ms, fps)}>
+							<Audio src={staticFile(it.clip.src)} />
+						</Sequence>
+					))}
 					{voice(it.questionVoice, t.steps[i].questionVoice, 'q')}
 					{voice(it.answerVoice, t.steps[i].answerVoice, 'a')}
 				</React.Fragment>
 			))}
 
-			{items.length > 1 && (phase === 'question' || phase === 'answer') ? (
-				<div style={{position: 'absolute', left: LEFT, top: SAFE.top - 50, fontSize: 46, fontWeight: 800}}>
-					{k + 1}/{items.length}
+			<Rays cy={phase === 'answer' ? 720 : 1100} color={tint.deep} turn={turn} />
+
+			{phase === 'hook' || phase === 'question' || (phase === 'answer' && reveal < 0.95) ? (
+				<div style={{opacity: phase === 'answer' ? 1 - reveal : 1}}>
+					<Box
+						bg={tint.bg}
+						level={level}
+						frame={frame}
+						sign={sign}
+						signScale={counting ? 1.35 - 0.35 * spring({frame: frame - f(step.reveal - left * 1000, fps), fps, config: {damping: 14, mass: 0.5}}) : 1}
+						open={reveal}
+					/>
+					{phase !== 'answer' ? (
+						<div style={{position: 'absolute', left: 50, top: 1205, transform: `rotate(${-6 + level(0) * 5}deg)`}}>
+							<Monkey size={250} mood="thinking" headphones />
+						</div>
+					) : null}
 				</div>
 			) : null}
 
 			{phase === 'hook' ? (
-				<div style={{position: 'absolute', left: LEFT, width: WIDTH, top: SAFE.top, bottom: SAFE.bottom, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 150}}>
-					<div style={{fontSize: hookSize, fontWeight: 800, lineHeight: 1.06, letterSpacing: -2, textAlign: 'center', textWrap: 'balance'}}>
-						{sentences.map((line) => (
-							<div key={line}>
-								<Big text={line} />
-							</div>
-						))}
-					</div>
-					<div style={{position: 'relative', width: 560, height: 560, display: 'flex', justifyContent: 'center', alignItems: 'center', flexShrink: 0}}>
-						<svg width={860} height={860} viewBox="-430 -430 860 860" style={{position: 'absolute'}}>
-							{ring(286, 1)}
-							{ring(318, 2)}
-							<circle r={270} fill={SURF} />
-						</svg>
-						<div style={{position: 'relative'}}>
-							<Monkey size={410} mood="thinking" />
-						</div>
-					</div>
-				</div>
-			) : null}
-
-			{phase === 'question' ? (
 				<>
-					<div style={{position: 'absolute', left: LEFT, width: WIDTH, top: SAFE.top + 40, display: 'flex', flexDirection: 'column', gap: 64}}>
-						<div style={{...CARD, padding: '52px 56px 58px', opacity: enter(step.question), transform: `translateY(${(1 - enter(step.question)) * 50}px)`}}>
-							<div style={{fontSize: questionSize, fontWeight: 700, lineHeight: 1.18, letterSpacing: -0.6}}>{question}</div>
+					<div style={{position: 'absolute', left: LEFT, width: WIDTH, top: 235, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+						<div style={{fontSize: titleSize, fontWeight: 800, lineHeight: 0.9, letterSpacing: '-0.03em', textAlign: 'center'}}>
+							{copy.sound.title.map((line) => (
+								<div key={line}>
+									<Big text={line} />
+								</div>
+							))}
 						</div>
-						{now >= step.listen ? (
-							<div style={{display: 'flex', flexDirection: 'column', gap: 48, alignItems: 'center', opacity: enter(step.listen)}}>
-								<Wave bars={clip.bars} progress={(now - step.listen) / clip.ms} color={tint.onBg} height={210} />
-								<div style={{width: '100%', height: 18, borderRadius: 9, background: tint.onBg, transformOrigin: 'left', transform: `scaleX(${Math.max(0, (step.reveal - now) / (step.reveal - step.listen))})`}} />
-							</div>
-						) : null}
+						<div style={{marginTop: 44, background: SURF, color: INK, borderRadius: 34, padding: '20px 44px 24px', fontSize: hookSize, fontWeight: 700, letterSpacing: -1, whiteSpace: 'nowrap', transform: 'rotate(-3deg)'}}>
+							<Big text={hook} />
+						</div>
 					</div>
-					<div style={{position: 'absolute', left: LEFT, width: WIDTH, bottom: SAFE.bottom - 110, display: 'flex', justifyContent: 'center'}}>
-						<Monkey size={330} mood={now >= step.listen ? 'thinking' : 'idle'} />
+					<div style={{position: 'absolute', left: 110, right: 0, top: 1372, display: 'flex', justifyContent: 'center'}}>
+						<div style={{display: 'flex', alignItems: 'center', gap: 26, background: INK, color: SURF, borderRadius: 70, padding: '24px 50px 26px', fontSize: 60, fontWeight: 800}}>
+							<SpeakerIcon size={60} color={SURF} level={level(0)} />
+							{copy.sound.on}
+						</div>
 					</div>
 				</>
 			) : null}
 
-			{phase === 'answer' ? (
-				<div
-					style={{...CARD, position: 'absolute', left: LEFT, width: WIDTH, top: SAFE.top + 40, padding: '40px 56px 52px', boxSizing: 'border-box', opacity: Math.min(1, enter(step.reveal) * 1.4), transform: `scale(${0.94 + 0.06 * enter(step.reveal, 14)})`}}
-				>
-					<div style={{display: 'flex', justifyContent: 'center', transform: `scale(${0.7 + 0.3 * enter(step.reveal, 11)})`}}>
-						<SoundArt name={art} accent={ART_ACCENT[art] ?? tint.bg} width={790} />
+			{phase === 'question' ? (
+				<div style={{position: 'absolute', left: LEFT, width: WIDTH, top: 235, display: 'flex', flexDirection: 'column', gap: 26}}>
+					<div style={{position: 'relative', background: SURF, color: INK, borderRadius: 44, padding: '42px 52px 48px', opacity: Math.min(1, enter(step.question) * 1.5), transform: `translateY(${(1 - enter(step.question)) * 60}px)`}}>
+						<div style={{fontSize: questionSize, fontWeight: 700, lineHeight: 1.16, letterSpacing: -0.8, textWrap: 'pretty'}}><Big text={question} /></div>
+						{items.length > 1 ? (
+							<div style={{position: 'absolute', right: 34, top: -48, background: second.fill, color: second.on, borderRadius: 40, padding: '8px 28px 10px', fontSize: 48, fontWeight: 800, transform: 'rotate(4deg)'}}>
+								{k + 1}/{items.length}
+							</div>
+						) : null}
 					</div>
-					<div style={{fontSize: 32, fontWeight: 700, color: OK, marginTop: 26}}>{copy.answer}</div>
-					<div style={{fontSize: answerSize, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2, marginTop: 4}}><Big text={answer} /></div>
-					<div style={{fontSize: why.size, fontWeight: 500, lineHeight: 1.3, color: INK2, marginTop: 22, opacity: enter(step.why, 20)}}>{why.text}</div>
-					{credit ? <div style={{fontSize: 24, fontWeight: 500, color: INK2, marginTop: 24}}>{credit}</div> : null}
+					{listening ? (
+						<div style={{display: 'flex', alignItems: 'center', gap: 30, background: INK, color: SURF, borderRadius: 60, padding: '0 46px', height: 120, fontSize: 58, fontWeight: 800, transform: `scale(${0.8 + 0.2 * enter(step.listen, 12)})`}}>
+							<SpeakerIcon size={58} color={SURF} level={level(0)} />
+							{now - step.listen < clip.ms * clip.plays ? copy.sound.listen : copy.sound.guess}
+							<Wave bars={Array.from({length: clip.plays}, () => clip.bars.filter((_, i) => i % clip.plays === 0)).flat()} progress={(now - step.listen) / (clip.ms * clip.plays)} height={72} />
+						</div>
+					) : null}
 				</div>
 			) : null}
 
-			{phase === 'end' ? (
-				<div style={{position: 'absolute', left: LEFT, width: WIDTH, top: SAFE.top + 160, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: enter(t.end)}}>
-					<div style={{width: 340, height: 340, borderRadius: 170, background: SURF, display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-						<Monkey size={260} mood="happy" delay={f(t.end, fps)} />
+			{phase === 'answer' ? (
+				<>
+					<Burst cx={540} cy={760} r={430} scale={reveal} />
+					<div style={{position: 'absolute', left: 540 - 400, top: 760 - 225, transform: `translateY(${(1 - reveal) * 420}px) scale(${0.4 + 0.6 * reveal})`}}>
+						<SoundArt name={art} accent={ART_ACCENT[art] ?? tint.bg} width={800} />
 					</div>
-					<div style={{fontSize: 124, fontWeight: 800, letterSpacing: -2, marginTop: 40}}>Trubbo</div>
-					<div style={{fontSize: 60, fontWeight: 700, lineHeight: 1.1, marginTop: 8}}>{copy.tagline}</div>
-					<div style={{fontSize: 40, fontWeight: 600, marginTop: 28}}>{copy.soon}</div>
+					<div style={{position: 'absolute', left: 0, right: 0, top: 225, display: 'flex', justifyContent: 'center'}}>
+						<div style={{background: SURF, color: INK, borderRadius: 48, padding: '18px 56px 32px', fontSize: answerSize, fontWeight: 800, lineHeight: 1.05, letterSpacing: '-0.03em', whiteSpace: 'nowrap', transform: `rotate(-3deg) scale(${0.6 + 0.4 * reveal})`}}><Big text={answer} /></div>
+					</div>
+					<div style={{position: 'absolute', left: LEFT, width: WIDTH, top: 1045, boxSizing: 'border-box', background: second.fill, color: second.on, borderRadius: 40, padding: '40px 56px 46px', opacity: Math.min(1, enter(step.why) * 1.5), transform: `translateY(${(1 - enter(step.why)) * 80}px)`}}>
+						<div style={{fontSize: why.size, fontWeight: 600, lineHeight: 1.22}}>{why.text}</div>
+						{credit ? <div style={{fontSize: 24, fontWeight: 500, marginTop: 20}}>{credit}</div> : null}
+					</div>
+				</>
+			) : null}
+
+			{phase === 'end' ? (
+				<div style={{position: 'absolute', left: LEFT, width: WIDTH, top: SAFE.top + 130, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: Math.min(1, enter(t.end) * 2)}}>
+					<div style={{width: 460, height: 460, borderRadius: 230, background: second.fill, display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
+						<Monkey size={330} mood="happy" delay={f(t.end, fps)} headphones />
+					</div>
+					<div style={{fontSize: 170, fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1, marginTop: 40}}>Trubbo</div>
+					<div style={{fontSize: 64, fontWeight: 700, lineHeight: 1.1, marginTop: 20}}>{copy.tagline}</div>
+					<div style={{background: INK, color: SURF, borderRadius: 60, padding: '20px 46px 24px', fontSize: 46, fontWeight: 700, marginTop: 40}}>{copy.soon}</div>
 				</div>
 			) : null}
 		</AbsoluteFill>

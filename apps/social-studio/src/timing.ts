@@ -83,13 +83,14 @@ export const roundTimeline = (questionMs: number[], answers: {answerMs: number; 
 	return {steps, countdownMs, reveals, endStart: start, totalMs: start + END_MS};
 };
 
-/** Sound reel: the first clip opens the video (its first seconds); then for each sound the question, the whole
+/** Sound reel: a part of the first clip opens the video (`hookMs`); then for each sound the question, the whole
  * clip while the time runs, the answer. Without a voice the texts stay up for their reading time. */
-const SOUND_HOOK_MAX_MS = 2800;
+export const SOUND_HOOK_MAX_MS = 2800;
 const SOUND_HOOK_MIN_MS = 2000;
-export type SoundLengths = {clipMs: number; questionMs: number; answerMs: number; questionChars: number; whyChars: number};
+/** `clipMs`: all playings of the clip together. */
+export type SoundLengths = {hookMs: number; clipMs: number; questionMs: number; answerMs: number; questionChars: number; whyChars: number};
 export const soundTimeline = (items: SoundLengths[]) => {
-	const hookClipEnd = Math.min(items[0].clipMs, SOUND_HOOK_MAX_MS);
+	const hookClipEnd = items[0].hookMs;
 	let at = Math.max(SOUND_HOOK_MIN_MS, hookClipEnd);
 	const steps = items.map((o) => {
 		const question = at;

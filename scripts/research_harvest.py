@@ -64,7 +64,7 @@ def get_json(client: httpx.Client, url: str, pause: float = 2.0, **params):
     """GET with backoff. Archive APIs answer 422/429 when asked too fast - wait and retry, don't hammer."""
     for attempt in range(5):
         r = client.get(url, params=params or None)
-        if r.status_code in (422, 429) or r.status_code >= 500:
+        if r.status_code in (403, 422, 429) or r.status_code >= 500:
             time.sleep(pause * (attempt + 1))
             continue
         r.raise_for_status()
@@ -142,7 +142,10 @@ def appstore_iaps(client, app_id: str, country: str) -> list[dict]:
     return out
 
 
-def appstore_reviews(client, corpus, app, countries, pages) -> int:
+MAX_BLOCKS = 3  # each refused page already waited minutes in get_json
+
+
+def appstore_reviews(client, corpus, app, countries, pages, log) -> int:
     n = 0
     for country in countries:
         for sort in ("mostrecent", "mosthelpful"):
@@ -152,9 +155,18 @@ def appstore_reviews(client, corpus, app, countries, pages) -> int:
                     f"/id={app['id']}/sortby={sort}/json"
                 )
                 try:
-                    entries = get_json(client, url).get("feed", {}).get("entry", [])
-                except (httpx.HTTPError, json.JSONDecodeError):
+                    # Apple answers 403 when asked too fast; a long pause clears it.
+                    entries = (
+                        get_json(client, url, pause=20).get("feed", {}).get("entry", [])
+                    )
+                    time.sleep(0.5)
+                except (httpx.HTTPError, json.JSONDecodeError) as e:
+                    log["errors"].append(f"reviews {app['name']}/{country} p{page}: {e!r}")
+                    log["appstore_blocks"] = log.get("appstore_blocks", 0) + 1
+                    if log["appstore_blocks"] >= MAX_BLOCKS:
+                        return n
                     break
+                log["appstore_blocks"] = 0
                 if isinstance(entries, dict):
                     entries = [entries]
                 fresh = 0
@@ -345,7 +357,11 @@ def cmd_harvest(plan, out, only: str | None = None) -> None:
     ):  # re-run one source (e.g. after a rate limit) and keep the other sources' log
         plan = {k: v for k, v in plan.items() if k == only}
         if log_path.exists():
-            log = json.loads(log_path.read_text()) | {only: {}, "errors": []}
+            log = json.loads(log_path.read_text()) | {
+                only: {},
+                "errors": [],
+                "appstore_blocks": 0,
+            }
     with httpx.Client(headers={"User-Agent": UA}, timeout=30) as client:
         if cfg := plan.get("appstore"):
             apps = appstore_find_apps(client, cfg)
@@ -363,7 +379,13 @@ def cmd_harvest(plan, out, only: str | None = None) -> None:
                     app,
                     cfg.get("countries", ["us"]),
                     cfg.get("pages", 10),
+                    log,
                 )
+                if log.get("appstore_blocks", 0) >= MAX_BLOCKS:
+                    log["errors"].append(
+                        f"app store blocked, stopped at {app['name']}: later apps have no new reviews"
+                    )
+                    break
                 print(
                     f"  app store · {app['name'][:40]:40} +{log['appstore'][app['name']]}",
                     flush=True,

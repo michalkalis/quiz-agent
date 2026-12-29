@@ -1,0 +1,189 @@
+{
+  "slug": "voice-quiz-gaps",
+  "question": "What do players of quiz/trivia, voice and in-car games want, resent and praise, and which of those needs does no competitor promise?",
+  "appstore": {
+    "search_terms": [],
+    "app_ids": [
+      "6756504437",
+      "6760123610",
+      "6757024865",
+      "6499177944",
+      "6446503414",
+      "6754593417",
+      "6814869891",
+      "6752028022",
+      "6831106244",
+      "6823378934",
+      "6807107892",
+      "6560116481",
+      "6757251246",
+      "6767900966",
+      "6738430955",
+      "651510680",
+      "1508418993",
+      "1096884447",
+      "1275023828",
+      "1131203560",
+      "1484143447",
+      "1572007006",
+      "1466208181",
+      "1418794453",
+      "1131021462",
+      "1084185810",
+      "1448693888",
+      "1539592841",
+      "623592465",
+      "6752538581",
+      "1439058031",
+      "6480815210",
+      "1500027158",
+      "6749456680",
+      "1094237744",
+      "1066600695",
+      "1499610576",
+      "6827564213",
+      "1533947125",
+      "6782201778",
+      "1520397866",
+      "6791612459",
+      "1666195364",
+      "1484354626",
+      "338232908",
+      "553512165"
+    ],
+    "per_term": 10,
+    "max_apps": 50,
+    "countries": [
+      "us",
+      "gb",
+      "ca",
+      "au",
+      "de",
+      "sk",
+      "cz"
+    ],
+    "pages": 10,
+    "iap_country": "us"
+  },
+  "play": {
+    "search_terms": [
+      "road trip trivia",
+      "voice trivia",
+      "car trivia",
+      "drivetime trivia",
+      "party quiz",
+      "kvíz"
+    ],
+    "per_term": 6,
+    "max_apps": 24,
+    "count": 400,
+    "locales": [
+      [
+        "en",
+        "us"
+      ],
+      [
+        "sk",
+        "sk"
+      ],
+      [
+        "cs",
+        "cz"
+      ]
+    ]
+  },
+  "reddit": {
+    "subreddits": [
+      "trivia",
+      "roadtrip",
+      "alexa",
+      "Parenting",
+      "boardgames",
+      "iosgaming",
+      "googlehome",
+      "carplay"
+    ],
+    "title_terms": [
+      "trivia",
+      "trivia app",
+      "road trip games",
+      "car games",
+      "voice game",
+      "quiz app"
+    ],
+    "posts_per_term": 25,
+    "comments_per_post": 60
+  },
+  "hn": {
+    "queries": [
+      "trivia app",
+      "voice trivia",
+      "road trip game",
+      "HQ trivia",
+      "alexa trivia game",
+      "quiz app"
+    ],
+    "pages": 2
+  },
+  "keywords": [
+    "voice|read(s|ing)? (it |them |the question |questions )?(aloud|out loud|to me)|hands.?free|narrat|listen|microphone|speak|vorles|sprach|hlas|nahlas",
+    "\\bcar\\b|drive|driving|road ?trip|commut|carplay|auto\\b|\\baut[aeou]\\b|cest",
+    "family|kids|child|husband|wife|friends|together|party|group|multiplayer|famil|freund|rodin|priate|přátel|deti|děti|spolu",
+    "\\bads?\\b|advert|werbung|reklam",
+    "repeat|same questions|over and over|wiederhol|opakuj|stejn|rovnak",
+    "wrong|incorrect|inaccura|outdated|mistake|error|falsch|fehler|chyb|špatn|nespráv|zle",
+    "too easy|too hard|difficult|challeng|schwer|leicht|ťažk|těžk|ľahk|lehk",
+    "subscri|pay|price|expensive|premium|free version|\\babo\\b|bezahl|predplat|předplat|platit|zaplat",
+    "timer|time limit|too fast|rush|zeit|čas\\b",
+    "categor|topic|variety|theme|kategor|tém",
+    "learn|educat|explan|explain|source|lern|nauč",
+    "bot|fake|cheat|rigged|account|log ?in|sign ?up|offline|internet|wifi",
+    "language|translat|slovak|czech|sloven|češt|čes[kt]|překlad|preklad",
+    "wish|would be (nice|great|better)|please add|should add|needs? (a|more)|want|škoda|chcel|chtěl|wünsch"
+  ],
+  "min_chars": 60,
+  "codebook": {
+    "persona_driver_alone": "PERSONA (exactly one per item): plays or wants to play while driving or commuting alone",
+    "persona_family_car": "PERSONA: family, couple or group in a car / on a road trip",
+    "persona_friends_group": "PERSONA: plays with friends, family or partner, but not in a car (party, game night, remote friend)",
+    "persona_solo_daily": "PERSONA: clearly plays alone as a pastime or routine",
+    "persona_unknown": "PERSONA: cannot tell from the text",
+    "ads_overload": "too many, too long or broken ads",
+    "pay_or_energy_block": "paywall, subscription, lives/energy/coins or price stop or push the player",
+    "paid_not_honoured": "paid and did not get it: ads remain, purchase lost, cannot cancel",
+    "repetition": "questions repeat or content runs out",
+    "wrong_answers": "wrong, outdated, ambiguous or badly written questions, or doubts about correctness",
+    "no_explanation": "wants to know why an answer is right, or the source, and does not get it",
+    "explanation_liked": "praises explanations or facts shown after the answer",
+    "too_easy": "questions too easy or boring",
+    "too_hard": "questions too hard or obscure, or a wish for easier ones or a difficulty choice",
+    "local_or_language": "content too tied to one country, bad translation, or wish for own language or local questions",
+    "topics_wanted": "wants more, fresher or specific topics, or to choose the topic or make own (put the topic in `theme`)",
+    "timer_or_pace": "time limit too short, stress, or slow animations and waiting between questions",
+    "unfair_or_bots": "fake opponents, bots, rigged results, cheaters",
+    "read_aloud_or_voice": "wants, praises or criticises questions read aloud, voice answers or hands-free play (NOT voice chat)",
+    "voice_recognition_bad": "speech was misheard, cut off or the voice sounds bad",
+    "car_play_wish": "wants or describes a game that works in the car, incl. driver joining in, CarPlay, no screen",
+    "play_together": "wants, praises or misses playing with friends or family (same room or remote), or multiplayer is broken",
+    "kids_mixed_ages": "wants or praises questions that suit kids and adults together",
+    "offline": "wants or praises play without internet",
+    "account_or_progress_lost": "forced login, lost progress or purchases, account trouble",
+    "crash_or_bug": "crashes, freezes, technical bugs not covered above",
+    "learning_liked": "praises learning something or keeping the mind sharp",
+    "variety_liked": "praises the questions themselves: interesting, varied",
+    "clutter_mechanics": "game around the quiz is annoying: side games, building, clubs, popups, notifications",
+    "other": "on topic (quiz, party or car game experience) but none of the above (describe in `quote`)"
+  },
+  "exclude_apps": [
+    "DriveTime Used Cars for Sale",
+    "Free Fire MAX",
+    "Dream League Soccer 2027",
+    "Turbo: Car quiz trivia game",
+    "Car Quiz",
+    "Cars Quiz: Guess the Car",
+    "CarGuessr – Car Quiz & Trivia",
+    "Classic Car IQ: Car Trivia",
+    "Guess Sound: Monster Voice",
+    "Voice Challenge"
+  ]
+}

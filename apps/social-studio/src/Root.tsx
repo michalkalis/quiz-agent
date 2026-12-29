@@ -100,9 +100,9 @@ const SOUND_SAMPLE: SoundProps = {
 	language: 'en',
 	items: [
 		{
-			question: 'It sounds like a donkey, but it wears a tailcoat and swims very well. What is it?',
+			question: 'What animal is this?',
 			answer: 'Penguin',
-			explanation: 'African penguins bray so convincingly that they are also called jackass penguins.',
+			explanation: 'The African penguin brays like a donkey.',
 			art: 'penguin',
 			tint: 'geography-world',
 			// Copied there by `npm run sound -- penguin`.

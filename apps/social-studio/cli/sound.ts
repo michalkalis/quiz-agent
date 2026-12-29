@@ -1,4 +1,4 @@
-// npm run sound -- [art[+art+art],…] [--lang en|sk|cs] [--silent] [--out DIR] [--still MS,MS] (stills only; negative = from the end)
+// npm run sound -- [art[+art+art],…] [--lang en|sk|cs] [--silent] [--look box|photo] [--out DIR] [--still MS,MS] (stills only; negative = from the end)
 //   npm run sound -- penguin,hen --lang sk            two reels, one sound each
 //   npm run sound -- jaguar+hen+penguin --lang en     one reel, a round of three
 //   npm run sound -- --plan sounds/plan-2026-W53.json   all posts of the plan + batches/<week>.json for the approval page
@@ -30,7 +30,7 @@ const {values, positionals} = parseArgs({
 	options: {lang: {type: 'string', default: 'en'}, silent: {type: 'boolean', default: false}, out: {type: 'string'}, still: {type: 'string'}, plan: {type: 'string'}, look: {type: 'string'}},
 });
 /** Who gets which sound when: `sounds` = one art name, or three for a round. */
-type Plan = {week: string; monday: string; posts: {date: string; account: string; language: Language; sounds: string[]}[]};
+type Plan = {week: string; monday: string; posts: {date: string; account: string; language: Language; sounds: string[]; look?: SoundProps['look']}[]};
 const plan = values.plan ? (JSON.parse(readFileSync(values.plan, 'utf8')) as Plan) : null;
 const SOUNDS = path.resolve(APP_DIR, '../quiz-agent/app/sounds');
 const FPS = 30;
@@ -53,7 +53,7 @@ const browserExecutable = process.env.REMOTION_BROWSER ?? null;
 
 const all = JSON.parse(readFileSync(path.join(APP_DIR, 'sounds', 'questions.json'), 'utf8')) as SoundQuestion[];
 const rights = JSON.parse(readFileSync(path.join(SOUNDS, 'manifest.json'), 'utf8')) as Record<string, Rights>;
-const wanted: {language: Language; sounds: string[]}[] = plan?.posts ?? (positionals[0]?.split(',') ?? all.map((q) => q.art)).map((spec) => ({language: values.lang as Language, sounds: spec.split('+')}));
+const wanted: {language: Language; sounds: string[]; look?: SoundProps['look']}[] = plan?.posts ?? (positionals[0]?.split(',') ?? all.map((q) => q.art)).map((spec) => ({language: values.lang as Language, sounds: spec.split('+')}));
 mkdirSync(PUBLIC_AUDIO_DIR, {recursive: true});
 mkdirSync(out, {recursive: true});
 
@@ -101,12 +101,12 @@ async function loadItem(art: string, language: Language): Promise<SoundItem> {
 }
 
 const jobs: {name: string; props: SoundProps}[] = [];
-for (const {language, sounds} of wanted) {
+for (const {language, sounds, look} of wanted) {
 	const loaded: Awaited<ReturnType<typeof loadItem>>[] = [];
 	for (const art of sounds) loaded.push(await loadItem(art, language));
 	jobs.push({
 		name: `sound-${sounds.join('-')}-${language}`,
-		props: {language, hook: loaded.length > 1 ? ROUND_HOOK[language](loaded.length) : undefined, items: loaded, look: values.look as SoundProps['look']},
+		props: {language, hook: loaded.length > 1 ? ROUND_HOOK[language](loaded.length) : undefined, items: loaded, look: look ?? (values.look as SoundProps['look'])},
 	});
 }
 
@@ -135,7 +135,7 @@ if (plan && !values.still) {
 			youtube: {title: youtubeTitle(props.hook ?? props.items[0].question), description: full},
 			voice: values.silent ? 'none' : 'social voice: questions + answers',
 			questions: questions.map((q, k) => ({id: q.id, category: 'general', question: props.items[k].question, answer: props.items[k].answer, options: [], explanation: props.items[k].explanation, source_url: q.source_url})),
-			note: 'zvuková otázka',
+			note: `zvuková otázka, vzhľad ${p.look === 'photo' ? 'fotka' : 'krabica'}`,
 		};
 	});
 	const file = path.join(BATCH_DIR, `${plan.week}.json`);

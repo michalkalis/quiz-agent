@@ -16,6 +16,10 @@ export type LookCtx = {
 	/** Loudness now, or some frames ago. */
 	level: (ago: number) => number;
 	listening: boolean;
+	/** Still the first sound: it asks to turn the sound on. */
+	first: boolean;
+	/** "2/3" in a round. */
+	of: string | null;
 	/** 0 to 1 through the sound. */
 	heard: number;
 	count: number | null;
@@ -96,7 +100,7 @@ const fitHeadline = (text: string, width: number, height: number, max: number) =
 const PLACE: Record<string, {h: number; left: number; top: number}> = {
 	penguin: {h: 1640, left: 440, top: 640},
 	jaguar: {h: 1330, left: 462, top: 690},
-	cheetah: {h: 1420, left: 480, top: 640},
+	cheetah: {h: 1420, left: 470, top: 640},
 	hen: {h: 1060, left: -24, top: 960},
 	nokia: {h: 1330, left: 500, top: 680},
 	cricket: {h: 1230, left: 330, top: 720},
@@ -110,24 +114,30 @@ export const PhotoLook: React.FC<{c: LookCtx}> = ({c}) => {
 	const type = (size: number, wght = 850, wdth = 62): React.CSSProperties => ({fontFamily: 'Archivo', fontSize: size, fontVariationSettings: `"wdth" ${wdth}, "wght" ${wght}`, lineHeight: 0.86, letterSpacing: '-0.012em', wordSpacing: '0.08em'});
 	if (c.phase === 'answer' || c.phase === 'end') {
 		const p = out(c.since.answer, 16);
-		const answerSize = Math.min(470, (985 / measure('Archivo', c.item.answer, 62, 850)) * 100);
 		const end = c.phase === 'end';
+		const name = fitHeadline(end ? 'Trubbo' : c.item.answer, 985, 420, 400);
 		return (
 			<AbsoluteFill style={{background: RED, color: INK}}>
-				<div style={{...type(answerSize), position: 'absolute', left: 44, top: 250, width: 1000, whiteSpace: 'nowrap', color: PAPER}}>{end ? 'Trubbo' : <Big text={c.item.answer} />}</div>
+				<div style={{...type(name.size), lineHeight: LEADING, position: 'absolute', left: 44, top: 250, whiteSpace: 'nowrap', color: PAPER}}>
+					{name.lines.map((l) => (
+						<div key={l}>
+							<Big text={l} />
+						</div>
+					))}
+				</div>
 				<Img
 					src={staticFile(`looks/${c.item.art}-cut.png`)}
 					style={{position: 'absolute', height: photo.h, left: photo.left + (1 - p) * 90, top: photo.top + (1 - p) * 900, transform: `rotate(${(1 - p) * 7}deg) scale(${1 + Math.max(0, c.since.answer) * 0.00025})`, transformOrigin: '50% 0%'}}
 				/>
-				<div style={{position: 'absolute', left: 48, top: 730, width: 400}}>
+				<div style={{position: 'absolute', left: 48, top: 730, width: 420}}>
 					{end ? (
 						<>
-							<div style={{...type(72, 720, 74), lineHeight: 1}}>{c.tagline}</div>
+							<div style={{...type(72, 720, 74), lineHeight: 1, textWrap: 'balance'}}>{c.tagline}</div>
 							<div style={{...type(42, 520, 82), lineHeight: 1.15, marginTop: 34, whiteSpace: 'nowrap'}}>{c.soon}</div>
 						</>
 					) : (
 						<div style={{opacity: out(c.since.why, 8), transform: `translateY(${(1 - out(c.since.why)) * 24}px)`}}>
-							<div style={{...type(46, 560, 80), lineHeight: 1.15, letterSpacing: 0, wordSpacing: 0, textWrap: 'pretty'}}>{tie(c.item.explanation)}</div>
+							<div style={{...type(c.item.explanation.length > 100 ? 47 : 54, 560, 78), lineHeight: 1.13, letterSpacing: 0, wordSpacing: 0, textWrap: 'pretty', whiteSpace: 'pre-line'}}>{tie(c.item.explanation)}</div>
 							{c.item.credit ? <div style={{...type(30, 480, 74), lineHeight: 1.2, letterSpacing: 0, wordSpacing: 0, marginTop: 28}}>{c.item.credit}</div> : null}
 						</div>
 					)}
@@ -137,33 +147,34 @@ export const PhotoLook: React.FC<{c: LookCtx}> = ({c}) => {
 	}
 	// Until the answer there is only the listening ear: a photo of the animal would give it away.
 	const text = c.phase === 'hook' ? c.opening : c.item.question;
-	const head = fitHeadline(text, 984, 610, 330);
-	const z = 1 + c.level(0) * 0.025 + (c.count ? (4 - c.count) * 0.09 : 0);
+	const head = fitHeadline(text, 984, c.of ? 520 : 610, 330);
+	const z = 1 + c.level(0) * 0.02 + Math.max(0, c.since.question + 70) * 0.00035 + (c.count ? (4 - c.count) * 0.08 : 0);
 	const bars = c.item.clip.bars;
 	return (
 		<AbsoluteFill style={{background: RED, color: PAPER, overflow: 'hidden'}}>
 			<Img src={staticFile('looks/ear.jpg')} style={{position: 'absolute', left: 0, top: 190, width: 1080, height: 1920, transform: `scale(${z})`, transformOrigin: '100% 60%', mixBlendMode: 'multiply'}} />
-			<div style={{...type(head.size), lineHeight: LEADING, position: 'absolute', left: 44, top: 250, whiteSpace: 'nowrap'}}>
+			<div style={{...type(head.size), lineHeight: LEADING, position: 'absolute', left: 44, top: c.of ? 372 : 250, whiteSpace: 'nowrap'}}>
 				{head.lines.map((l) => (
 					<div key={l}>
 						<Big text={l} />
 					</div>
 				))}
 			</div>
+			{c.of && c.phase !== 'hook' ? <div style={{...type(96, 760, 75), position: 'absolute', left: 48, top: 235, lineHeight: 1, color: INK}}>{c.of}</div> : null}
 			{c.count ? (
 				<div style={{...type(520), position: 'absolute', left: 40, top: 920, lineHeight: 0.8}}>{c.count}</div>
-			) : (
-				<div style={{position: 'absolute', left: 48, top: 1262, display: 'flex', alignItems: 'center', gap: 24}}>
+			) : c.listening || c.first ? (
+				<div style={{position: 'absolute', left: 48, top: 1165, display: 'flex', alignItems: 'center', gap: 24}}>
 					<Speaker size={62} color={PAPER} level={c.level(0)} />
 					<div style={{...type(76, 760, 75), lineHeight: 1}}>{c.listening ? c.listenLabel : c.on}</div>
 				</div>
-			)}
+			) : null}
 			{c.listening && !c.count ? (
-				<svg width={1080} height={240} style={{position: 'absolute', top: 1380, left: 0}}>
+				<svg width={1080} height={180} style={{position: 'absolute', top: 1252, left: 0}}>
 					{Array.from({length: 90}, (_, i) => {
 						const v = bars[Math.floor((((i / 90) * c.item.clip.plays) % 1) * bars.length)] ?? 0;
-						const bh = Math.max(5, v * 230);
-						return <rect key={i} x={48 + i * 10.96} y={120 - bh / 2} width={7} height={bh} fill={PAPER} opacity={i / 90 < c.heard ? 1 : 0.34} />;
+						const bh = Math.max(5, v * 176);
+						return <rect key={i} x={48 + i * 10.96} y={90 - bh / 2} width={7} height={bh} fill={PAPER} opacity={i / 90 < c.heard ? 1 : 0.34} />;
 					})}
 				</svg>
 			) : null}

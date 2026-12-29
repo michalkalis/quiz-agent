@@ -18,7 +18,7 @@
 		"art": "hen",
 		"tint": "sports",
 		"en": {"question": "What has this hen just done?", "answer": "Laid an egg", "explanation": "This loud cackling after laying is called the egg song."},
-		"sk": {"question": "Čo práve urobila táto sliepka?", "answer": "Zniesla vajce", "explanation": "Hlasné kotkodákanie po znesení vajca sa volá vajíčková pieseň."}
+		"sk": {"question": "Čo práve urobila táto sliepka?", "answer": "Zniesla vajce", "explanation": "Po znesení vajca sliepky hlasno kotkodákajú."}
 	},
 	{
 		"id": "233cd421-d85d-5372-bcb6-c9ecbef662ec",
@@ -36,10 +36,10 @@
 		"clip": "clip-09.mp3",
 		"art": "tower",
 		"noCount": true,
-		"hookPart": [7500, 9900],
+		"hookPart": [150, 1880],
 		"tint": "movies-music",
-		"en": {"question": "What time is it?", "answer": "Three", "explanation": "Four high strokes mean a full hour, three low ones give its number."},
-		"sk": {"question": "Koľko je hodín?", "answer": "Tri", "explanation": "Štyri vysoké údery znamenajú celú hodinu, tri nízke jej číslo."}
+		"en": {"question": "What time is it?", "answer": "Three", "explanation": "Four high strokes: a full hour.\nThree low ones: three o'clock."},
+		"sk": {"question": "Koľko je hodín?", "answer": "Tri", "explanation": "Štyri vysoké údery: celá hodina.\nTri nízke: tri hodiny."}
 	},
 	{
 		"id": "16c92c80-df15-5072-a1c1-7be69a3e2538",
@@ -59,8 +59,8 @@
 		"art": "train",
 		"hookPart": [1900, 4700],
 		"tint": "history",
-		"en": {"question": "Why does the horn drop in pitch?", "answer": "The train passed", "explanation": "As the train comes closer, the sound waves are squeezed and the tone is higher. Once it passes, the tone falls. This is the Doppler effect."},
-		"sk": {"question": "Prečo trúbenie zrazu znie nižšie?", "answer": "Vlak prešiel", "explanation": "Keď sa vlak blíži, zvukové vlny sa stláčajú a tón je vyšší. Keď prejde okolo teba, tón klesne. Volá sa to Dopplerov jav."}
+		"en": {"question": "Why does the horn drop in pitch?", "answer": "The train passed", "explanation": "As the train comes closer, the tone is higher. As it moves away, the tone falls. This is the Doppler effect."},
+		"sk": {"question": "Prečo trúbenie zrazu znie hlbšie?", "answer": "Vlak prešiel okolo", "explanation": "Keď sa vlak blíži, tón je vyšší. Keď sa vzďaľuje, tón klesne. Je to Dopplerov jav."}
 	},
 	{
 		"id": "3cd382ce-988e-5103-891c-10505bde02f6",

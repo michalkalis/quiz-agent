@@ -1,0 +1,2414 @@
+[
+ [
+  {
+   "id": "2ff5125c-3897-47bb-9f87-0962b17db082",
+   "cat": "movies-music",
+   "q": "Čo robí Kristínka v názve známeho hitu Petra Nagya?",
+   "options": [
+    "Tancuje",
+    "Čaká",
+    "Spí"
+   ],
+   "answer": 2,
+   "story": "Pieseň sa volá Kristínka iba spí a Peter Nagy ju aj sám spieva.",
+   "source": "https://www.teraz.sk/magazin/peter-nagy-oslava/106038-clanok.html"
+  },
+  {
+   "id": "05f02233-7332-4779-881b-b3c9aa58b6e0",
+   "cat": "sports",
+   "q": "Čo znázorňuje obdĺžnik, ktorý futbalový rozhodca nakreslí rukami do vzduchu?",
+   "options": [
+    "Pokutové územie",
+    "Červenú kartu",
+    "Televíznu obrazovku"
+   ],
+   "answer": 2,
+   "story": "Rozhodca týmto gestom ukazuje, že si ide spornú situáciu pozrieť na videu alebo že po kontrole videa mení rozhodnutie.",
+   "source": "https://www.theifab.com/laws/latest/video-assistant-referee-var-protocol/"
+  },
+  {
+   "id": "53696cd3-e60f-421e-a4d0-08c2ddbc5072",
+   "cat": "food-everyday",
+   "q": "Z ktorého ovocia sa tradične varí hustý tmavý lekvár aj úplne bez cukru?",
+   "options": [
+    "Z hrušiek",
+    "Zo sliviek",
+    "Z čerešní"
+   ],
+   "answer": 1,
+   "story": "Zrelé slivky majú dosť vlastného cukru a pri dlhom varení sa z nich odparí voda, takže lekvár zhustne sám.",
+   "source": "https://en.wikipedia.org/wiki/Powidl"
+  },
+  {
+   "id": "150d1752-60ff-4325-84af-c7dfbbcfc8a3",
+   "cat": "science-nature",
+   "q": "Ktorou časťou tela sa psy najviac potia?",
+   "options": [
+    "Jazykom",
+    "Ušami",
+    "Labkami"
+   ],
+   "answer": 2,
+   "story": "Psy majú potné žľazy na vankúšikoch labiek. Keď vyplazia jazyk, nepotia sa, ale ochladzujú sa dychčaním.",
+   "source": "https://www.akc.org/expert-advice/health/do-dogs-sweat/"
+  },
+  {
+   "id": "8b49813c-8b8a-4e9f-a284-58b0c618e585",
+   "cat": "geography-world",
+   "q": "Ktorá krajina má uprostred bielej vlajky červeno-modrý symbol jin a jang?",
+   "options": [
+    "Japonsko",
+    "Vietnam",
+    "Južná Kórea"
+   ],
+   "answer": 2,
+   "story": "Červená a modrá polovica kruhu na juhokórejskej vlajke predstavujú jang a jin, teda rovnováhu protikladov.",
+   "source": "https://en.wikipedia.org/wiki/Flag_of_South_Korea"
+  }
+ ],
+ [
+  {
+   "id": "394dcd75-3df8-4d4c-8834-62bcb34ed704",
+   "cat": "movies-music",
+   "q": "Čo ukazujú tanečníci rukami pri refréne hitu Y.M.C.A.?",
+   "options": [
+    "Písmená",
+    "Čísla",
+    "Zvieratá"
+   ],
+   "answer": 0,
+   "story": "Rukami postupne znázorňujú písmená Y, M, C a A z názvu piesne od skupiny Village People.",
+   "source": "https://en.wikipedia.org/wiki/Y.M.C.A._(song)"
+  },
+  {
+   "id": "cd134246-fc47-4d53-8c89-4d2200833c43",
+   "cat": "food-everyday",
+   "q": "Čo do teba hodil ten, komu to máš podľa príslovia vrátiť chlebom?",
+   "options": [
+    "Kameň",
+    "Blato",
+    "Drevo"
+   ],
+   "answer": 0,
+   "story": "Príslovie znie: Kto do teba kameňom, ty do neho chlebom. Radí odplatiť zlo dobrom.",
+   "source": "https://sk.wikiquote.org/wiki/Kame%C5%88"
+  },
+  {
+   "id": "24cc1e2e-dd7a-45cd-9ac4-f5b13500a1f2",
+   "cat": "sports",
+   "q": "Ktorý slovenský hokejista zo zlatého tímu z roku 2002 má priezvisko ako pán pekla?",
+   "options": [
+    "Peter Bondra",
+    "Miroslav Šatan",
+    "Žigmund Pálffy"
+   ],
+   "answer": 1,
+   "story": "Miroslav Šatan bol kapitánom tímu, ktorý v roku 2002 získal pre Slovensko titul majstrov sveta.",
+   "source": "https://en.wikipedia.org/wiki/2002_IIHF_World_Championship_rosters"
+  },
+  {
+   "id": "fd02eac2-8425-4d5d-84ed-67801bcb3f0c",
+   "cat": "science-nature",
+   "q": "Ktoré morské zviera sa vyťahuje z vody na ľad pomocou klov?",
+   "options": [
+    "Tuleň",
+    "Lachtan",
+    "Mrož"
+   ],
+   "answer": 2,
+   "story": "Mrož zapichne kly do ľadu a vytiahne sa na nich z vody. Jeho vedecké meno Odobenus znamená v preklade „ten, čo chodí po zuboch“.",
+   "source": "https://www.adfg.alaska.gov/index.cfm?adfg=walrus.main"
+  },
+  {
+   "id": "dfef8618-8555-46ae-9eca-cb4d998bce66",
+   "cat": "entertainment",
+   "q": "Od čoho strieľa rýchlejšie komiksový kovboj Lucky Luke?",
+   "options": [
+    "Od svojho koňa",
+    "Od svojich myšlienok",
+    "Od vlastného tieňa"
+   ],
+   "answer": 2,
+   "story": "Lucky Luke je známy ako kovboj, ktorý strieľa rýchlejšie než jeho vlastný tieň. Vymyslel ho belgický kreslič Morris.",
+   "source": "https://en.wikipedia.org/wiki/Lucky_Luke"
+  }
+ ],
+ [
+  {
+   "id": "003332f1-f0d3-4b70-822c-5685a77b22ea",
+   "cat": "movies-music",
+   "q": "K čomu prirovná princezná Maruška lásku k otcovi v rozprávke Byl jednou jeden král?",
+   "options": [
+    "K soli",
+    "K medu",
+    "K zlatu"
+   ],
+   "answer": 0,
+   "story": "Maruška povie otcovi, že ho má rada ako soľ, a kráľ sa na ňu nahnevá.",
+   "source": "https://cs.wikipedia.org/wiki/Byl_jednou_jeden_kr%C3%A1l%E2%80%A6"
+  },
+  {
+   "id": "165892c9-1dde-4704-b405-6689b079afb6",
+   "cat": "sports",
+   "q": "Podľa ktorého himalájskeho národa prezývame nosičov, ktorí vynášajú zásoby na tatranské chaty?",
+   "options": [
+    "Podľa Šerpov",
+    "Podľa Tibeťanov",
+    "Podľa Mongolov"
+   ],
+   "answer": 0,
+   "story": "Šerpovia sú národ z Himalájí, známy tým, že sprevádza horolezcov a nosí im náklad.",
+   "source": "https://www.pravda.sk/cestovanie/hory/clanok/472152-tatranski-nosici-posledni-serpovia-v-europe-sest-chat-je-od-nich-zavislych"
+  },
+  {
+   "id": "85373192-7b95-4537-8b08-2eea8b76bd7e",
+   "cat": "food-everyday",
+   "q": "Ktorý stavebný materiál má rovnaký názov ako drink z becherovky a toniku?",
+   "options": [
+    "Betón",
+    "Cement",
+    "Asfalt"
+   ],
+   "answer": 0,
+   "story": "Názov je poskladaný zo začiatkov slov becherovka a tonik.",
+   "source": "https://en.wikipedia.org/wiki/Becherovka"
+  },
+  {
+   "id": "21a8454b-2c2c-4dd4-a8fc-25ce572810a1",
+   "cat": "science-nature",
+   "q": "Na ktorej planéte jazdia iba vozidlá bez vodiča?",
+   "options": [
+    "Mars",
+    "Venuša",
+    "Jupiter"
+   ],
+   "answer": 0,
+   "story": "Na Mars poslala NASA robotické vozidlá, napríklad Curiosity a Perseverance. Človek tam ešte nebol.",
+   "source": "https://science.nasa.gov/mars/facts/"
+  },
+  {
+   "id": "54b4be3c-f82d-4976-b1e8-83f1180d1f3c",
+   "cat": "geography-world",
+   "q": "V ktorom hlavnom meste stoja pred parlamentom na stráži vojaci v sukniach a topánkach s brmbolcami?",
+   "options": [
+    "Atény",
+    "Sofia",
+    "Lisabon"
+   ],
+   "answer": 0,
+   "story": "Volajú sa evzoni a strážia Hrob neznámeho vojaka pred gréckym parlamentom. Skladaná biela sukňa patrí k ich slávnostnej uniforme.",
+   "source": "https://en.wikipedia.org/wiki/Presidential_Guard_(Greece)"
+  }
+ ],
+ [
+  {
+   "id": "465035d5-d236-45dd-9fd8-3efec72aa57d",
+   "cat": "movies-music",
+   "q": "Pri ktorom tanci sa ľudia zakláňajú, aby prešli popod nízku tyč?",
+   "options": [
+    "Limbo",
+    "Rumba",
+    "Polka"
+   ],
+   "answer": 0,
+   "story": "Limbo pochádza z karibského ostrova Trinidad a tyč sa pri ňom postupne znižuje.",
+   "source": "https://en.wikipedia.org/wiki/Limbo_(dance)"
+  },
+  {
+   "id": "f5582091-2994-49d8-9393-f7b708873dbe",
+   "cat": "sports",
+   "q": "Akú farbu majú tradičné dresy talianskych futbalistov, hoci na vlajke Talianska chýba?",
+   "options": [
+    "Žltú",
+    "Čiernu",
+    "Modrú"
+   ],
+   "answer": 2,
+   "story": "Modrá bola farbou savojskej dynastie, z ktorej pochádzali talianski králi. Reprezentantov podľa farby dresov volajú Azzurri.",
+   "source": "https://en.wikipedia.org/wiki/Italy_national_football_team"
+  },
+  {
+   "id": "7797d02a-ce63-4b28-bc56-090ab91fb1d3",
+   "cat": "food-everyday",
+   "q": "Ktorá dvojica má v slovenskom kalendári meniny na Štedrý deň?",
+   "options": [
+    "Peter a Pavol",
+    "Adam a Eva",
+    "Cyril a Metod"
+   ],
+   "answer": 1,
+   "story": "Meniny majú 24. decembra. Podľa Biblie boli Adam a Eva prvými ľuďmi.",
+   "source": "https://sk.wikipedia.org/wiki/24._december"
+  },
+  {
+   "id": "99702efa-8f5f-4c3d-b0d5-aa5569a13404",
+   "cat": "science-nature",
+   "q": "Ktoré morské zviera má vlastný hvizd, ktorý mu slúži ako meno?",
+   "options": [
+    "Korytnačka",
+    "Chobotnica",
+    "Delfín"
+   ],
+   "answer": 2,
+   "story": "Každý delfín skákavý má svoj charakteristický hvizd. Keď ho počuje od iných, ozve sa, podobne ako človek, na ktorého zavoláte menom.",
+   "source": "https://en.wikipedia.org/wiki/Signature_whistle"
+  },
+  {
+   "id": "bde4b3ad-c9f8-43a0-bb65-a1ba3c05f3a3",
+   "cat": "history",
+   "q": "Čo sa na Ikarových krídlach roztopilo, keď vyletel príliš blízko k slnku?",
+   "options": [
+    "Med",
+    "Vosk",
+    "Ľad"
+   ],
+   "answer": 1,
+   "story": "Podľa gréckej báje vyrobil krídla jeho otec Daidalos z peria a vosku. Keď sa vosk roztopil, Ikaros spadol do mora.",
+   "source": "https://en.wikipedia.org/wiki/Icarus"
+  }
+ ],
+ [
+  {
+   "id": "7216b4e7-0d8c-498d-94ce-d8f560a36dd9",
+   "cat": "movies-music",
+   "q": "Kto chýba v názve známeho hitu skupiny No Name „Ty a tvoja…“?",
+   "options": [
+    "Mama",
+    "Sestra",
+    "Kamarátka"
+   ],
+   "answer": 1,
+   "story": "Hit sa volá Ty a tvoja sestra. Skupina No Name pochádza z Košíc a spieva v nej Igor Timko.",
+   "source": "https://www.denik.cz/spolecnost/trnkobrani-no-name/"
+  },
+  {
+   "id": "02866c87-199e-446d-a230-7dd1ada02c32",
+   "cat": "sports",
+   "q": "Po ktorom ovocí tenisti najčastejšie siahnu cez prestávku v zápase?",
+   "options": [
+    "Po pomaranči",
+    "Po hrozne",
+    "Po banáne"
+   ],
+   "answer": 2,
+   "story": "Banán sa dá rýchlo zjesť a obsahuje sacharidy, ktoré telu dodajú energiu.",
+   "source": "https://prod.tennis.com/news/articles/eat-to-win-why-you-should-eat-more-bananas-tennis-nutrition-tips"
+  },
+  {
+   "id": "7dccd09f-9b08-4e10-95af-de6f8db135bd",
+   "cat": "food-everyday",
+   "q": "Aké remeslo má v Rossiniho opere Figaro, menovec slovenskej čokolády?",
+   "options": [
+    "Krajčír",
+    "Holič",
+    "Pekár"
+   ],
+   "answer": 1,
+   "story": "Figaro je hlavnou postavou Rossiniho opery Barbier zo Sevilly a barbier je holič.",
+   "source": "https://en.wikipedia.org/wiki/The_Barber_of_Seville"
+  },
+  {
+   "id": "a79aa033-fcb1-458f-b8f8-7aebcfe4f841",
+   "cat": "geography-world",
+   "q": "Názov ktorého ostrova znamená Zelená zem, hoci ho z väčšej časti pokrýva ľad?",
+   "options": [
+    "Grónsko",
+    "Island",
+    "Írsko"
+   ],
+   "answer": 0,
+   "story": "Podľa islandských ság ho tak nazval Viking Erik Červený, aby pekným menom prilákal osadníkov.",
+   "source": "https://en.wikipedia.org/wiki/Greenland"
+  },
+  {
+   "id": "d2baa5e2-9141-4895-82dd-9c3d0caa43a6",
+   "cat": "entertainment",
+   "q": "Aké zviera je Čita z filmov o Tarzanovi?",
+   "options": [
+    "Šimpanz",
+    "Gorila",
+    "Orangutan"
+   ],
+   "answer": 0,
+   "story": "Čita je Tarzanov šimpanz, hoci jej meno znie ako anglické slovo cheetah, teda gepard.",
+   "source": "https://en.wikipedia.org/wiki/Cheeta"
+  }
+ ],
+ [
+  {
+   "id": "307f0c20-906a-4863-9f95-9419dffe76c0",
+   "cat": "movies-music",
+   "q": "Na čo je reklama v názve známeho hitu skupiny Team, ktorý spieva Pavol Habera?",
+   "options": [
+    "Na šťastie",
+    "Na ticho",
+    "Na lásku"
+   ],
+   "answer": 1,
+   "story": "Pieseň sa volá Reklama na ticho. Reklamy bývajú hlučné, no táto ponúka pravý opak.",
+   "source": "https://sk.wikipedia.org/wiki/Team_(album)"
+  },
+  {
+   "id": "9eefeb65-50fe-4140-9e26-9a10dec99d54",
+   "cat": "sports",
+   "q": "Ktoré rohaté zviera preskakujú žiaci na telocviku?",
+   "options": [
+    "Jeleň",
+    "Koza",
+    "Baran"
+   ],
+   "answer": 1,
+   "story": "Koza je gymnastické náradie na štyroch nohách. Žiaci cez ňu skáču napríklad roznožku.",
+   "source": "https://normy.normoff.gov.sk/norma/71757/?lang=en"
+  },
+  {
+   "id": "21e09f61-f46b-473b-8401-ca4a602091b8",
+   "cat": "food-everyday",
+   "q": "Podľa ktorého mesiaca sa volá vychýrená jarná bryndza z ovčieho mlieka?",
+   "options": [
+    "Apríl",
+    "Máj",
+    "Jún"
+   ],
+   "answer": 1,
+   "story": "Májová bryndza sa robí z mlieka oviec, ktoré sa na jar pasú na čerstvej tráve.",
+   "source": "https://www.noviny.sk/slovensko/788221-chovatelia-oviec-maju-velke-ocakavania-bude-dostatok-majovej-bryndze"
+  },
+  {
+   "id": "7db1f711-000b-41ce-ba26-d36f56fd4be3",
+   "cat": "history",
+   "q": "Pod akým stromom podľa tradície kráľ Matej Korvín pri Bojnickom zámku usporadúval snemy a hostiny?",
+   "options": [
+    "Pod dubom",
+    "Pod lipou",
+    "Pod jabloňou"
+   ],
+   "answer": 1,
+   "story": "Pri zámku rastie stará Lipa kráľa Mateja. Listiny datované v Bojniciach sa vraj končili slovami „pod našimi milými lipami bojnickými“.",
+   "source": "https://www.teraz.sk/trenciansky-kraj/bojnice-zamok-park-lipa-kral-matej/139335-clanok.html"
+  },
+  {
+   "id": "0a3ce57e-16d8-45cc-a75f-cfc76e4ab8e4",
+   "cat": "entertainment",
+   "q": "Ako sa volá pes Maťka a Kubka?",
+   "options": [
+    "Bodrík",
+    "Rex",
+    "Dunčo"
+   ],
+   "answer": 2,
+   "story": "Dunčo je pes, ktorý v slovenskom večerníčku sprevádza valachov Maťka a Kubka.",
+   "source": "https://www.pohadkar.cz/postava/pes-dunco/"
+  }
+ ],
+ [
+  {
+   "id": "7d0dafea-64f0-4ddf-a3a5-966fe7d54d33",
+   "cat": "movies-music",
+   "q": "Čo si v ľudovej piesni zarosila Anička dušička?",
+   "options": [
+    "Sukničku",
+    "Čižmičky",
+    "Šatôčku"
+   ],
+   "answer": 1,
+   "story": "V piesni sa jej pýtajú: „Kde si bola, keď si si čižmičky zarosila?“ Anička odpovie, že v hájičku žala trávičku.",
+   "source": "https://sk.wikisource.org/wiki/Ani%C4%8Dka,_du%C5%A1i%C4%8Dka"
+  },
+  {
+   "id": "fd9ae44a-927e-4d5b-8b5c-0df5bcba3478",
+   "cat": "food-everyday",
+   "q": "Čo má podľa známeho rčenia na hlave človek, ktorý sám nie je bez viny?",
+   "options": [
+    "Med",
+    "Smotana",
+    "Maslo"
+   ],
+   "answer": 2,
+   "story": "Keď má niekto maslo na hlave, má sám niečo na svedomí.",
+   "source": "https://www.zones.sk/studentske-prace/frazeologicky-slovnik/16606-mat-maslo-na-hlave/"
+  },
+  {
+   "id": "2e09b81e-00eb-4d00-b2c7-65afcae58ce4",
+   "cat": "sports",
+   "q": "Ktorou časťou tela zrazil Zinédine Zidane súpera vo finále majstrovstiev sveta?",
+   "options": [
+    "Hlavou",
+    "Lakťom",
+    "Kolenom"
+   ],
+   "answer": 0,
+   "story": "Vo finále v roku 2006 udrel Zidane hlavou do hrude Taliana Marca Materazziho. Rozhodca mu za to ukázal červenú kartu.",
+   "source": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup_final"
+  },
+  {
+   "id": "9fc2f7cf-9fac-492a-8567-a486c74d03d0",
+   "cat": "science-nature",
+   "q": "Na ktorej planéte slnečnej sústavy by ste mali narodeniny najčastejšie?",
+   "options": [
+    "Venuša",
+    "Neptún",
+    "Merkúr"
+   ],
+   "answer": 2,
+   "story": "Merkúr je najbližšie k Slnku a obehne ho približne za 88 pozemských dní. Rok je tam teda kratší ako na ostatných planétach.",
+   "source": "https://science.nasa.gov/mercury/facts/"
+  },
+  {
+   "id": "3f72170b-0d83-4c01-b920-a075773b811f",
+   "cat": "geography-world",
+   "q": "Čo musel podľa povesti Omar vykopať na Trenčianskom hrade, aby dostal späť Fatimu?",
+   "options": [
+    "Tunel",
+    "Jazero",
+    "Studňu"
+   ],
+   "answer": 2,
+   "story": "Fatimu podľa povesti zajal hradný pán Štefan Zápoľský. Sľúbil, že ju prepustí, keď Omar dá hradu vodu.",
+   "source": "https://www.teraz.sk/magazin/viete-na-ktorom-z-tychto-hradov-sa-oz/261765-clanok.html"
+  }
+ ],
+ [
+  {
+   "id": "e15edb75-d93b-4160-9560-1d6b7ee2d2ed",
+   "cat": "movies-music",
+   "q": "Ktorý svetadiel má v názve kapela, ktorá nahrala hit The Final Countdown?",
+   "options": [
+    "Európa",
+    "Ázia",
+    "Afrika"
+   ],
+   "answer": 0,
+   "story": "Hit The Final Countdown nahrala švédska rocková skupina Europe.",
+   "source": "https://en.wikipedia.org/wiki/The_Final_Countdown_(song)"
+  },
+  {
+   "id": "7fa1b488-32bc-413f-a119-5c0ccee3ef5c",
+   "cat": "sports",
+   "q": "Aký účes bol poznávacím znakom futbalistu Marka Hamšíka?",
+   "options": [
+    "Dredy",
+    "Číro",
+    "Dlhý cop"
+   ],
+   "answer": 1,
+   "story": "S čírom hrával za taliansky Neapol aj za slovenskú reprezentáciu.",
+   "source": "https://www.fourfourtwo.com/us/features/euro-2020-marek-hamsik-the-man-behind-the-mohawk"
+  },
+  {
+   "id": "6eb4abed-f365-4103-ad50-497ee704f304",
+   "cat": "food-everyday",
+   "q": "Na aký účes sa podobá syrový korbáčik?",
+   "options": [
+    "Drdol",
+    "Vrkoč",
+    "Ofinu"
+   ],
+   "answer": 1,
+   "story": "Korbáčik sa pletie z tenkých syrových nití, podobne ako sa zapletajú vlasy.",
+   "source": "https://en.wikipedia.org/wiki/Korb%C3%A1%C4%8Dik"
+  },
+  {
+   "id": "c3cfec80-c83a-447c-aedd-aac267eb0395",
+   "cat": "history",
+   "q": "Čo mal na topánkach francúzsky kráľ Ľudovít XIV., hoci dnes to nosia najmä ženy?",
+   "options": [
+    "Vysoké podpätky",
+    "Strieborné ostrohy",
+    "Zlaté zvončeky"
+   ],
+   "answer": 0,
+   "story": "Ľudovít XIV. nosil topánky s červenými podpätkami a vidno ich aj na jeho slávnom portréte.",
+   "source": "https://en.wikipedia.org/wiki/High-heeled_shoe"
+  },
+  {
+   "id": "5c5aa045-77f5-4e4e-bd46-67b46fe91d7d",
+   "cat": "entertainment",
+   "q": "Na čom sedel Mr. Bean, keď šoféroval svoje auto zo strechy?",
+   "options": [
+    "Na bicykli",
+    "Na rebríku",
+    "Na kresle"
+   ],
+   "answer": 2,
+   "story": "Kreslo si priviazal na strechu svojho Mini a auto odtiaľ ovládal pomocou lán.",
+   "source": "https://en.wikipedia.org/wiki/Do-It-Yourself_Mr._Bean"
+  }
+ ],
+ [
+  {
+   "id": "b0926849-f3dc-42c0-a63e-48b1c723dadf",
+   "cat": "movies-music",
+   "q": "S kým tancujú hostia na svadbe redový tanec, za ktorý sa platí?",
+   "options": [
+    "S krstnou mamou",
+    "S nevestou",
+    "So ženíchom"
+   ],
+   "answer": 1,
+   "story": "Pri redovom tanci sa hostia pri neveste striedajú a za krátky tanec s ňou dajú peniaze.",
+   "source": "https://www.heliumking.sk/blog/svadobne-zvyky-a-tradicie-v-redovy-tanec/"
+  },
+  {
+   "id": "3f8ac92d-e1fc-4d9f-8023-99f0baf8afa3",
+   "cat": "sports",
+   "q": "Podľa ktorej časti lode sa volá lyžiarsky vlek, ktorý ťahá dvoch lyžiarov vedľa seba?",
+   "options": [
+    "Kotva",
+    "Plachta",
+    "Kormidlo"
+   ],
+   "answer": 0,
+   "story": "Záves vleku má tvar obráteného písmena T a pripomína lodnú kotvu. Každý z dvojice lyžiarov sa opiera o jedno jej rameno.",
+   "source": "https://sk.wikipedia.org/wiki/Ly%C5%BEiarsky_vlek"
+  },
+  {
+   "id": "c5b4cd04-1464-47a3-8e78-196da88b8e8d",
+   "cat": "food-everyday",
+   "q": "Akú studenú omáčku dostanete, keď do surového žĺtka pomaly zašľaháte olej?",
+   "options": [
+    "Kečup",
+    "Bešamel",
+    "Majonézu"
+   ],
+   "answer": 2,
+   "story": "Žĺtok obsahuje lecitín, ktorý pomáha spojiť olej s vodou. Preto z dvoch tekutých surovín vznikne hustá majonéza.",
+   "source": "https://sk.wikipedia.org/wiki/Majonéza"
+  },
+  {
+   "id": "cb1a4e6d-d49c-48ef-acb9-e29d4fe39e66",
+   "cat": "science-nature",
+   "q": "Ktorý maličký vták dokáže vo vzduchu aj cúvať?",
+   "options": [
+    "Sýkorka",
+    "Lastovička",
+    "Kolibrík"
+   ],
+   "answer": 2,
+   "story": "Kolibrík vie vo vzduchu visieť na mieste a letieť aj dozadu. Hodí sa mu to, keď pije nektár z kvetov.",
+   "source": "https://www.sciencedaily.com/releases/2012/09/120927091924.htm"
+  },
+  {
+   "id": "20bbd274-2337-41d7-98ab-9d2c57d4ec71",
+   "cat": "history",
+   "q": "Z ktorej rastliny s modrými kvetmi sa na dedinách tkalo plátno na košele?",
+   "options": [
+    "Konope",
+    "Žihľava",
+    "Ľan"
+   ],
+   "answer": 2,
+   "story": "Z vlákien v stonkách ľanu sa priadli nite a z nich sa na krosnách tkalo plátno.",
+   "source": "https://cs.wikipedia.org/wiki/Len_set%C3%BD"
+  }
+ ],
+ [
+  {
+   "id": "4ba2da67-ce67-4ff3-8568-8058adc42b7a",
+   "cat": "movies-music",
+   "q": "Čím ľudia na koncertoch svietili pri pomalých pesničkách, kým nemali mobily?",
+   "options": [
+    "Zapaľovačmi",
+    "Prskavkami",
+    "Fakľami"
+   ],
+   "answer": 0,
+   "story": "Pri pomalých pesničkách ľudia dvíhali nad hlavu zapálené zapaľovače. Dnes ich nahradili svetlá mobilov.",
+   "source": "https://americansongwriter.com/this-woodstock-performer-inspired-the-very-first-lighter-wave-moment-in-concert-history"
+  },
+  {
+   "id": "2c0589ef-8e5e-47b1-8123-c5300e3a3167",
+   "cat": "food-everyday",
+   "q": "Ktoré studené jedlo z prasacích nožičiek sa vám po zohriatí roztečie na tanieri?",
+   "options": [
+    "Huspenina",
+    "Šunka",
+    "Klobása"
+   ],
+   "answer": 0,
+   "story": "Huspeninu drží pokope želatína, ktorá sa pri varení uvoľní z nožičiek a kože. V teple sa znova roztopí.",
+   "source": "https://en.wikipedia.org/wiki/Aspic"
+  },
+  {
+   "id": "8065c97b-0295-42eb-83f0-bedc48e7434a",
+   "cat": "sports",
+   "q": "Ktorou jedinou časťou tela sa zápasník sumo smie dotknúť zeme, aby neprehral?",
+   "options": [
+    "Kolenami",
+    "Dlaňami",
+    "Chodidlami"
+   ],
+   "answer": 2,
+   "story": "Keď sa zápasník v ringu dotkne zeme čímkoľvek iným, napríklad kolenom alebo rukou, prehráva.",
+   "source": "https://en.wikipedia.org/wiki/Sumo"
+  },
+  {
+   "id": "e9194fd1-8b5c-4ea3-ad84-0334ab243a09",
+   "cat": "history",
+   "q": "Čo si kedysi obliekali malí chlapci rovnako ako dievčatá, kým nedostali prvé nohavice?",
+   "options": [
+    "Šaty",
+    "Kožuchy",
+    "Zástery"
+   ],
+   "answer": 0,
+   "story": "Malých chlapcov kedysi bežne obliekali do šiat, lebo sa v nich ľahšie prebaľovali a chodili na nočník.",
+   "source": "https://en.wikipedia.org/wiki/Breeching_(boys)"
+  },
+  {
+   "id": "e3c6897b-f2b2-4ae5-8790-b4de9b6f0ecd",
+   "cat": "science-nature",
+   "q": "Ktorú jedlú hubu volajú Česi liška?",
+   "options": [
+    "Kuriatko",
+    "Hríb",
+    "Bedľu"
+   ],
+   "answer": 0,
+   "story": "Naše kuriatko jedlé je po česky liška obecná. Tá istá žltá huba je teda u nás kuriatko a u Čechov liška.",
+   "source": "https://sk.wikipedia.org/wiki/Kuriatko_jedl%C3%A9"
+  }
+ ],
+ [
+  {
+   "id": "196f9578-cbac-4845-acbf-eb39ea2c3192",
+   "cat": "movies-music",
+   "q": "Čo sa valí na Indianu Jonesa, keď uteká z chrámu so zlatou soškou?",
+   "options": [
+    "Vodná vlna",
+    "Obrovský balvan",
+    "Horiaci voz"
+   ],
+   "answer": 1,
+   "story": "Je to úvod prvého filmu s Indianom Jonesom, Dobyvatelia stratenej archy. Hrdina uteká z chrámu so zlatou soškou a za ním sa valí obrovský balvan.",
+   "source": "https://www.lucasfilm.com/news/defining-moments-the-temple-escape/"
+  },
+  {
+   "id": "6abe645d-c4ba-4027-ad0c-9dc5cfdee5c3",
+   "cat": "sports",
+   "q": "Akej farby je dres, ktorý Peter Sagan sedemkrát vyhral na Tour de France?",
+   "options": [
+    "Žltej",
+    "Zelenej",
+    "Bielej s červenými bodkami"
+   ],
+   "answer": 1,
+   "story": "Zelený dres získava víťaz bodovacej súťaže. Žltý patrí lídrovi celkového poradia.",
+   "source": "https://en.wikipedia.org/wiki/Points_classification_in_the_Tour_de_France"
+  },
+  {
+   "id": "6a1bc8a4-8141-4889-a8ea-5bcd7c424a98",
+   "cat": "food-everyday",
+   "q": "Čo prikladali lekári pacientom na hruď, aby počuli srdce, kým nemali stetoskop?",
+   "options": [
+    "Lievik",
+    "Mušľu",
+    "Ucho"
+   ],
+   "answer": 2,
+   "story": "Francúzskemu lekárovi Laennecovi bolo trápne priložiť ucho na hruď mladej pacientky. Zroloval preto papier do rúrky a z tohto nápadu vznikol stetoskop.",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1570491"
+  },
+  {
+   "id": "5326dc38-6514-47ba-9d79-d2537ac40a98",
+   "cat": "geography-world",
+   "q": "Z ktorej prímorskej krajiny pochádza šopský šalát, ktorý má farby jej vlajky?",
+   "options": [
+    "Z Chorvátska",
+    "Z Bulharska",
+    "Z Grécka"
+   ],
+   "answer": 1,
+   "story": "Biely syr, zelené uhorky a červené paradajky majú rovnaké farby ako bulharská vlajka.",
+   "source": "https://en.wikipedia.org/wiki/Shopska_salad"
+  },
+  {
+   "id": "5b497bba-be72-476f-b168-8cf5c1b19c37",
+   "cat": "entertainment",
+   "q": "Ktorú potravinu pripomína tvarom elektronické zvieratko Tamagotchi?",
+   "options": [
+    "Hruška",
+    "Paradajka",
+    "Vajce"
+   ],
+   "answer": 2,
+   "story": "Vajce sa skrýva aj v samotnom názve hračky, lebo po japonsky sa povie tamago.",
+   "source": "https://en.wikipedia.org/wiki/Tamagotchi"
+  }
+ ],
+ [
+  {
+   "id": "aa265eb2-ac20-49b8-9a97-6cd1544660d0",
+   "cat": "movies-music",
+   "q": "Ktoré zvieratá niekto pustil von v známom hite skupiny Baha Men?",
+   "options": [
+    "Psy",
+    "Sliepky",
+    "Kravy"
+   ],
+   "answer": 0,
+   "story": "Pieseň sa volá Who Let the Dogs Out, teda Kto pustil von psy. V skutočnosti sa v nej spieva o mužoch, ktorí sa na zábave zle správajú k ženám.",
+   "source": "https://en.wikipedia.org/wiki/Who_Let_the_Dogs_Out"
+  },
+  {
+   "id": "f8a6adaa-4445-44c9-a148-20332271a8e2",
+   "cat": "sports",
+   "q": "Na čo sa hrajú dvaja, keď jeden kráča po rukách a druhý mu drží nohy?",
+   "options": [
+    "Na žeriav",
+    "Na vláčik",
+    "Na fúrik"
+   ],
+   "answer": 2,
+   "story": "Ten vzadu drží nohy ako rúčky fúrika a ten vpredu kráča po rukách namiesto kolesa.",
+   "source": "https://en.wikipedia.org/wiki/Wheelbarrow_race"
+  },
+  {
+   "id": "66e16189-197a-4fb4-8e31-1ece3c330df0",
+   "cat": "food-everyday",
+   "q": "Z ktorej plodiny sa robia tradičné mexické placky na tacos?",
+   "options": [
+    "Zo pšenice",
+    "Z kukurice",
+    "Z ryže"
+   ],
+   "answer": 1,
+   "story": "Zrná kukurice sa uvaria vo vápennej vode a zomelú na cesto, z ktorého sa robia tenké placky nazývané tortilly.",
+   "source": "https://en.wikipedia.org/wiki/Taco"
+  },
+  {
+   "id": "c8cdddc3-3b23-4d8c-9bfc-8376e6974bfb",
+   "cat": "geography-world",
+   "q": "Z ktorého amerického štátu odštartovali astronauti na Mesiac?",
+   "options": [
+    "Z Texasu",
+    "Z Kalifornie",
+    "Z Floridy"
+   ],
+   "answer": 2,
+   "story": "Rakety Apollo s astronautmi štartovali na Mesiac z Kennedyho vesmírneho strediska na Floride. Houston, s ktorým sa astronauti rozprávali, je v Texase.",
+   "source": "https://en.wikipedia.org/wiki/Apollo_11"
+  },
+  {
+   "id": "cc10fea7-ae9f-4527-b208-6b4387bba6ec",
+   "cat": "entertainment",
+   "q": "Aké remeslo má Super Mario, keď práve nezachraňuje princeznú?",
+   "options": [
+    "Kuchár",
+    "Poštár",
+    "Inštalatér"
+   ],
+   "answer": 2,
+   "story": "Mario je taliansky inštalatér a v hrách často cestuje cez veľké zelené rúry.",
+   "source": "https://en.wikipedia.org/wiki/Mario"
+  }
+ ],
+ [
+  {
+   "id": "f5d9ea9e-2009-49c6-a641-250a33b864fd",
+   "cat": "movies-music",
+   "q": "Ktoré bábätko uspávame, keď spievame Búvaj, dieťa krásne?",
+   "options": [
+    "Janíčka",
+    "Ježiška",
+    "Dávidka"
+   ],
+   "answer": 1,
+   "story": "Táto známa vianočná koleda je zároveň uspávankou. Spieva sa v nej malému Ježišovi, ktorý leží v jasliach.",
+   "source": "https://www.mamastorka.sk/buvaj-dieta-krasne-text/"
+  },
+  {
+   "id": "83040a0b-24d6-4985-b16e-6dcf6289d0de",
+   "cat": "food-everyday",
+   "q": "Ktoré korenie dáva červenú farbu gulášu, perkeltu aj čabajke?",
+   "options": [
+    "Mletá paprika",
+    "Kurkuma",
+    "Čierne korenie"
+   ],
+   "answer": 0,
+   "story": "Melie sa zo sušených plodov papriky. Tá pochádza z Ameriky, takže pred Kolumbom by ste v Európe takýto guláš neuvarili.",
+   "source": "https://en.wikipedia.org/wiki/Paprika"
+  },
+  {
+   "id": "964def33-8058-4f98-876c-467038092922",
+   "cat": "sports",
+   "q": "Ktoré tatranské zviera pri nebezpečenstve hlasno zahvízda a schová sa do nory?",
+   "options": [
+    "Svišť",
+    "Kamzík",
+    "Rys"
+   ],
+   "answer": 0,
+   "story": "Svište žijú v kolóniách a prenikavým hvizdom varujú ostatných pred nebezpečenstvom. Turista ich preto často najprv počuje a až potom uvidí.",
+   "source": "https://sk.wikipedia.org/wiki/Svi%C5%A1%C5%A5_vrchovsk%C3%BD"
+  },
+  {
+   "id": "3a756db1-d504-427d-8eab-40d35fb0429d",
+   "cat": "history",
+   "q": "Na ktoré písmeno sa podobali farebné plastové háčiky, ktoré deti v Československu zbierali v osemdesiatych rokoch?",
+   "options": [
+    "Na písmeno S",
+    "Na písmeno C",
+    "Na písmeno J"
+   ],
+   "answer": 1,
+   "story": "Volali sa céčka. Deti ich vešali jedno do druhého, robili z nich dlhé reťaze a vymieňali si ich.",
+   "source": "https://en.wikipedia.org/wiki/C%C3%A9%C4%8Dka"
+  },
+  {
+   "id": "a037a41b-bba5-44af-b792-da284953300a",
+   "cat": "geography-world",
+   "q": "Ktorá krajina má uprostred zeleno-žltej vlajky modrú hviezdnu oblohu?",
+   "options": [
+    "Argentína",
+    "Brazília",
+    "Jamajka"
+   ],
+   "answer": 1,
+   "story": "Hviezdy na brazílskej vlajke zobrazujú oblohu nad Riom de Janeiro z 15. novembra 1889, keď v krajine vyhlásili republiku.",
+   "source": "https://en.wikipedia.org/wiki/Flag_of_Brazil"
+  }
+ ],
+ [
+  {
+   "id": "d9e031a0-e6b6-4c78-990c-740cd212627b",
+   "cat": "movies-music",
+   "q": "Čo počuť od Dartha Vadera, aj keď práve nič nehovorí?",
+   "options": [
+    "Tikot hodín",
+    "Dýchanie",
+    "Cinkanie reťazí"
+   ],
+   "answer": 1,
+   "story": "Darth Vader dýcha pomocou prístroja vo svojom obleku, a preto ho sprevádza hlasné mechanické dýchanie.",
+   "source": "https://en.wikipedia.org/wiki/Darth_Vader"
+  },
+  {
+   "id": "7e9c9e71-3ec7-456d-a102-77bd4c0545a3",
+   "cat": "sports",
+   "q": "Ktorý hudobný nástroj udáva rytmus pádlujúcim na dračej lodi?",
+   "options": [
+    "Trúbka",
+    "Bubon",
+    "Gong"
+   ],
+   "answer": 1,
+   "story": "Bubeník sedí vpredu tvárou k posádke a údermi jej pomáha zaberať naraz.",
+   "source": "https://en.wikipedia.org/wiki/Dragon_boat"
+  },
+  {
+   "id": "8475f470-392b-4f22-9d50-3d62a47eccda",
+   "cat": "science-nature",
+   "q": "Plody ktorého stromu si deti rozlupujú a lepia na nos?",
+   "options": [
+    "Javor",
+    "Breza",
+    "Buk"
+   ],
+   "answer": 0,
+   "story": "Javor má plody s krídelkami, ktoré sa vo vzduchu krútia ako vrtuľka. Keď sa čerstvý plod na hrubšom konci rozlúpne, jeho lepkavé vnútro drží na nose.",
+   "source": "https://www.prirodadokapsy.cz/blog/plody-javoru-jak-se-siri-a-jak-poznat-ke-kteremu-druhu-patri/"
+  },
+  {
+   "id": "6aa2f17a-1202-4350-b313-b1c3267d08a9",
+   "cat": "food-everyday",
+   "q": "Čím sa polievajú dukátové buchtičky?",
+   "options": [
+    "Kôprovou omáčkou",
+    "Vanilkovým krémom",
+    "Roztopeným syrom"
+   ],
+   "answer": 1,
+   "story": "Dukátové buchtičky sú malé kúsky kysnutého cesta, ktoré sa podávajú s teplým vanilkovým krémom. Pomenovali ich podľa dukátov, teda zlatých mincí.",
+   "source": "https://www.cooklikeczechs.com/?p=1276"
+  },
+  {
+   "id": "fcb5de89-73f6-4c33-9414-3ef0565b7748",
+   "cat": "entertainment",
+   "q": "Ktorý bežný predmet sa na slávnom obraze Salvadora Dalího rozteká ako syr na slnku?",
+   "options": [
+    "Zrkadlo",
+    "Hodiny",
+    "Telefón"
+   ],
+   "answer": 1,
+   "story": "Mäkké roztekajúce sa hodiny namaľoval Dalí v roku 1931. Obraz patrí do zbierky Múzea moderného umenia v New Yorku.",
+   "source": "https://en.wikipedia.org/wiki/The_Persistence_of_Memory"
+  }
+ ],
+ [
+  {
+   "id": "91a29ac6-d6ee-4513-bc7a-3ddf6089127c",
+   "cat": "movies-music",
+   "q": "Čoho je deväťdesiatdeväť v názve slávneho nemeckého hitu od Neny?",
+   "options": [
+    "Hviezd",
+    "Bozkov",
+    "Balónov"
+   ],
+   "answer": 2,
+   "story": "Hit sa volá 99 Luftballons. Znie veselo, no spieva sa v ňom o balónoch, ktoré si pomýlia s UFO, a skončí sa to vojnou.",
+   "source": "https://en.wikipedia.org/wiki/99_Luftballons"
+  },
+  {
+   "id": "90140498-4259-416a-99b4-727e1407af97",
+   "cat": "sports",
+   "q": "O ktorú časť tela vyhrá kôň dostihy, keď je to najtesnejšie?",
+   "options": [
+    "O hlavu",
+    "O nos",
+    "O chvost"
+   ],
+   "answer": 1,
+   "story": "Odstup v cieli sa v dostihoch udáva aj podľa konského tela, napríklad o krk alebo o hlavu. Najmenší víťazný rozdiel je o nos.",
+   "source": "https://en.wikipedia.org/wiki/Horse_length"
+  },
+  {
+   "id": "0b3f8eb4-3925-4a35-bca7-62ec5b79d598",
+   "cat": "food-everyday",
+   "q": "Z akého mäsa sa pripravuje moravský vrabec?",
+   "options": [
+    "Z hydinového",
+    "Z hovädzieho",
+    "Z bravčového"
+   ],
+   "answer": 2,
+   "story": "Napriek názvu v ňom nie je žiadny vták. Sú to pečené kúsky bravčového mäsa s cesnakom a rascou.",
+   "source": "https://cs.wikipedia.org/wiki/Moravsk%C3%BD_vrabec"
+  },
+  {
+   "id": "071fcba5-6626-4c2b-afe2-35df21f8bafe",
+   "cat": "entertainment",
+   "q": "Aké remeslo robil Rumcajs predtým, ako sa stal zbojníkom?",
+   "options": [
+    "Kováč",
+    "Obuvník",
+    "Mlynár"
+   ],
+   "answer": 1,
+   "story": "Rumcajs bol obuvníkom v Jičíne. Do lesa odišiel po spore so starostom Humpálom.",
+   "source": "https://en.wikipedia.org/wiki/Rumcajs"
+  },
+  {
+   "id": "7503da2c-66b6-4478-bc99-636844147cc2",
+   "cat": "history",
+   "q": "Do čoho bola podľa legendy zabalená Kleopatra, keď ju tajne priniesli k Caesarovi?",
+   "options": [
+    "Do vreca od múky",
+    "Do ľanového plátna",
+    "Do koberca"
+   ],
+   "answer": 2,
+   "story": "Koberec poznáme z legendy a z filmov. Staroveký autor Plutarchos písal o vreci na posteľnú bielizeň.",
+   "source": "https://en.wikipedia.org/wiki/Cleopatra"
+  }
+ ],
+ [
+  {
+   "id": "203195cb-104b-4f3c-805b-7c13fabfafbe",
+   "cat": "movies-music",
+   "q": "Na aké zvieratá premení Saxana učiteľov vo filme Dívka na koštěti?",
+   "options": [
+    "Na králiky",
+    "Na myši",
+    "Na sliepky"
+   ],
+   "answer": 0,
+   "story": "Mladá čarodejnica Saxana sa dostane medzi ľudí a v škole vyčaruje z učiteľov králiky. Hrala ju Petra Černocká.",
+   "source": "https://en.wikipedia.org/wiki/The_Girl_on_the_Broomstick"
+  },
+  {
+   "id": "53f1b9b1-12e8-40e4-af1f-2d40dcd140ec",
+   "cat": "food-everyday",
+   "q": "Kam sa oplatí na chvíľu dať rifle, na ktoré sa prilepila žuvačka?",
+   "options": [
+    "Do mikrovlnky",
+    "Do mrazničky",
+    "Do vyhriatej rúry"
+   ],
+   "answer": 1,
+   "story": "Žuvačka v mraze stvrdne a potom sa dá z látky ľahšie zoškrabať.",
+   "source": "https://www.clorox.com/learn/how-to-get-gum-out-of-clothes/"
+  },
+  {
+   "id": "7872a87b-8d76-40f9-a8f4-3c7151c1b876",
+   "cat": "sports",
+   "q": "Ktorý plavecký štýl sa volá rovnako ako ozdoba, ktorú nosia muži pod krkom?",
+   "options": [
+    "Kraul",
+    "Motýlik",
+    "Prsia"
+   ],
+   "answer": 1,
+   "story": "Motýlik si muž uviaže k obleku, ale dá sa aj plávať. Plavec pri ňom prenáša obe ruky dopredu naraz ponad vodu.",
+   "source": "https://sk.wikipedia.org/wiki/Mot%C3%BDlik"
+  },
+  {
+   "id": "e172791d-0b6e-4018-bfde-3dce05fd1fba",
+   "cat": "science-nature",
+   "q": "Na ktoré písmeno sa na našej oblohe podobá Mesiac, keď dorastá?",
+   "options": [
+    "C",
+    "O",
+    "D"
+   ],
+   "answer": 2,
+   "story": "Dorastajúci Mesiac má oblúk vpravo ako písmeno D. Keď cúva, podobá sa na písmeno C.",
+   "source": "https://zssambra.sk/blog/pomocka-zem-mesiac-slnko/"
+  },
+  {
+   "id": "33b6c0e5-6a65-47ef-8d8e-243bb164cbf2",
+   "cat": "geography-world",
+   "q": "Čo láme muž na známej soche pri Kolonádovom moste v Piešťanoch?",
+   "options": [
+    "Oštep",
+    "Meč",
+    "Barlu"
+   ],
+   "answer": 2,
+   "story": "Socha sa volá Barlolámač a pripomína, že po liečbe v kúpeľoch už človek barlu nepotrebuje. Muža, ktorý láme barlu, majú Piešťany aj v mestskom erbe.",
+   "source": "https://en.wikipedia.org/wiki/Kolon%C3%A1dov%C3%BD_most_(Pie%C5%A1%C5%A5any)"
+  }
+ ],
+ [
+  {
+   "id": "562e4170-f179-446b-a561-66a87c8fd29a",
+   "cat": "movies-music",
+   "q": "Ktorú veselú činnosť majú ľudia zakázanú v kráľovstve princeznej Krasomily v rozprávke Pyšná princezná?",
+   "options": [
+    "Kúpanie",
+    "Spievanie",
+    "Varenie"
+   ],
+   "answer": 1,
+   "story": "V kráľovstve pyšnej Krasomily platí zákaz spevu.",
+   "source": "https://www.novinky.cz/clanek/vanoce-mam-te-rada-i-kdyz-jsi-kral-pysna-princezna-je-stalici-vanoc-40498022"
+  },
+  {
+   "id": "581dbc58-db5e-42f9-b3ef-d45b55e0449c",
+   "cat": "science-nature",
+   "q": "Ktorá planéta sa volá rovnako ako palivo do atómových elektrární?",
+   "options": [
+    "Neptún",
+    "Saturn",
+    "Urán"
+   ],
+   "answer": 2,
+   "story": "Zhoda mien nie je náhoda. Chemický prvok urán pomenovali podľa planéty.",
+   "source": "https://en.wikipedia.org/wiki/Uranium"
+  },
+  {
+   "id": "5091d1b6-5a9f-4c14-ba1f-45f0ad88d601",
+   "cat": "sports",
+   "q": "Ako sa volá strela, pri ktorej futbalista padá na chrbát a kope loptu ponad seba?",
+   "options": [
+    "Nožničky",
+    "Hlavička",
+    "Jasličky"
+   ],
+   "answer": 0,
+   "story": "Hráč pri nej vo vzduchu vystrieda nohy podobne, ako sa pohybujú čepele nožníc.",
+   "source": "https://futbalsfz.sk/noznicky/"
+  },
+  {
+   "id": "aa1bcde9-3ff5-40ca-8e50-6255103f3308",
+   "cat": "history",
+   "q": "Ktoré exotické zvieratá viedol vojvodca Hannibal cez Alpy?",
+   "options": [
+    "Slony",
+    "Ťavy",
+    "Žirafy"
+   ],
+   "answer": 0,
+   "story": "Kartáginský vojvodca Hannibal tiahol cez Alpy do Itálie, aby bojoval proti Rímu. V jeho vojsku boli aj vojnové slony.",
+   "source": "https://en.wikipedia.org/wiki/Hannibal%27s_crossing_of_the_Alps"
+  },
+  {
+   "id": "ae3916c9-538a-4a4b-a600-fa24631ce1bb",
+   "cat": "food-everyday",
+   "q": "Čo predstavujú štyri časti pizze quattro stagioni?",
+   "options": [
+    "Svetové strany",
+    "Svetadiely",
+    "Ročné obdobia"
+   ],
+   "answer": 2,
+   "story": "Quattro stagioni znamená po taliansky štyri ročné obdobia. Každá štvrtina pizze má inú oblohu a predstavuje jedno z nich.",
+   "source": "https://en.wikipedia.org/wiki/Pizza_quattro_stagioni"
+  }
+ ],
+ [
+  {
+   "id": "14aa9009-ef44-48b9-bf60-c65a5c1850b6",
+   "cat": "movies-music",
+   "q": "Čie rohy ukazujú metaloví fanúšikovia na koncertoch zdvihnutým ukazovákom a malíčkom?",
+   "options": [
+    "Jelenie",
+    "Býčie",
+    "Čertove"
+   ],
+   "answer": 2,
+   "story": "Toto gesto sa volá diablove rohy. Medzi metalistami ho spopularizoval spevák Ronnie James Dio.",
+   "source": "https://en.wikipedia.org/wiki/Sign_of_the_horns"
+  },
+  {
+   "id": "76d882b1-f7ea-4931-b94e-b1e0fc76f3f1",
+   "cat": "geography-world",
+   "q": "Ktorá juhoamerická krajina sa volá podľa rovníka?",
+   "options": [
+    "Peru",
+    "Ekvádor",
+    "Kolumbia"
+   ],
+   "answer": 1,
+   "story": "Rovník sa po španielsky povie ecuador a touto krajinou naozaj prechádza.",
+   "source": "https://en.wikipedia.org/wiki/Ecuador"
+  },
+  {
+   "id": "4d9583ea-a90e-4e43-a40d-193ba389c556",
+   "cat": "science-nature",
+   "q": "Ktorý kov, bežný v elektrických kábloch, na strechách kostolov časom zozelenie?",
+   "options": [
+    "Hliník",
+    "Zinok",
+    "Meď"
+   ],
+   "answer": 2,
+   "story": "Nová medená strecha je červenohnedá. Na vzduchu sa časom pokryje zelenou vrstvou, ktorá sa volá patina.",
+   "source": "https://en.wikipedia.org/wiki/Copper"
+  },
+  {
+   "id": "eb5dfae6-0292-404d-b447-fbd2fc569892",
+   "cat": "sports",
+   "q": "Ktorá kapela nahrala pieseň Bicycle Race, v ktorej počuť zvončeky bicyklov?",
+   "options": [
+    "ABBA",
+    "The Beatles",
+    "Queen"
+   ],
+   "answer": 2,
+   "story": "Pieseň napísal Freddie Mercury a uprostred nej zaznie pasáž plná cyklistických zvončekov.",
+   "source": "https://en.wikipedia.org/wiki/Bicycle_Race"
+  },
+  {
+   "id": "ddb3ef42-e034-4867-936a-08429c7d826d",
+   "cat": "history",
+   "q": "Ktoré písmeno, dnešný postrach diktátov, v Štúrovej slovenčine chýbalo?",
+   "options": [
+    "Ypsilon",
+    "Ó",
+    "Ch"
+   ],
+   "answer": 0,
+   "story": "V Štúrovom pravopise sa písalo iba mäkké i. Ypsilon sa do slovenčiny dostal až neskoršou úpravou pravopisu.",
+   "source": "https://sk.wikipedia.org/wiki/%C5%A0t%C3%BArovsk%C3%A1_sloven%C4%8Dina"
+  }
+ ],
+ [
+  {
+   "id": "9ec9cdf0-796b-4eb5-a8d9-bca1a952636d",
+   "cat": "movies-music",
+   "q": "Čo robí publikum počas Radeckého pochodu na Novoročnom koncerte vo Viedni?",
+   "options": [
+    "Tlieska",
+    "Spieva",
+    "Tancuje"
+   ],
+   "answer": 0,
+   "story": "Publikum tlieska do rytmu a dirigent sa k nemu otáča, aby mu ukázal, kedy má tlieskať.",
+   "source": "https://en.wikipedia.org/wiki/Vienna_New_Year%27s_Concert"
+  },
+  {
+   "id": "a000b7ea-420b-48e0-9998-75087e85a7a8",
+   "cat": "food-everyday",
+   "q": "Akú farbu mali pôvodné samolepiace lístočky Post-it?",
+   "options": [
+    "Modrú",
+    "Žltú",
+    "Ružovú"
+   ],
+   "answer": 1,
+   "story": "Rozhodla o tom náhoda: vo vedľajšom laboratóriu mali poruke práve žltý papier.",
+   "source": "https://en.wikipedia.org/wiki/Post-it_note"
+  },
+  {
+   "id": "b3b11fc3-7585-4998-9092-dac27d7b8361",
+   "cat": "sports",
+   "q": "V ktorej krajine získala lyžiarka Petra Vlhová olympijské zlato?",
+   "options": [
+    "V Číne",
+    "V Južnej Kórei",
+    "V Rusku"
+   ],
+   "answer": 0,
+   "story": "Vyhrala slalom na zimnej olympiáde v Pekingu v roku 2022. Po prvom kole bola pritom až ôsma.",
+   "source": "https://en.wikipedia.org/wiki/Petra_Vlhov%C3%A1"
+  },
+  {
+   "id": "4ef5fff7-de22-4ee9-9ab5-576a46b8cdaa",
+   "cat": "entertainment",
+   "q": "Čo drží cirkusový sloník Dumbo v chobote, lebo verí, že vďaka tomu lieta?",
+   "options": [
+    "Pierko",
+    "Balónik",
+    "Vrtuľku"
+   ],
+   "answer": 0,
+   "story": "V disneyovke mu nahovoria, že pierko je čarovné. V skutočnosti však lieta vďaka svojim obrovským ušiam.",
+   "source": "https://en.wikipedia.org/wiki/Dumbo"
+  },
+  {
+   "id": "d6f50efe-9e05-4d25-bc96-855ba0dfc915",
+   "cat": "history",
+   "q": "Ktoré korenie zo sviečkovej nosili víťazní rímski vojvodcovia ako veniec na hlave?",
+   "options": [
+    "Rozmarín",
+    "Tymian",
+    "Bobkový list"
+   ],
+   "answer": 2,
+   "story": "Slávny vavrínový veniec bol z vavrínu a jeho sušené listy sú náš bobkový list.",
+   "source": "https://en.wikipedia.org/wiki/Wreaths_and_crowns_in_antiquity"
+  }
+ ],
+ [
+  {
+   "id": "f131abb3-699c-427b-b688-244b1361e709",
+   "cat": "movies-music",
+   "q": "Kam išla Marína v známej ľudovej piesni?",
+   "options": [
+    "Do cintorína",
+    "Do hory",
+    "Do mesta"
+   ],
+   "answer": 0,
+   "story": "Pieseň sa začína slovami „Išla Marína do cintorína“, takže odpoveď sa s jej menom rovno rýmuje.",
+   "source": "https://pesnicky.orava.sk/noty?view=song&id=286"
+  },
+  {
+   "id": "f3c2c7a3-6ffc-4ba6-a989-b8e4ee440cc6",
+   "cat": "geography-world",
+   "q": "Ktoré zviera majú na drese francúzski futbaloví reprezentanti?",
+   "options": [
+    "Býka",
+    "Kohúta",
+    "Leva"
+   ],
+   "answer": 1,
+   "story": "Galský kohút je symbolom Francúzska a má ho v znaku aj francúzsky futbalový zväz.",
+   "source": "https://en.wikipedia.org/wiki/France_national_football_team"
+  },
+  {
+   "id": "87ead650-e3ea-4424-8b01-72ccaf02ea38",
+   "cat": "science-nature",
+   "q": "Na ktorom tekutom kove zo starých teplomerov pláva aj železný klinec?",
+   "options": [
+    "Na ortuti",
+    "Na olove",
+    "Na cíne"
+   ],
+   "answer": 0,
+   "story": "Ortuť má väčšiu hustotu ako železo, preto klinec zostane na jej hladine.",
+   "source": "https://en.wikipedia.org/wiki/Mercury_(element)"
+  },
+  {
+   "id": "677a79a4-8b3e-4262-8895-13136a3343b4",
+   "cat": "sports",
+   "q": "Ktorým pochmúrnym slovom hovoria futbalisti hornému rohu bránky?",
+   "options": [
+    "Šibenica",
+    "Rakva",
+    "Hrob"
+   ],
+   "answer": 0,
+   "story": "Keď strela skončí presne v rohu medzi žrďou a brvnom, hovorí sa, že hráč trafil šibenicu.",
+   "source": "https://www.fotbalzpravy.cz/rubriky/sazkove-kancelare/jak-sazet/fotbalovy-slovnik-pro-fanousky-hrace-i-sportovni-sazkare_2109.html"
+  },
+  {
+   "id": "befbb893-55f7-40cb-b624-1f20c50f2206",
+   "cat": "entertainment",
+   "q": "Kde sa Priatelia v úvodnej zvučke seriálu čľapkajú oblečení?",
+   "options": [
+    "Vo fontáne",
+    "V bazéne",
+    "V mori"
+   ],
+   "answer": 0,
+   "story": "Seriál sa odohráva v New Yorku, ale scénu vo fontáne nakrútili v kalifornskom Burbanku.",
+   "source": "https://en.wikipedia.org/wiki/Friends"
+  }
+ ],
+ [
+  {
+   "id": "450d627d-ad57-4235-912a-91ba28c3358d",
+   "cat": "movies-music",
+   "q": "Ktorý nástroj v orchestri vyzerá ako dve kovové pokrievky?",
+   "options": [
+    "Triangel",
+    "Tympany",
+    "Činely"
+   ],
+   "answer": 2,
+   "story": "Hráč drží v každej ruke jeden kovový tanier a udiera nimi o seba.",
+   "source": "https://en.wikipedia.org/wiki/Clash_cymbals"
+  },
+  {
+   "id": "10c15a00-cdcc-4932-b277-f118055c77c7",
+   "cat": "geography-world",
+   "q": "Akú farbu majú tradičné benátske gondoly?",
+   "options": [
+    "Modrú",
+    "Bielu",
+    "Čiernu"
+   ],
+   "answer": 2,
+   "story": "Gondoly bývali kedysi pestré a bohato zdobené. Benátske úrady však tento prepych obmedzili a gondoly sú odvtedy čierne.",
+   "source": "https://en.wikipedia.org/wiki/Gondola"
+  },
+  {
+   "id": "45b218e5-00e8-46b8-b3ce-fb5b082c398d",
+   "cat": "science-nature",
+   "q": "Mláďatá ktorého zvieraťa behajú po našich lesoch v pásikavom pyžame?",
+   "options": [
+    "Jazvec",
+    "Srnec",
+    "Diviak"
+   ],
+   "answer": 2,
+   "story": "Malé diviačatá majú na hnedej srsti svetlé pásy, ktoré ich v lese maskujú. Keď vyrastú, pásy im zmiznú.",
+   "source": "https://sk.wikipedia.org/wiki/Diviak_lesný"
+  },
+  {
+   "id": "5276dc60-b103-461c-8d76-ed6eb0c74109",
+   "cat": "sports",
+   "q": "Fanúšikovia ktorej krajiny preslávili na futbalovom Eure 2016 vikingské tlieskanie s pokrikom „hú“?",
+   "options": [
+    "Island",
+    "Nórsko",
+    "Švédsko"
+   ],
+   "answer": 0,
+   "story": "Islandskí fanúšikovia spoločne tlieskali nad hlavou a kričali „hú“. Ich tím sa na turnaji dostal až do štvrťfinále.",
+   "source": "https://en.wikipedia.org/wiki/Viking_Thunder_Clap"
+  },
+  {
+   "id": "db2ea754-0316-4814-b741-93e3ced035ee",
+   "cat": "food-everyday",
+   "q": "Čo stúpne u lekára pacientovi, ktorý má syndróm bieleho plášťa?",
+   "options": [
+    "Krvný tlak",
+    "Cukor v krvi",
+    "Telesná teplota"
+   ],
+   "answer": 0,
+   "story": "Niektorým ľuďom v ambulancii namerajú vyšší tlak než doma, lebo sú u lekára nervózni.",
+   "source": "https://en.wikipedia.org/wiki/White_coat_hypertension"
+  }
+ ],
+ [
+  {
+   "id": "8d479c23-e7df-4b3a-a43a-a97bfdec224a",
+   "cat": "movies-music",
+   "q": "Ktorú časť oblečenia si tanečnice pri kankáne dvíhajú a mávajú ňou?",
+   "options": [
+    "Klobúk",
+    "Sukňu",
+    "Závoj"
+   ],
+   "answer": 1,
+   "story": "Ku kankánu patrí mávanie sukňami a vysoké vykopávanie nôh.",
+   "source": "https://en.wikipedia.org/wiki/Can-can"
+  },
+  {
+   "id": "ba84de94-20d9-4ec8-9fe5-ba2ab505b600",
+   "cat": "geography-world",
+   "q": "Ktorú slávnu taliansku stavbu inžinieri trochu narovnali, ale zámerne nie úplne?",
+   "options": [
+    "Vežu v Pise",
+    "Katedrálu v Miláne",
+    "Most Rialto v Benátkach"
+   ],
+   "answer": 0,
+   "story": "Veža sa pomaly nakláňala čoraz viac a hrozilo, že spadne. Inžinieri preto jej sklon zmenšili, no šikmá zostala.",
+   "source": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa"
+  },
+  {
+   "id": "c74dd8cc-8e86-487b-b375-fd0dde5d29e8",
+   "cat": "science-nature",
+   "q": "Ktorú hlavnú surovinu na výrobu skla nájdete aj na detskom ihrisku?",
+   "options": [
+    "Štrk",
+    "Hlina",
+    "Piesok"
+   ],
+   "answer": 2,
+   "story": "Bežné sklo na okná a poháre vzniká tavením kremenného piesku so sódou a vápencom.",
+   "source": "https://sk.wikipedia.org/wiki/Sklo"
+  },
+  {
+   "id": "66950013-608e-476d-9bfc-6839580694cb",
+   "cat": "history",
+   "q": "Ktorý vták varoval baníkov pred jedovatým plynom, kým nemali elektronické detektory?",
+   "options": [
+    "Kanárik",
+    "Papagáj",
+    "Vrabec"
+   ],
+   "answer": 0,
+   "story": "Kanárik je na oxid uhoľnatý citlivejší než človek. Keď mu v bani prišlo zle, baníci vedeli, že musia rýchlo von.",
+   "source": "https://en.wikipedia.org/wiki/Domestic_canary"
+  },
+  {
+   "id": "f1ce761f-3ace-4827-9367-9f33e6b79202",
+   "cat": "food-everyday",
+   "q": "Čo z obchodu mohli Slováci zaregistrovať do štátnej lotérie namiesto kúpeného žrebu?",
+   "options": [
+    "Čiarový kód",
+    "Obal z čokolády",
+    "Pokladničný blok"
+   ],
+   "answer": 2,
+   "story": "Volala sa Národná bločková lotéria a mala ľudí motivovať, aby si pri nákupe pýtali bloček.",
+   "source": "https://www.teraz.sk/spravy/pred-10-rokmi-spustili-narodnu-blocko/737811-clanok.html"
+  }
+ ],
+ [
+  {
+   "id": "7bd1f9e8-c2ab-4d63-adb0-8914b59de5e5",
+   "cat": "movies-music",
+   "q": "Aké zviera má princezná Jasmína v Disneyho filme Aladin ako domáceho miláčika?",
+   "options": [
+    "Opicu",
+    "Tigra",
+    "Papagája"
+   ],
+   "answer": 1,
+   "story": "Tiger sa volá Rajah. Princovi, ktorý sa prišiel uchádzať o Jasmínu, vytrhne kus nohavíc.",
+   "source": "https://d23.com/a-to-z/rajah/"
+  },
+  {
+   "id": "37103974-c936-4e83-bad7-a59f8d21f8b1",
+   "cat": "entertainment",
+   "q": "Akú neviditeľnú prekážku zvyknú mímovia ohmatávať dlaňami?",
+   "options": [
+    "Stenu",
+    "Dvere",
+    "Okno"
+   ],
+   "answer": 0,
+   "story": "Neviditeľná stena je klasické číslo pantomímy. Mím pri ňom zastavuje dlane vo vzduchu, akoby sa opieral o niečo pevné.",
+   "source": "https://www.theatrefolk.com/blog/middle-school-miming-interacting-with-a-wall"
+  },
+  {
+   "id": "1876fb61-be0a-44e3-82a6-f7f28be78f0c",
+   "cat": "geography-world",
+   "q": "Ktoré z týchto morí neleží na Zemi?",
+   "options": [
+    "More pokoja",
+    "Sargasové more",
+    "Koralové more"
+   ],
+   "answer": 0,
+   "story": "More pokoja je tmavá lávová planina na Mesiaci. Práve tam pristál Neil Armstrong s Apollom 11.",
+   "source": "https://en.wikipedia.org/wiki/Mare_Tranquillitatis"
+  },
+  {
+   "id": "25dba221-2b76-4431-b900-195637b009d2",
+   "cat": "sports",
+   "q": "Z čoho býva stan ráno zvnútra mokrý, aj keď v noci nepršalo?",
+   "options": [
+    "Z podzemnej vody",
+    "Z lepidla v látke",
+    "Z nášho dychu"
+   ],
+   "answer": 2,
+   "story": "Vo vydychovanom vzduchu je vodná para. Tá sa na chladnej stene stanu zráža na kvapky, preto pomáha stan vetrať.",
+   "source": "https://en.wikipedia.org/wiki/Tent"
+  },
+  {
+   "id": "3c98f467-4731-4ccb-94eb-617cf315f55c",
+   "cat": "history",
+   "q": "Ktoré číslo z klávesnice telefónu sa nedá zapísať rímskymi číslicami?",
+   "options": [
+    "Nula",
+    "Päťka",
+    "Jednotka"
+   ],
+   "answer": 0,
+   "story": "Rímske číslice sa skladajú zo znakov I, V, X, L, C, D a M a znak pre nulu medzi nimi nie je.",
+   "source": "https://en.wikipedia.org/wiki/Roman_numerals"
+  }
+ ],
+ [
+  {
+   "id": "6d221712-712b-41d8-b373-b94959c93826",
+   "cat": "movies-music",
+   "q": "Čím policajti v Gothame v noci privolávajú na pomoc Batmana?",
+   "options": [
+    "Svetlicou",
+    "Reflektorom",
+    "Zvonom"
+   ],
+   "answer": 1,
+   "story": "Reflektor premietne na nočnú oblohu znak netopiera. Batman tak vie, že ho mesto potrebuje.",
+   "source": "https://en.wikipedia.org/wiki/Bat-Signal"
+  },
+  {
+   "id": "87c5f7d1-4c98-4b70-8b29-1b7fcb4667d7",
+   "cat": "entertainment",
+   "q": "Čo v rozprávke bratov Grimmovcov strkal Janko ježibabe namiesto prsta, aby si myslela, že je chudý?",
+   "options": [
+    "Lyžičku",
+    "Kostičku",
+    "Sviečku"
+   ],
+   "answer": 1,
+   "story": "Ježibaba zle videla, a tak kostičku považovala za Jankov prst. Čudovala sa, že chlapec vôbec nepriberá.",
+   "source": "https://de.wikisource.org/wiki/H%C3%A4nsel_und_Grethel_(1840)"
+  },
+  {
+   "id": "f71b60d0-30ca-4f7d-813f-78bd24e57cff",
+   "cat": "science-nature",
+   "q": "Ktoré hospodárske zviera ľudia tradične využívali na hľadanie vzácnych hľuzoviek?",
+   "options": [
+    "Prasa",
+    "Koza",
+    "Sliepka"
+   ],
+   "answer": 0,
+   "story": "Hľuzovky rastú pod zemou a prasa ich dokáže nájsť čuchom. Lenže ich aj rado zje, preto sa na hľadanie využívajú aj cvičené psy.",
+   "source": "https://en.wikipedia.org/wiki/Truffle_hog"
+  },
+  {
+   "id": "2dce107f-36ed-4823-a067-bd3a5668daf9",
+   "cat": "sports",
+   "q": "Čo okrem kvetov hádžu diváci krasokorčuliarom na ľad po vydarenej jazde?",
+   "options": [
+    "Plyšové hračky",
+    "Čokolády",
+    "Mince"
+   ],
+   "answer": 0,
+   "story": "Plyšákmi diváci ďakujú za jazdu a z ľadu ich potom zbierajú deti na korčuliach.",
+   "source": "https://www.nbcchicago.com/news/sports/beijing-winter-olympics/heres-why-fans-throw-stuffed-animals-at-figure-skaters-and-what-the-athletes-do-with-these-gifts/2754605/"
+  },
+  {
+   "id": "6c77349c-5259-49c4-a9a8-80e3951f0443",
+   "cat": "food-everyday",
+   "q": "Ktoré zviera urobí z komára človek, ktorý rád preháňa?",
+   "options": [
+    "Somára",
+    "Slona",
+    "Koňa"
+   ],
+   "answer": 0,
+   "story": "Robiť z komára somára znamená zveličovať, teda urobiť z maličkosti veľkú vec.",
+   "source": "https://slovnik.sme.sk/slovo/som%C3%A1r"
+  }
+ ],
+ [
+  {
+   "id": "b1815d21-f678-4e0f-b81d-77ac5327927c",
+   "cat": "movies-music",
+   "q": "Čo podľa pesničky Tancuj, tancuj, vykrúcaj nemá každý?",
+   "options": [
+    "Frajerku",
+    "Perinu",
+    "Čižmy"
+   ],
+   "answer": 1,
+   "story": "Preto sa v pesničke prosí, aby tanečník nezrúcal piecku. Tá je dobrá na zimu, keď niekto nemá perinu.",
+   "source": "https://www.mamalisa.com/?amp=&=&c=30&p=3705&t=es"
+  },
+  {
+   "id": "d37faa7b-5cac-41af-b60c-74f592129273",
+   "cat": "science-nature",
+   "q": "Kde má slimák záhradný oči?",
+   "options": [
+    "Na ulite",
+    "Pod ústami",
+    "Na tykadlách"
+   ],
+   "answer": 2,
+   "story": "Slimák záhradný má dva páry tykadiel a oči nesie na koncoch toho dlhšieho.",
+   "source": "https://sk.wikipedia.org/wiki/Slimák_záhradný"
+  },
+  {
+   "id": "81b1ae95-3533-4867-b4ea-3f59b94a8c1e",
+   "cat": "food-everyday",
+   "q": "Ktoré pečené vtáky podľa príslovia nikomu samy nepadajú do úst?",
+   "options": [
+    "Bažanty",
+    "Prepelice",
+    "Holuby"
+   ],
+   "answer": 2,
+   "story": "Príslovie o pečených holuboch pripomína, že bez vlastnej snahy človek nič nezíska.",
+   "source": "https://webslovnik.zoznam.sk/slovnik-slovenskeho-jazyka/?s=holub"
+  },
+  {
+   "id": "d5f6452a-1f1f-4eb6-80bd-edb4fa422d06",
+   "cat": "sports",
+   "q": "Z ktorej plodiny je žartovná medaila pre športovca, ktorý skončil štvrtý?",
+   "options": [
+    "Zo zemiaka",
+    "Z cibule",
+    "Z mrkvy"
+   ],
+   "answer": 0,
+   "story": "Štvrtému miestu sa žartom hovorí zemiaková medaila, lebo skutočné medaily dostávajú len prví traja.",
+   "source": "https://www.teraz.sk/sport/gelle-sa-v-szegede-dockal-satisfakcie/414655-clanok.html"
+  },
+  {
+   "id": "5c18c176-c444-45a0-94a5-6aed232fee8d",
+   "cat": "geography-world",
+   "q": "Ktorý hmyz robí v lete cez deň taký hluk v boroviciach pri chorvátskom mori?",
+   "options": [
+    "Čmeliaky",
+    "Cikády",
+    "Vážky"
+   ],
+   "answer": 1,
+   "story": "Hluk robia samčeky cikád, ktoré ním lákajú samičky.",
+   "source": "https://en.wikipedia.org/wiki/Cicada"
+  }
+ ],
+ [
+  {
+   "id": "7d005554-a31b-4063-af6d-26fe7861af46",
+   "cat": "history",
+   "q": "Ktorý dnešný spotrebič nahrádzala studňa, keď do nej gazdiná spustila mlieko a maslo?",
+   "options": [
+    "Chladnička",
+    "Práčka",
+    "Sporák"
+   ],
+   "answer": 0,
+   "story": "V hlbokej studni je chladno aj v lete, a tak v nej mlieko a maslo vydržali dlhšie čerstvé.",
+   "source": "https://www.ludovakultura.sk/polozka-encyklopedie/uchovavanie-potravin/"
+  },
+  {
+   "id": "c496a518-b4ab-4926-bc85-1be35ddd6c7d",
+   "cat": "movies-music",
+   "q": "Čo stojí na Kráľovej holi v známej ľudovej piesni?",
+   "options": [
+    "Drevený kríž",
+    "Zelený strom",
+    "Biely zámok"
+   ],
+   "answer": 1,
+   "story": "Spieva sa predsa „Na Kráľovej holi stojí strom zelený“. Na skutočnom vrchole však stojí vysielač.",
+   "source": "https://pesnicky.orava.sk/component/mjoosic/?view=song&id=497%3Ana-kralovej-holi"
+  },
+  {
+   "id": "bcd077d0-02aa-4742-b7a6-a9e9c8e6dda3",
+   "cat": "entertainment",
+   "q": "Ktorý doplnok nosil Michael Jackson na pódiu iba jeden, hoci sa predáva v pároch?",
+   "options": [
+    "Náušnica",
+    "Rukavica",
+    "Ponožka"
+   ],
+   "answer": 1,
+   "story": "Trblietavú rukavicu mal na jednej ruke aj vtedy, keď v televízii predviedol svoj slávny mesačný krok.",
+   "source": "https://content.time.com/time/specials/packages/article/0,28804,1907249_1907255_1907250,00.html"
+  },
+  {
+   "id": "e063aa45-56ac-47b1-a750-598a58c5b28b",
+   "cat": "geography-world",
+   "q": "Ktorú časť tela má český lev v štátnom znaku dvojitú?",
+   "options": [
+    "Hlavu",
+    "Chvost",
+    "Labu"
+   ],
+   "answer": 1,
+   "story": "Český lev je v znaku strieborný, má korunu a dva chvosty.",
+   "source": "https://dostupnyadvokat.cz/zakony/3-1993"
+  },
+  {
+   "id": "76231681-2198-40c9-995b-418d2961adfd",
+   "cat": "sports",
+   "q": "Ktorý alkohol vykrikujú deti v hre Cukor, káva, limonáda?",
+   "options": [
+    "Rum",
+    "Víno",
+    "Pivo"
+   ],
+   "answer": 0,
+   "story": "Celá riekanka znie: Cukor, káva, limonáda, čaj, rum, bum! Potom sa vyvolávač otočí a nikto sa nesmie pohnúť.",
+   "source": "https://www.originalnehracky.sk/navody/cukor-kava-limonada-pravidla-a-tipy-na-hru"
+  }
+ ],
+ [
+  {
+   "id": "c2b723e8-6df5-464c-9e48-5f42d7d4bbd9",
+   "cat": "science-nature",
+   "q": "Ktorý vták chodí po lúkach v červených pančuchách a hniezdi na komínoch?",
+   "options": [
+    "Bocian",
+    "Volavka",
+    "Plameniak"
+   ],
+   "answer": 0,
+   "story": "Dospelý bocian biely má dlhé nohy aj zobák červené. Mláďatá ich majú tmavé a sfarbia sa im až neskôr.",
+   "source": "https://www.ssd.sk/buxus/docs/dokumenty/o_nas/zivotne_prostredie/Brozura_Bocian_Biely_na_Slovensku.pdf"
+  },
+  {
+   "id": "ba634918-5c6f-4778-b3bd-55e32c1808bf",
+   "cat": "entertainment",
+   "q": "Kto v rozprávke Cisárove nové šaty ako prvý nahlas povie, že cisár nemá nič na sebe?",
+   "options": [
+    "Minister",
+    "Šašo",
+    "Dieťa"
+   ],
+   "answer": 2,
+   "story": "Dospelí mlčali, lebo podvodníci tvrdili, že látku nevidí ten, kto je hlúpy alebo sa nehodí na svoj úrad.",
+   "source": "https://en.wikipedia.org/wiki/The_Emperor%27s_New_Clothes"
+  },
+  {
+   "id": "0954e569-7772-4de8-a54a-ab472b0ad80c",
+   "cat": "movies-music",
+   "q": "Z čoho má Shrek sviečku, ktorú si zapáli pri večeri?",
+   "options": [
+    "Z medu",
+    "Z ušného mazu",
+    "Z bahna"
+   ],
+   "answer": 1,
+   "story": "Shrek si maz vytiahne rovno z ucha, postaví ho na stôl a zapáli ako sviečku.",
+   "source": "https://www.grunge.com/468803/movie-moments-debunked-by-mythbusters/"
+  },
+  {
+   "id": "a7b68323-b91b-4e90-8a44-f40399b98c32",
+   "cat": "sports",
+   "q": "Čo bežcom na dlhé trate často sčernie na nohách od narážania do topánok?",
+   "options": [
+    "Päty",
+    "Nechty",
+    "Členky"
+   ],
+   "answer": 1,
+   "story": "Prsty pri behu stále narážajú do topánky a pod nechtom sa urobí krvná podliatina. Taký necht môže aj odpadnúť.",
+   "source": "https://en.wikipedia.org/wiki/Subungual_hematoma"
+  },
+  {
+   "id": "feba5bfa-f1dc-408b-983b-a946322d8e57",
+   "cat": "history",
+   "q": "Medzi akých rímskych bojovníkov patril Spartakus, po ktorom dostala meno spartakiáda?",
+   "options": [
+    "Vozataji",
+    "Gladiátori",
+    "Lukostrelci"
+   ],
+   "answer": 1,
+   "story": "Spartakus bol gladiátor, ktorý sa postavil na čelo povstania otrokov proti Rímu.",
+   "source": "https://en.wikipedia.org/wiki/Spartacus"
+  }
+ ],
+ [
+  {
+   "id": "e97d3489-2926-4a21-b0ef-d7c1b08536a3",
+   "cat": "science-nature",
+   "q": "Čím mačka zisťuje, či sa zmestí do úzkej diery?",
+   "options": [
+    "Ušami",
+    "Chvostom",
+    "Fúzmi"
+   ],
+   "answer": 2,
+   "story": "Mačacie fúzy sú veľmi citlivé na dotyk. Keď sa ohnú o okraje otvoru, mačka cíti, že je priúzky.",
+   "source": "https://en.wikipedia.org/wiki/Whiskers"
+  },
+  {
+   "id": "8e388295-40c3-410b-9d6f-d51c3f12da6f",
+   "cat": "food-everyday",
+   "q": "Ktorou časťou tela sa kedysi natláčala nakrájaná kapusta vo veľkom sude?",
+   "options": [
+    "Lakťami",
+    "Päsťami",
+    "Nohami"
+   ],
+   "answer": 2,
+   "story": "Kapustu v sude šliapali umytými bosými nohami, aby pustila šťavu.",
+   "source": "https://mediamatic.net/en/id/369550"
+  },
+  {
+   "id": "47692379-fb20-481e-8b43-747833531b9b",
+   "cat": "movies-music",
+   "q": "Čo urobia hračky v Toy Story, keď do izby vojde človek?",
+   "options": [
+    "Schovajú sa pod posteľ",
+    "Znehybnejú",
+    "Začnú spievať"
+   ],
+   "answer": 1,
+   "story": "Hračky vo filme ožívajú, keď sú samy, a pred ľuďmi sa tvária ako obyčajné neživé hračky.",
+   "source": "https://en.wikipedia.org/wiki/Toy_Story"
+  },
+  {
+   "id": "58f0cab2-27a9-4cf0-9771-2e6c14e6bf82",
+   "cat": "sports",
+   "q": "Ktoré ovocie nesie Baby na večierok zamestnancov vo filme Hriešny tanec?",
+   "options": [
+    "Melón",
+    "Ananás",
+    "Kokos"
+   ],
+   "answer": 0,
+   "story": "Keď sa jej Johnny opýta, čo tam robí, Baby zo seba dostane len to, že niesla melón.",
+   "source": "https://en.wikiquote.org/wiki/Dirty_Dancing"
+  },
+  {
+   "id": "ab0dabea-af92-4dad-a5ef-667e25602488",
+   "cat": "entertainment",
+   "q": "Čím naplnili vlkovi brucho, keď z neho vyslobodili Červenú čiapočku a babičku?",
+   "options": [
+    "Slamou",
+    "Kameňmi",
+    "Zemiakmi"
+   ],
+   "answer": 1,
+   "story": "V rozprávke bratov Grimmovcov priniesla kamene sama Červená čiapočka. Keď sa vlk zobudil a chcel ujsť, boli také ťažké, že spadol.",
+   "source": "https://sites.pitt.edu/~dash/grimm026.html"
+  }
+ ],
+ [
+  {
+   "id": "df827579-db2a-49ca-8b43-a52629512c78",
+   "cat": "geography-world",
+   "q": "V ktorej krajine si dovolenkári kupujú ako suvenír obrázok namaľovaný na papyruse?",
+   "options": [
+    "Maroko",
+    "Turecko",
+    "Egypt"
+   ],
+   "answer": 2,
+   "story": "Na papyrus písali už starovekí Egypťania. Vyrábali ho zo stoniek vodnej rastliny, ktorá rástla pri Níle.",
+   "source": "https://www.aljazeera.com/gallery/2021/8/10/egypt-papyrus-makers-photos-tradition-tourism"
+  },
+  {
+   "id": "2d9a49be-f139-4173-a90f-ee2518d66626",
+   "cat": "history",
+   "q": "Ktorý z týchto slávnych pirátov naozaj žil?",
+   "options": [
+    "Blackbeard",
+    "John Silver",
+    "Jack Sparrow"
+   ],
+   "answer": 0,
+   "story": "Blackbeard bol anglický pirát, známy aj ako Edward Teach. Hook je z Petra Pana, Silver z Ostrova pokladov a Sparrow z filmov Piráti Karibiku.",
+   "source": "https://www.rmg.co.uk/stories/maritime-history/who-was-blackbeard"
+  },
+  {
+   "id": "e05e9459-ae00-44ed-9e84-53dba8a3ac2c",
+   "cat": "movies-music",
+   "q": "Ktorú strukovinu hltá Terence Hill priamo z panvice v slávnom westerne s Budom Spencerom?",
+   "options": [
+    "Šošovicu",
+    "Hrášok",
+    "Fazuľu"
+   ],
+   "answer": 2,
+   "story": "Terence Hill hrá pištoľníka Trinityho, ktorý v úvode filmu zje panvicu fazule.",
+   "source": "https://en.wikipedia.org/wiki/They_Call_Me_Trinity"
+  },
+  {
+   "id": "e6b500b9-ab39-49f1-be08-74784a441d23",
+   "cat": "sports",
+   "q": "Ktorý kus príboru vám pri defekte pomôže stiahnuť plášť z kolesa bicykla?",
+   "options": [
+    "Lyžica",
+    "Vidlička",
+    "Nôž"
+   ],
+   "answer": 0,
+   "story": "Rúčkou lyžice sa dá okraj plášťa podobrať a vyvliecť z ráfika, podobne ako montážnou pákou. Ostrý nôž by mohol dušu prerezať.",
+   "source": "https://en.wikipedia.org/wiki/Tire_iron"
+  },
+  {
+   "id": "9ff38ace-fb3f-4a96-9bc3-765650992e65",
+   "cat": "science-nature",
+   "q": "Z ktorého žltého jarného kvetu sa doma varí med bez včiel?",
+   "options": [
+    "Z púpavy",
+    "Zo slnečnice",
+    "Z narcisu"
+   ],
+   "answer": 0,
+   "story": "Púpavový med je v skutočnosti hustý sirup, ktorý sa varí z kvetov púpavy, vody a cukru.",
+   "source": "https://www.gastro-tipy.sk/recepty/domaci-pupavovy-med"
+  }
+ ],
+ [
+  {
+   "id": "0450a58e-dcdc-4554-96e6-34ba23f5779a",
+   "cat": "food-everyday",
+   "q": "Z akého kovu má podľa príslovia remeslo dno?",
+   "options": [
+    "Zo striebra",
+    "Z medi",
+    "Zo zlata"
+   ],
+   "answer": 2,
+   "story": "Remeslo má zlaté dno. Príslovie hovorí, že kto ovláda remeslo, ten sa ním dobre uživí.",
+   "source": "https://sk.wikiquote.org/wiki/Remeslo"
+  },
+  {
+   "id": "b2409754-c6c2-4519-a9c2-22371838686b",
+   "cat": "history",
+   "q": "Na čom gazdiná vkladala bochníky chleba do rozpálenej pece?",
+   "options": [
+    "Na plechu",
+    "Na vidlách",
+    "Na lopate"
+   ],
+   "answer": 2,
+   "story": "Drevená lopata mala dlhú rúčku, aby sa gazdiná pri peci nepopálila. Na lopatu si mali sadnúť aj Janko a Marienka v rozprávke o perníkovej chalúpke.",
+   "source": "https://www.ludovakultura.sk/en/polozka-encyklopedie/pec/"
+  },
+  {
+   "id": "f0ebe28d-7471-40fe-91b2-3856a2eba1b8",
+   "cat": "movies-music",
+   "q": "Ktoré obávané číslo považuje Taylor Swift za svoje šťastné?",
+   "options": [
+    "Sedem",
+    "Šesť",
+    "Trinásť"
+   ],
+   "answer": 2,
+   "story": "Taylor Swift sa narodila trinásteho decembra a na koncertoch si trinástku kreslievala na ruku.",
+   "source": "https://www.today.com/today/amp/rcna129522"
+  },
+  {
+   "id": "c2cd65e5-9daa-48f1-856e-a72245f540f2",
+   "cat": "sports",
+   "q": "Ktoré ovocie si diváci na tenisovom Wimbledone tradične dávajú so smotanou?",
+   "options": [
+    "Jahody",
+    "Čerešne",
+    "Maliny"
+   ],
+   "answer": 0,
+   "story": "Jahody so smotanou sú tradičným občerstvením wimbledonského turnaja, ktorý sa hrá v lete.",
+   "source": "https://en.wikipedia.org/wiki/The_Championships,_Wimbledon"
+  },
+  {
+   "id": "8bc8e013-fc9a-4c68-9b48-444696781f19",
+   "cat": "entertainment",
+   "q": "Do ktorého kusa nábytku sa vo filme o Narnii ukryje Lucy pri hre na schovávačku?",
+   "options": [
+    "Do postele",
+    "Do skrine",
+    "Pod stôl"
+   ],
+   "answer": 1,
+   "story": "Lucy hľadá pri schovávačke úkryt a cez skriňu plnú kabátov sa dostane do zasneženej Narnie.",
+   "source": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe"
+  }
+ ],
+ [
+  {
+   "id": "6124899c-58f0-4682-b7c1-172e7b4ce0b6",
+   "cat": "geography-world",
+   "q": "Z ktorej krajiny pochádzajú bodkované šaty s volánmi, v ktorých sa tancuje flamenco?",
+   "options": [
+    "Španielsko",
+    "Portugalsko",
+    "Mexiko"
+   ],
+   "answer": 0,
+   "story": "Flamenco aj tieto šaty pochádzajú z Andalúzie na juhu Španielska. Ženy si ich tam obliekajú aj na slávnosti, napríklad na jarmok v Seville.",
+   "source": "https://en.wikipedia.org/wiki/Traje_de_flamenca"
+  },
+  {
+   "id": "26ed7e1d-d7c2-44db-ac79-673b346a54b4",
+   "cat": "food-everyday",
+   "q": "Pre koho sa vyrábajú nožnice s opačne uloženými čepeľami?",
+   "options": [
+    "Pre deti",
+    "Pre ľavákov",
+    "Pre kaderníkov"
+   ],
+   "answer": 1,
+   "story": "Bežné nožnice sú prispôsobené pravej ruke. Pri opačne uložených čepeliach ľavák dobre vidí na čiaru, po ktorej strihá.",
+   "source": "https://en.wikipedia.org/wiki/Scissors"
+  },
+  {
+   "id": "ec0723c7-83bf-4f6f-b903-b88a34516d0f",
+   "cat": "movies-music",
+   "q": "Čo majster Yoda vo svojich vetách často prehadzuje?",
+   "options": [
+    "Mená hrdinov",
+    "Hlásky R a L",
+    "Poradie slov"
+   ],
+   "answer": 2,
+   "story": "Yoda má nezvyčajný slovosled a sloveso často povie až na konci vety.",
+   "source": "https://en.wikipedia.org/wiki/Yoda"
+  },
+  {
+   "id": "a5fbbf09-a2a4-40e1-8eae-e386067243d8",
+   "cat": "sports",
+   "q": "Čo dá pán Miyagi leštiť Danielovi v pôvodnom filme Karate Kid, keď ho učí karate?",
+   "options": [
+    "Okná",
+    "Zrkadlá",
+    "Autá"
+   ],
+   "answer": 2,
+   "story": "Daniel si myslí, že len zadarmo pracuje. Krúživé pohyby rúk pri voskovaní áut sú však v skutočnosti obranou proti úderom.",
+   "source": "https://en.wikipedia.org/wiki/Mr._Miyagi"
+  },
+  {
+   "id": "bcac0f25-ea1d-4cc4-b287-0a0b2903ee2c",
+   "cat": "science-nature",
+   "q": "Aké počasie sa podľa ľudí blíži, keď lastovičky lietajú nízko nad zemou?",
+   "options": [
+    "Sneženie",
+    "Horúčava",
+    "Dážď"
+   ],
+   "answer": 2,
+   "story": "Hovorí to známa ľudová pranostika. Lastovičky pri zemi lovia hmyz, ktorý chytajú priamo za letu.",
+   "source": "https://www.denik.cz/chovatelstvi/vlastovka-obecna/"
+  }
+ ],
+ [
+  {
+   "id": "9eeb95d9-cf8f-47de-9ac6-d12d8d3880e1",
+   "cat": "geography-world",
+   "q": "Z ktorej krajiny pochádzajú čokoládové guľky s Mozartom na obale?",
+   "options": [
+    "Nemecko",
+    "Švajčiarsko",
+    "Rakúsko"
+   ],
+   "answer": 2,
+   "story": "Mozartove gule vymyslel cukrár v Salzburgu, v meste, kde sa Mozart narodil. Ukrýva sa v nich marcipán a nugát.",
+   "source": "https://www.salzburg.info/en/magazin/city-feeling/a-salzburg-original-the-mozartkugel_a_1593380"
+  },
+  {
+   "id": "6f6f466a-4980-4c51-b1ba-e8b60cc4944b",
+   "cat": "history",
+   "q": "Aký kus nábytku obrátený hore nohami ľuďom pripomína Bratislavský hrad?",
+   "options": [
+    "Stolička",
+    "Posteľ",
+    "Stôl"
+   ],
+   "answer": 2,
+   "story": "Hrad má štyri nárožné veže, ktoré vyzerajú ako nohy prevráteného stola.",
+   "source": "https://www.bratislavastory.com/sk/bratislavsky-hrad/"
+  },
+  {
+   "id": "afbcae05-ca35-4321-8821-feb5fb29cd82",
+   "cat": "movies-music",
+   "q": "Čím priletia Harry Potter a Ron do Rokfortu, keď zmeškajú vlak?",
+   "options": [
+    "Autom",
+    "Na metle",
+    "Na drakovi"
+   ],
+   "answer": 0,
+   "story": "Rokfortský expres im ušiel, a tak si vzali začarovaný Ford Anglia, ktorý patril Ronovmu otcovi.",
+   "source": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets"
+  },
+  {
+   "id": "e73c6be1-0630-4d9a-86d2-6cef1de2a9f0",
+   "cat": "sports",
+   "q": "O akom počasí sa spieva v hymne, ktorá hrá slovenským olympijským víťazom?",
+   "options": [
+    "O daždi",
+    "O búrke",
+    "O snežení"
+   ],
+   "answer": 1,
+   "story": "Slovenská hymna sa začína slovami „Nad Tatrou sa blýska, hromy divo bijú“.",
+   "source": "https://en.wikipedia.org/wiki/Nad_Tatrou_sa_bl%C3%BDska"
+  },
+  {
+   "id": "87f43fb8-5fb2-43c2-a67a-48b50bca076b",
+   "cat": "entertainment",
+   "q": "Čo piekli psíček a mačička, keď zmiešali všetko, čo im chutí?",
+   "options": [
+    "Tortu",
+    "Guláš",
+    "Chlieb"
+   ],
+   "answer": 0,
+   "story": "Príbeh o torte napísal Josef Čapek. Psíček a mačička do nej dali všetko, čo sami radi jedia.",
+   "source": "https://www.readmio.com/cz/pohadky/jak-si-pejsek-s-kocickou-delali-k-svatku-dort"
+  }
+ ],
+ [
+  {
+   "id": "bfbc63bb-c3e4-46a4-abf3-7f6b4e365113",
+   "cat": "history",
+   "q": "V ktorých predajniach sa u nás za socializmu kupovali pravé západné rifle?",
+   "options": [
+    "V Tuzexe",
+    "V Prioroch",
+    "V Domoch módy"
+   ],
+   "answer": 0,
+   "story": "V Tuzexe sa predával tovar zo Západu a platilo sa tam špeciálnymi poukážkami, ktoré sa volali bony.",
+   "source": "https://sk.wikipedia.org/wiki/Tuzex"
+  },
+  {
+   "id": "172b535f-8cff-41a5-b172-013e097af32c",
+   "cat": "science-nature",
+   "q": "Ktorú jazvu si všetci nosíme na bruchu od narodenia?",
+   "options": [
+    "Pupok",
+    "Znamienko",
+    "Lakeť"
+   ],
+   "answer": 0,
+   "story": "Pupok je naozaj jazva. Zostane na mieste, kde bola pupočná šnúra.",
+   "source": "https://en.wikipedia.org/wiki/Navel"
+  },
+  {
+   "id": "2e5b8cbb-75c3-4d48-9597-5ae7a65ba321",
+   "cat": "movies-music",
+   "q": "Ktorá herečka vedie zbor mníšok v komédii Sestra v akcii?",
+   "options": [
+    "Meryl Streep",
+    "Whoopi Goldberg",
+    "Julia Roberts"
+   ],
+   "answer": 1,
+   "story": "Hrá barovú speváčku, ktorá sa v kláštore ukrýva prezlečená za mníšku.",
+   "source": "https://en.wikipedia.org/wiki/Sister_Act"
+  },
+  {
+   "id": "a4981f44-99dd-4393-a8e6-72ce3bc3420c",
+   "cat": "food-everyday",
+   "q": "Okolo ktorého horúceho jedla chodí podľa známeho rčenia mačka?",
+   "options": [
+    "Okolo polievky",
+    "Okolo kaše",
+    "Okolo rybacieho guláša"
+   ],
+   "answer": 1,
+   "story": "Ako mačka okolo horúcej kaše chodí ten, kto sa bojí povedať nepríjemnú vec priamo.",
+   "source": "https://www.zones.sk/studentske-prace/frazeologicky-slovnik/35629-frazeologizmy-k-slovu-macka/"
+  },
+  {
+   "id": "9086067f-44b2-48ea-9639-b7ea7c72c366",
+   "cat": "entertainment",
+   "q": "Čo si dvaja hráči navzájom potápajú na štvorčekovom papieri?",
+   "options": [
+    "Lode",
+    "Autá",
+    "Mestá"
+   ],
+   "answer": 0,
+   "story": "V hre Lode si každý zakreslí svoje lode do štvorčekov a súper háda políčka, na ktorých sú ukryté.",
+   "source": "https://en.wikipedia.org/wiki/Battleship_(game)"
+  }
+ ],
+ [
+  {
+   "id": "d4fc05d6-3b22-416d-9a09-d669ed0e0f34",
+   "cat": "food-everyday",
+   "q": "Ktoré zviera má v názve torta s banánmi, šľahačkou a kopčekom z tmavých omrviniek?",
+   "options": [
+    "Ježko",
+    "Krtko",
+    "Medveď"
+   ],
+   "answer": 1,
+   "story": "Je to Krtkova torta. Kopček z kakaových omrviniek na nej vyzerá ako krtinec.",
+   "source": "https://www.rohlik.cz/chef/14624-krtkuv-dort"
+  },
+  {
+   "id": "8109c3f7-1387-4e13-818f-3ff59778b720",
+   "cat": "entertainment",
+   "q": "Čím treba v seriáli Arabela otočiť, aby sa splnilo želanie?",
+   "options": [
+    "Kľúčom",
+    "Gombíkom",
+    "Prsteňom"
+   ],
+   "answer": 2,
+   "story": "V Arabele stačí otočiť čarovným prsteňom na prste a vysloviť želanie.",
+   "source": "https://www.blesk.cz/clanek/zpravy-kultura/664685/staci-otocit-prstenem-a-zazraky-se-deji-serialu-arabela-je-40-let.html"
+  },
+  {
+   "id": "77943778-7e05-4960-9112-4f1755934f1f",
+   "cat": "movies-music",
+   "q": "Na čom sa Marty vo filme Návrat do budúcnosti vozí do školy?",
+   "options": [
+    "Na bicykli",
+    "Na skateboarde",
+    "Na kolieskových korčuliach"
+   ],
+   "answer": 1,
+   "story": "Marty sa na skateboarde chytá áut a necháva sa ťahať. Keď sa ocitne v minulosti, vyrobí si ho z detskej kolobežky.",
+   "source": "https://www.surfertoday.com/skateboarding/fun-facts-about-skateboarding-in-back-to-the-future"
+  },
+  {
+   "id": "77a677de-a03f-4ddc-afd3-c2838601cd47",
+   "cat": "geography-world",
+   "q": "Za ktorého speváka býva v Las Vegas prezlečený oddávajúci na svadbe?",
+   "options": [
+    "Za Michaela Jacksona",
+    "Za Elvisa Presleyho",
+    "Za Franka Sinatru"
+   ],
+   "answer": 1,
+   "story": "Svadobné kaplnky v Las Vegas ponúkajú obrad s imitátorom Elvisa, ktorý snúbencom aj zaspieva.",
+   "source": "https://blisschapel.com/las-vegas-elvis-chapel-wedding-packages/"
+  },
+  {
+   "id": "78b486b1-f152-48e4-a673-dda52721fbf7",
+   "cat": "science-nature",
+   "q": "Ktorý prst na ruke má iba dva články, hoci všetky ostatné majú tri?",
+   "options": [
+    "Malíček",
+    "Palec",
+    "Ukazovák"
+   ],
+   "answer": 1,
+   "story": "Palec tvoria dva články, ostatné štyri prsty na ruke majú po tri.",
+   "source": "https://en.wikipedia.org/wiki/Phalanx_bone"
+  }
+ ],
+ [
+  {
+   "id": "dcf8db3a-e710-4d0e-bb32-4c817f6f9ef4",
+   "cat": "food-everyday",
+   "q": "Čoho je podľa príslovia málo za málo peňazí?",
+   "options": [
+    "Muziky",
+    "Chleba",
+    "Piva"
+   ],
+   "answer": 0,
+   "story": "Za málo peňazí málo muziky. Hovorí sa to vtedy, keď niekto zaplatí málo a dostane tomu zodpovedajúcu kvalitu.",
+   "source": "https://www.zones.sk/studentske-prace/frazeologicky-slovnik/38811-za-malo-penazi-malo-muziky-vysvetlenie/"
+  },
+  {
+   "id": "439a0bbf-e911-496c-89a3-c61957f1bed4",
+   "cat": "science-nature",
+   "q": "Ktoré zviera stína stromy oranžovými zubami?",
+   "options": [
+    "Vydra",
+    "Jazvec",
+    "Bobor"
+   ],
+   "answer": 2,
+   "story": "Sklovina na predných zuboch bobra obsahuje železo. To ju sfarbuje do oranžova a robí ju odolnejšou.",
+   "source": "https://en.wikipedia.org/wiki/Beaver"
+  },
+  {
+   "id": "fa6d6f57-0020-434f-b825-6e21e66cd8c9",
+   "cat": "movies-music",
+   "q": "Ktorú časť tela má z kovu obor Jaws, protivník Jamesa Bonda?",
+   "options": [
+    "Ruku",
+    "Zuby",
+    "Nos"
+   ],
+   "answer": 1,
+   "story": "Obra s kovovými zubami hral Richard Kiel. Vo filme Moonraker nimi prehryzne lano lanovky.",
+   "source": "https://en.wikipedia.org/wiki/Jaws_(James_Bond)"
+  },
+  {
+   "id": "68a511c7-b3a9-470a-bac1-8feedee422ff",
+   "cat": "history",
+   "q": "Čo ukazuje Albert Einstein fotografovi na slávnej fotke zo svojich narodenín?",
+   "options": [
+    "Jazyk",
+    "Päsť",
+    "Chrbát"
+   ],
+   "answer": 0,
+   "story": "Einstein mal práve 72 rokov a namiesto úsmevu na fotografa vyplazil jazyk.",
+   "source": "https://en.wikipedia.org/wiki/Arthur_Sasse"
+  },
+  {
+   "id": "1a6085e1-32ba-4cfb-bdac-d79199871152",
+   "cat": "entertainment",
+   "q": "S čím v ruke chodil Charlie Chaplin ako tulák v klobúku a veľkých topánkach?",
+   "options": [
+    "S dáždnikom",
+    "S paličkou",
+    "S novinami"
+   ],
+   "answer": 1,
+   "story": "Bambusová palička patrila ku kostýmu Tuláka rovnako ako klobúk, tesné sako a priveľké topánky.",
+   "source": "https://en.wikipedia.org/wiki/The_Tramp"
+  }
+ ],
+ [
+  {
+   "id": "70720145-1fb7-4613-87ef-c5883d3d6720",
+   "cat": "geography-world",
+   "q": "Ktoré zviera z juhoamerických Ánd nosí náklady, a keď sa nahnevá, pľuje?",
+   "options": [
+    "Kapybara",
+    "Leňochod",
+    "Lama"
+   ],
+   "answer": 2,
+   "story": "Lamy pľujú najmä na seba navzájom, napríklad keď sa hádajú o potravu.",
+   "source": "https://en.wikipedia.org/wiki/Llama"
+  },
+  {
+   "id": "126247fa-e671-4416-a316-d3cc03db6cd3",
+   "cat": "history",
+   "q": "Ktorá francúzska kráľovná bola dcérou Márie Terézie?",
+   "options": [
+    "Anna Rakúska",
+    "Mária Antoinetta",
+    "Katarína Medicejská"
+   ],
+   "answer": 1,
+   "story": "Mária Antoinetta sa narodila vo Viedni ako dcéra Márie Terézie. Vydala sa za neskoršieho francúzskeho kráľa Ľudovíta XVI.",
+   "source": "https://en.wikipedia.org/wiki/Marie_Antoinette"
+  },
+  {
+   "id": "d5d96ed1-ee20-40cc-8ff9-0dee151a84eb",
+   "cat": "movies-music",
+   "q": "Ktorý vták nemá v detskej pesničke chodiť do záhrady, aby nepolámal ľaliu?",
+   "options": [
+    "Páv",
+    "Holúbok",
+    "Kohútik"
+   ],
+   "answer": 2,
+   "story": "Spieva sa o ňom v pesničke Kohútik jarabý. Za polámanú ľaliu mu v nej hrozí, že ho zabijú.",
+   "source": "https://nasedeticky.sk/hudobna-vychova/ludove-pesnicky-s-notami/8971/kohutik-jaraby-ludova-piesen/"
+  },
+  {
+   "id": "e8a2cbf0-3833-4975-a69a-becb69f6d3d0",
+   "cat": "food-everyday",
+   "q": "Perom z ktorého domáceho vtáka ľudia kedysi najčastejšie písali?",
+   "options": [
+    "Z kohúta",
+    "Z kačice",
+    "Z husi"
+   ],
+   "answer": 2,
+   "story": "Husacie brko sa písaním otupilo, preto ho pisári orezávali nožíkom.",
+   "source": "https://en.wikipedia.org/wiki/Quill"
+  },
+  {
+   "id": "86df8218-192b-4e6f-8999-3855de6149c8",
+   "cat": "sports",
+   "q": "Koho držia futbalisti za ruku, keď nastupujú na veľký zápas?",
+   "options": [
+    "Trénera",
+    "Deti",
+    "Spoluhráča"
+   ],
+   "answer": 1,
+   "story": "Deti sprevádzajú hráčov na ihrisko pri slávnostnom nástupe, napríklad na majstrovstvách sveta.",
+   "source": "https://en.wikipedia.org/wiki/Player_escort"
+  }
+ ]
+]

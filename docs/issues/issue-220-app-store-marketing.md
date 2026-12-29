@@ -137,10 +137,10 @@ Kandidáti na štart (nie finál, doplní 220.2):
 - [ ] **220.14 Druhá kategória Hry › Kvízy** · agent
   Čo: nastaviť s najbližšou verziou; pred tým overiť, že druhá kategória nemení nárok na CarPlay (#97).
 
-- [~] **220.15 Denný kvíz na webe a oslovenie** · agent, founder rozhoduje
-  Prieskum 2026-12-28: [rast bez natáčania](../research/growth-without-video-2026-12-28.md). Brzdí nás dosah (asi 12 stiahnutí za 30 dní), nie cena.
-  Čo: päť overených otázok denne na trubbo.app bez inštalácie (sk, cs), výsledok na zdieľanie; potom oslovenie podcastu, médií a organizátorov kvízov s odkazom. Hrateľná ukážka existuje, stavba čaká na súhlas foundera.
-  Hotové: kvíz naživo v sk a cs, meria sa dohranie, zdieľanie a klik do App Store, oslovenia odoslané po súhlase.
+- [~] **220.15 Denný kvíz na webe a oslovenie** · agent, founder schvaľuje spustenie
+  Prieskum 2026-12-28: [rast bez natáčania](../research/growth-without-video-2026-12-28.md). Brzdí nás dosah, nie cena. Founder 2026-12-29: postaviť, po slovensky a česky.
+  Hotové v PR: `/sk/denny-kviz/` a `/cs/denni-kviz/`, päť otázok denne na ťuknutie, vysvetlenie a zdroj, výsledok na zdieľanie bez prezradenia odpovedí, iPhone vedie do App Store (kampaň `web_<lang>_daily`). Zásoba 36 dní v každom jazyku z vĺn fun8 a fun9 (len otázky schválené v produkcii, nesprávne možnosti napísal agent), od 30. 12.; po 3. 2. 2027 sa začne opakovať, dovtedy pridať ďalšie dni. Anonymné počítadlá `web_daily` (otvorené, dohrané, zdieľané, App Store) potrebujú nasadenie servera.
+  Ostáva: founder pozrie stránku, potom zlúčiť (tým je naživo), nasadiť server, po jeho súhlase poslať oslovenia. Po 2 týždňoch vyhodnotiť (cieľ 60 % dohrá).
 
 ## Otázky pre foundera
 

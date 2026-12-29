@@ -38,7 +38,7 @@ Our best posts against the median of the same channel, language and format:
 - **Local topics lead on YouTube SK/CZ:** Karel Gott, mineral waters (493), the word král, dumplings (318), panel housing (314). On YouTube there, single questions beat rounds.
 - **Topic differences are thin:** each topic has 1 to 9 single questions per channel group, so only "local" and "word origin" are worth another try.
 - **Most Instagram reels end between 80 and 150 views,** whatever the format. We are comparing small first audiences, not real reach.
-- **TikTok says nothing about content.** Of 56 posts, 17 got 50 to 1,071 views and 39 got at most 3. That is a distribution fault ([issue 210](../issues/issue-210-social-marketing.md)); no multiples are given.
+- **TikTok says nothing about content.** Of 56 posts, 17 got 50 to 1,071 views and 39 got at most 3. That is a distribution fault ([issue 210, social media marketing](../issues/issue-210-social-marketing.md)); no multiples are given.
 - **Sound reels:** 12 are scheduled from 31 December, none has views yet.
 
 ## Channels of others
@@ -145,7 +145,7 @@ The facts are committed as approved in `apps/website/src/topics/questions.sk.jso
 8. `bb281261` (`docs/testing/runs/sound-questions-2026-12-29/`). sk: „Kedy sa spieva táto pesnička?“ Na narodeniny. Je zahraná v molovej tónine. · en: "When do people sing this song?" At a birthday. It is played in a minor key.
 9. `029bfdb2` (same folder). sk: „Ktorý hit Elvisa Presleyho má túto melódiu?“ Love Me Tender. Pôvodná pieseň sa volala Aura Lea. · en: "Which Elvis Presley hit has this melody?" Love Me Tender. The original song was called Aura Lea.
 
-Ideas 8 and 9 are liked by the founder but in **beta only** (`pending_review`); the rule "only approved questions" in issue 210 blocks them until they are approved.
+Ideas 8 and 9 are liked by the founder but in **beta only** (`pending_review`); the rule "only approved questions" in issue 210 (social media marketing) blocks them until they are approved.
 
 ## Path to download
 
@@ -157,7 +157,7 @@ Ideas 8 and 9 are liked by the founder but in **beta only** (`pending_review`); 
 | YouTube Trubbo SK & CZ | App Store, `ct=yt_sk` | public channel page |
 | TikTok, both accounts | **not checked** | not opened; the repo does not say |
 - Downloads from the English Instagram are counted as Slovak until its token is changed, for example to the planned `ig_en`.
-- Campaign links therefore exist for both YouTube channels and one Instagram account. Step 210.7 (attribution) is still open in issue 210 and lists other names (`ig_skcz`, `tt_en`, `tt_skcz`). Whether links for TikTok exist was not found.
+- Campaign links therefore exist for both YouTube channels and one Instagram account. Step 210.7 (attribution) is still open in issue 210 (social media marketing) and lists other names (`ig_skcz`, `tt_en`, `tt_skcz`). Whether links for TikTok exist was not found.
 - Links go straight to the App Store, not to the language page on trubbo.app that the content plan describes.
 
 ## Limits

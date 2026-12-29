@@ -29,10 +29,10 @@
 	},
 	{
 		"art": "train",
-		"author": "Dmitry Novoklimov",
-		"license": "CC0 1.0",
-		"source_url": "https://commons.wikimedia.org/wiki/File:Electric_locomotive_VL22m_front.jpg",
-		"edit": "cropped to 1458x2592 at 221,0 of 1944x2592, scaled down to 1080x1920"
+		"author": "Angus Duncan",
+		"license": "Pexels License (free commercial use, editing allowed, no attribution required)",
+		"source_url": "https://www.pexels.com/photo/blue-diesel-locomotive-approaching-prague-station-41577434/",
+		"edit": "driver behind the windscreen blurred, cropped to 2900x3384 at 400,0 of 5076x3384, scaled down to 2570x3000"
 	},
 	{
 		"art": "nokia",
@@ -82,5 +82,12 @@
 		"license": "Pexels License (free commercial use, editing allowed, no attribution required)",
 		"source_url": "https://www.pexels.com/photo/close-up-of-the-ear-among-the-hair-16479985/",
 		"edit": "not cropped, 2624x3936 scaled down to 2000x3000"
+	},
+	{
+		"art": "bell",
+		"author": "Genadi Yakovlev",
+		"license": "Pexels License (free commercial use, editing allowed, no attribution required)",
+		"source_url": "https://www.pexels.com/photo/close-up-of-retro-iron-bell-hanging-on-wood-bar-15835089/",
+		"edit": "cropped to 3013x3456 at 1500,0 of 4513x3456, scaled down to 2614x3000"
 	}
 ]

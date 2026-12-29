@@ -1,7 +1,7 @@
 # #261 — Priame, jednoduché otázky
 
 **Triage:** enhancement · in-progress
-**Status:** 2026-12-29: v produkcii sú dve dávky skrátených otázok, [prvá](../testing/runs/shorten-week1-2026-12-26/README.md) (394) a [druhá](../testing/runs/shorten-week2-2026-12-28/README.md) (677), a všetky sporné otázky z prvej sú opravené. Pravidlo „priamo, bez ozdôb“ je v zadaniach pre písanie (nasadené) a v hre je prepísaných ďalších [2 632 otázok](../testing/runs/direct-apply-2026-12-29/README.md); 402 ostáva po starom, z toho 33 s nálezom vo faktoch čaká na foundera ([audit](../testing/runs/direct-questions-2026-12-29/README.md)).
+**Status:** 2026-12-29: v produkcii sú dve dávky skrátených otázok, [prvá](../testing/runs/shorten-week1-2026-12-26/README.md) (394) a [druhá](../testing/runs/shorten-week2-2026-12-28/README.md) (677), a všetky sporné otázky z prvej sú opravené. Pravidlo „priamo, bez ozdôb“ je v zadaniach pre písanie (nasadené) a v hre je prepísaných ďalších [2 652 otázok](../testing/runs/direct-apply-2026-12-29/README.md); 369 ostáva po starom a 13 s rozporom vo faktoch je stiahnutých z App Store ([audit](../testing/runs/direct-questions-2026-12-29/README.md)).
 **Zdroj:** founder 2026-12-13 (pripomienky testerov): otázky sú písané komplikovane, pred otázkou býva príbeh alebo zaujímavosť. „Čím jednoduchšia otázka, tým lepšie.“ Nové ukrajinské otázky už v tomto štýle.
 
 ## Stav (merané 2026-12-13 na vzorkách z repozitára, nie na celej produkcii)

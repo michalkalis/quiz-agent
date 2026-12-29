@@ -17,11 +17,11 @@ case $1 in
   report) $S[@] report --worklist $RUN/batch.json --md $RUN/pairs.md ;;
   sql) $PY $RUN/counts.py "$DB" ;;
   explain) $PY $RUN/explain_fix.py ;;
-  pull) $PY $RUN/pull.py "$DB" ${@:2} ;;
   leftovers) $PY $RUN/leftovers.py "$DB" ${@:2} ;;
   rest) $PY $RUN/rest/pick.py "$DB" && $PY $RUN/../direct-questions-2026-12-29/scan.py $RUN/rest/in.json $RUN/rest/scan.json && $PY $RUN/rest/build.py "$DB" && $PY $RUN/check_all.py $RUN/rest/batch.json verify && $PY $RUN/check_all.py $RUN/rest/batch.json retry ;;
   stale) $PY $RUN/stale.py "$DB" $RUN ;;
   repair-facts) $PY $RUN/repair_facts.py ${@:2} ;;
+  pull) $PY $RUN/pull.py "$DB" ${@:2} ;;
   repair) $PY $RUN/repair.py ${@:2} ;;
   build) $PY $RUN/build.py "$DB" ;;
   check) $PY $RUN/check_all.py $RUN/$2 $3 ;;

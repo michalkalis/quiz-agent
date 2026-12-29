@@ -57,7 +57,7 @@ The visual twin of `copy-style.md`. Read it before any work that changes how the
 
 ## Sound reels on social media (exception to rules 14, 16 and 22)
 
-36. **The "guess the sound" reels use one flat red (`#FF4E2A`), one real photo and one large text in Archivo condensed** (founder, 2026-12-29, #210 — social marketing). Photos are public domain, CC0 or under the Pexels licence (editing and commercial use allowed), with author and source in `apps/social-studio/sounds/photos.json`. Until the answer only a neutral listening photo is shown; the thing that makes the sound appears with the answer. The question is asked plainly, with no hints or jokes around it.
+36. **The "guess the sound" reels use one flat red (`#FF4E2A`), one real photo and one large text in Archivo condensed** (founder, 2026-12-29, #210 — social marketing). Photos are public domain, CC0 or under the Pexels licence (editing and commercial use allowed), with author and source in `apps/social-studio/sounds/photos.json`. The video opens with "Guess the sound" over the thing the sound comes out of (a loudspeaker or a gramophone, cut out in colour); what made the sound appears only with the answer. The question is asked plainly, with no hints or jokes around it.
 
 ## Avoid by default (the tell-tale signs of generated design)
 

@@ -1,32 +1,28 @@
 // The photo look of the "guess the sound" reel (founder's pick, 2026-12-29). Timeline and audio come from Sound.tsx.
-// One flat red, one photo, one large text: a listening ear until the answer, then the real thing in colour.
+// One flat red, one photo, one large text: the thing that plays the sound until the answer, then what made it.
 import React from 'react';
 import {AbsoluteFill, Easing, Img, cancelRender, continueRender, delayRender, interpolate, staticFile} from 'remotion';
-import type {SoundItem} from './types';
+import {COPY} from './copy';
+import type {SoundItem, SoundSource} from './types';
 
-export type LookCtx = {
+type LookProps = {
 	phase: 'hook' | 'question' | 'answer' | 'end';
 	item: SoundItem;
-	/** The first line on screen: the question, or the opening line of a round. */
+	/** The first line on screen: the series name, or the opening line of a round. */
 	opening: string;
-	on: string;
-	listenLabel: string;
-	/** After the sound, while there is no countdown. */
-	guess: string;
-	tagline: string;
-	soon: string;
-	/** Loudness now, or some frames ago. */
-	level: (ago: number) => number;
-	listening: boolean;
-	/** Still the first sound: it asks to turn the sound on. */
-	first: boolean;
+	copy: (typeof COPY)[keyof typeof COPY];
+	source: SoundSource;
 	/** "2/3" in a round. */
 	of: string | null;
+	/** Loudness now, 0 to 1. */
+	level: number;
+	listening: boolean;
 	/** 0 to 1 through the sound. */
 	heard: number;
 	count: number | null;
+	frame: number;
 	/** Frames since the moment (negative before it). */
-	since: {question: number; listen: number; answer: number; why: number; end: number};
+	since: {question: number; answer: number; why: number};
 };
 
 export const loadLookFonts = () => {
@@ -84,7 +80,7 @@ const measure = (family: string, text: string, wdth: number, wght: number) => {
 	return w;
 };
 /** The line breaks that let a short text stand as large as possible in a box, and that size. */
-const LEADING = 0.88;
+const LEADING = 0.93;
 const fitHeadline = (text: string, width: number, height: number, max: number) => {
 	const words = tie(text).split(' ');
 	const wide = (l: string) => measure('Archivo', l, 62, 850) - l.length * 1.2 + (l.match(/\s/g)?.length ?? 0) * 8 + (l.match(/[ľďť](?=[bdfhkltíľ])/gu)?.length ?? 0) * 7;
@@ -101,10 +97,11 @@ const fitHeadline = (text: string, width: number, height: number, max: number) =
 };
 
 /** Where the cut-out of each answer stands: its height and top left corner. */
-const PLACE: Record<string, {h: number; left: number; top: number}> = {
+type Place = {h: number; left: number; top: number};
+const PLACE: Record<string, Place> = {
 	penguin: {h: 1640, left: 440, top: 640},
 	jaguar: {h: 1330, left: 462, top: 690},
-	cheetah: {h: 1420, left: 470, top: 640},
+	cheetah: {h: 1420, left: 520, top: 670},
 	hen: {h: 1060, left: -24, top: 960},
 	nokia: {h: 1330, left: 500, top: 680},
 	cricket: {h: 1230, left: 330, top: 720},
@@ -112,7 +109,13 @@ const PLACE: Record<string, {h: number; left: number; top: number}> = {
 	train: {h: 1060, left: 120, top: 1190},
 };
 
-export const PhotoLook: React.FC<{c: LookCtx}> = ({c}) => {
+/** What plays the sound, where it stands and how it moves with the loudness; `cone`: only the middle of it moves. */
+const SOURCE: Record<SoundSource, Place & {pump: number; sway: number; origin: string; cone: number}> = {
+	speaker: {h: 1040, left: 310, top: 1130, pump: 0, sway: 0, origin: '50% 50%', cone: 0.06},
+	gramophone: {h: 1040, left: 300, top: 1130, pump: 0.05, sway: -3, origin: '40% 60%', cone: 0},
+};
+
+export const PhotoLook: React.FC<LookProps> = (c) => {
 	const photo = PLACE[c.item.art];
 	const RED = '#FF4E2A';
 	const type = (size: number, wght = 850, wdth = 62): React.CSSProperties => ({fontFamily: 'Archivo', fontSize: size, fontVariationSettings: `"wdth" ${wdth}, "wght" ${wght}`, lineHeight: 0.86, letterSpacing: '-0.012em', wordSpacing: '0.08em'});
@@ -136,8 +139,8 @@ export const PhotoLook: React.FC<{c: LookCtx}> = ({c}) => {
 				<div style={{position: 'absolute', left: 48, top: 730, width: 420}}>
 					{end ? (
 						<>
-							<div style={{...type(72, 720, 74), lineHeight: 1, textWrap: 'balance'}}>{c.tagline}</div>
-							<div style={{...type(42, 520, 82), lineHeight: 1.15, marginTop: 34, whiteSpace: 'nowrap'}}>{c.soon}</div>
+							<div style={{...type(64, 720, 72), lineHeight: 1, textWrap: 'balance'}}>{c.copy.tagline}</div>
+							<div style={{...type(48, 560, 72), lineHeight: 1.1, marginTop: 26, whiteSpace: 'nowrap'}}>{c.copy.soon}</div>
 						</>
 					) : (
 						<div style={{opacity: out(c.since.why, 8), transform: `translateY(${(1 - out(c.since.why)) * 24}px)`}}>
@@ -149,36 +152,48 @@ export const PhotoLook: React.FC<{c: LookCtx}> = ({c}) => {
 			</AbsoluteFill>
 		);
 	}
-	// Until the answer there is only the listening ear: a photo of the animal would give it away.
-	const text = c.phase === 'hook' ? c.opening : c.item.question;
-	const head = fitHeadline(text, 984, c.of ? 520 : 610, 330);
-	const z = 1 + c.level(0) * 0.02 + Math.max(0, c.since.question + 70) * 0.00035 + (c.count ? (4 - c.count) * 0.08 : 0);
+	// Until the answer only the thing the sound comes out of: a photo of the animal would give it away.
+	const hook = c.phase === 'hook';
+	const head = fitHeadline(hook ? c.opening : c.item.question, 984, hook ? 640 : 500, hook ? 400 : 300);
+	const src = SOURCE[c.source];
+	const p = out(c.frame + 6, 16);
 	const bars = c.item.clip.bars;
 	return (
 		<AbsoluteFill style={{background: RED, color: PAPER, overflow: 'hidden'}}>
-			<Img src={staticFile('looks/ear.jpg')} style={{position: 'absolute', left: 0, top: 190, width: 1080, height: 1920, transform: `scale(${z})`, transformOrigin: '100% 60%', mixBlendMode: 'multiply'}} />
-			<div style={{...type(head.size), lineHeight: LEADING, position: 'absolute', left: 44, top: c.of ? 372 : 250, whiteSpace: 'nowrap'}}>
+			<Img
+				src={staticFile(`looks/${c.source}-cut.png`)}
+				style={{position: 'absolute', height: src.h, left: src.left, top: src.top + (1 - p) * 500, transform: `rotate(${src.sway * c.level}deg) scale(${1 + c.level * src.pump})`, transformOrigin: src.origin}}
+			/>
+			{src.cone ? (
+				<Img src={staticFile(`looks/${c.source}-cut.png`)} style={{position: 'absolute', height: src.h, left: src.left, top: src.top + (1 - p) * 500, clipPath: 'circle(36% at 47% 48%)', transform: `scale(${1 + c.level * src.cone})`, transformOrigin: '47% 48%'}} />
+			) : null}
+			{hook ? null : (
+				<div style={{...type(92, 760, 75), position: 'absolute', left: 48, top: 235, lineHeight: 1, color: INK, whiteSpace: 'nowrap'}}>
+					{c.copy.sound.title} {c.of}
+				</div>
+			)}
+			<div style={{...type(head.size), lineHeight: LEADING, position: 'absolute', left: 44, top: hook ? 250 : 365, whiteSpace: 'nowrap'}}>
 				{head.lines.map((l) => (
 					<div key={l}>
 						<Big text={l} />
 					</div>
 				))}
 			</div>
-			{c.of && c.phase !== 'hook' ? <div style={{...type(96, 760, 75), position: 'absolute', left: 48, top: 235, lineHeight: 1, color: INK}}>{c.of}</div> : null}
 			{c.count ? (
-				<div style={{...type(520), position: 'absolute', left: 40, top: 920, lineHeight: 0.8}}>{c.count}</div>
-			) : c.listening || c.first ? (
-				<div style={{position: 'absolute', left: 48, top: 1165, display: 'flex', alignItems: 'center', gap: 24}}>
-					<Speaker size={62} color={PAPER} level={c.level(0)} />
-					<div style={{...type(76, 760, 75), lineHeight: 1}}>{c.heard >= 1 ? c.guess : c.listening ? c.listenLabel : c.on}</div>
+				<div style={{...type(520), position: 'absolute', left: 40, top: 930, lineHeight: 0.8}}>{c.count}</div>
+			) : c.listening || hook ? (
+				<div style={{position: 'absolute', left: 48, top: hook ? 930 : 1090, display: 'flex', alignItems: 'center', gap: 24}}>
+					<Speaker size={62} color={PAPER} level={c.level} />
+					<div style={{...type(76, 760, 75), lineHeight: 1}}>{hook ? c.copy.sound.on : c.heard >= 1 ? c.copy.sound.guess : c.copy.sound.listen}</div>
 				</div>
 			) : null}
 			{c.listening && !c.count ? (
-				<svg width={1080} height={180} style={{position: 'absolute', top: 1252, left: 0}}>
+				<svg width={1080} height={150} style={{position: 'absolute', top: 910, left: 0}}>
 					{Array.from({length: 90}, (_, i) => {
-						const v = bars[Math.floor((((i / 90) * c.item.clip.plays) % 1) * bars.length)] ?? 0;
-						const bh = Math.max(5, v * 176);
-						return <rect key={i} x={48 + i * 10.96} y={90 - bh / 2} width={7} height={bh} fill={PAPER} opacity={i / 90 < c.heard ? 1 : 0.34} />;
+						// Only what has been heard: the shape of the rest can give the answer away.
+						const v = i / 90 < c.heard ? (bars[Math.floor((((i / 90) * c.item.clip.plays) % 1) * bars.length)] ?? 0) : 0;
+						const bh = Math.max(5, v * 146);
+						return <rect key={i} x={48 + i * 10.96} y={75 - bh / 2} width={7} height={bh} fill={PAPER} opacity={i / 90 < c.heard ? 1 : 0.34} />;
 					})}
 				</svg>
 			) : null}

@@ -95,8 +95,11 @@ export const SOUND_HOOK_MAX_MS = 2800;
 const SOUND_HOOK_MIN_MS = 2000;
 /** `clipMs`: all playings of the clip together. */
 export type SoundLengths = {hookMs: number; clipMs: number; questionMs: number; answerMs: number; questionChars: number; whyChars: number; noCount?: boolean};
-export const soundTimeline = (items: SoundLengths[]) => {
-	const hookClipEnd = items[0].hookMs;
+/** The opening line is on screen (and read) this long before the first taste of the sound. */
+const SOUND_INTRO_MS = 900;
+export const soundTimeline = (items: SoundLengths[], introMs = 0) => {
+	const hookClip = introMs ? introMs + 100 : SOUND_INTRO_MS;
+	const hookClipEnd = hookClip + items[0].hookMs;
 	let at = Math.max(SOUND_HOOK_MIN_MS, hookClipEnd);
 	const steps = items.map((o) => {
 		const question = at;
@@ -109,5 +112,5 @@ export const soundTimeline = (items: SoundLengths[]) => {
 		at = spoken?.end ?? why + whyHoldMs(o.whyChars, 6500);
 		return {question, questionVoice, listen, reveal, answerVoice, why, end: at};
 	});
-	return {hookClipEnd, steps, end: at, totalMs: at + SOUND_END_MS};
+	return {hookClip, hookClipEnd, steps, end: at, totalMs: at + SOUND_END_MS};
 };

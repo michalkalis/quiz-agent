@@ -49,17 +49,24 @@
 		"edit": "driver behind the windscreen blurred, cropped to 2900x3384 at 400,0 of 5076x3384, scaled down to 2570x3000; background removed; operator logo removed"
 	},
 	{
-		"art": "ear",
-		"author": "Kevin Malik",
-		"license": "Pexels License (free commercial use, editing allowed, no attribution required)",
-		"source_url": "https://www.pexels.com/photo/a-woman-in-black-long-sleeves-with-her-hand-on-ear-9017402/",
-		"edit": "cropped to 2100x3734 at 180,500 of 4000x6000 so that the face is out of the picture, scaled down to 1688x3000; greyscale, wall made white"
-	},
-	{
 		"art": "tower",
 		"author": "Genadi Yakovlev",
 		"license": "Pexels License (free commercial use, editing allowed, no attribution required)",
 		"source_url": "https://www.pexels.com/photo/close-up-of-retro-iron-bell-hanging-on-wood-bar-15835089/",
 		"edit": "cropped to 3013x3456 at 1500,0 of 4513x3456, scaled down to 2614x3000; background removed; rope removed"
+	},
+	{
+		"art": "speaker",
+		"author": "Atlantic Ambience",
+		"license": "Pexels License (free commercial use, editing allowed, no attribution required)",
+		"source_url": "https://www.pexels.com/photo/close-up-of-a-speaker-12955830/",
+		"edit": "scaled down to 2000x3000 of 4000x6000; cone cut out, stretched to a circle, blue cast removed"
+	},
+	{
+		"art": "gramophone",
+		"author": "Alessandro Antonio Serra",
+		"license": "Pexels License (free commercial use, editing allowed, no attribution required)",
+		"source_url": "https://www.pexels.com/photo/vintage-gramophone-with-golden-brass-horn-32492064/",
+		"edit": "cropped to 4000x4600 at 0,0 of 4000x6000 so that the maker's label is out of the picture, scaled down to 2609x3000; horn cut out"
 	}
 ]

@@ -105,10 +105,8 @@ export type SoundItem = {
 	question: string;
 	answer: string;
 	explanation: string;
-	/** Drawing of the answer (SoundArt.tsx). */
+	/** Names the photo of the answer (public/looks). */
 	art: string;
-	/** A question category; only its colour is used. */
-	tint: string;
 	/** `levels`: loudness per frame, `bars`: the whole clip as wave bars, both 0 to 1. */
 	clip: VoiceClip & {
 		levels: number[];
@@ -126,11 +124,15 @@ export type SoundItem = {
 	/** Author and licence of a sound that asks for it. */
 	credit: string | null;
 };
+export type SoundSource = 'speaker' | 'gramophone';
 /** "Guess the sound" reel (cli/sound.ts): one sound, or a round of three. */
 export type SoundProps = {
 	language: Language;
-	/** Opening line of a round; a single sound opens with its question. */
+	/** Opening line of a round; a single sound opens with the series name. */
 	hook?: string;
 	items: SoundItem[];
-	look?: 'box' | 'photo';
+	/** What the sound comes out of until the answer. */
+	source?: SoundSource;
+	/** The opening line, read aloud. */
+	introVoice?: VoiceClip | null;
 };

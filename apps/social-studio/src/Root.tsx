@@ -104,7 +104,6 @@ const SOUND_SAMPLE: SoundProps = {
 			answer: 'Penguin',
 			explanation: 'The African penguin brays like a donkey.',
 			art: 'penguin',
-			tint: 'geography-world',
 			// Copied there by `npm run sound -- penguin`.
 			clip: {src: 'audio/clip-01.mp3', ms: 1620, levels: [], bars: Array(36).fill(0.5), hook: {fromMs: 0, ms: 1620}, plays: 2},
 			questionVoice: null,

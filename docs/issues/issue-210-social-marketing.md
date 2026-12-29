@@ -1,7 +1,7 @@
 # Issue #210 — Marketing: sociálne siete s AI obsahom (Instagram, YouTube Shorts; TikTok later)
 
 **Triage:** enhancement · in-progress
-**Status:** 2026-12-29: founder schválil zvuky a otázky várky „Uhádni zvuk“ (12 videí, 31. 12. až 10. 1.), vzhľad nie: prerobené na skákajúcu krabicu s výzvou „Zapni zvuk“, nová verzia čaká na schválenie foundera. A/B test 3D opičky (PR #1309) čaká na výber prostredia.
+**Status:** 2026-12-29: founder vybral pre „Uhádni zvuk“ (12 videí, 31. 12. až 10. 1.) červený vzhľad s fotkou, ide do A/B testu proti krabici. Otázky sú prepísané na priame. Várka čaká na nový hlas a na schválenie foundera. A/B test 3D opičky (PR #1309) čaká na výber prostredia.
 
 **Created:** 2026-10-19 · **Founder:** Michal · **Source:** [research](../research/social-marketing-2026-10-19.md) (tools, channels, market size) + launch playbook PR #148 (organic App Store launch marketing: ASO, Apple featuring, Reddit, nano-influencers)
 
@@ -84,6 +84,8 @@ Numbers it is measured against (read 2026-12-28):
 - **TikTok since 5 December is a distribution problem, not a content one:** the last 12 videos of each account have 256 views together, 253 of them on one. The cause is unknown; only the app shows it (video analytics, account status), so the founder has to look.
 - **TikTok, checked 2026-12-29 on all 56 posts:** a video either passes (17 with 50 to 1,071 views) or gets at most 3; nothing in between. The first posts of both accounts (to 2 and 8 November) failed the same way. 54 of 56 are public and Buffer reports no error; posting method, length, time, hashtags and the AI label do not differ between the two groups. So TikTok does not put them into recommendations and the reason is not visible in our data. Next: upload one video by hand from the phone on one account and send a similar one through Buffer on the other, then swap. Views and watch time can be read through Buffer, nobody has to open the app for them.
 - **Look of the sound reels (founder, 2026-12-29):** sounds and questions good, look not: it was not clear that you listen and guess. Now the series name, "Sound on" and a box jumping with the sound fill the first second; "Listen", then "Your guess?" with a 3, 2, 1 countdown; the answer jumps out. A speaker version was dropped after the critic's review.
+- **Photo look and A/B test (founder, 2026-12-29):** none of the first five styles was polished enough; from two reworked ones he picked flat red with a real photo and one large text (rule 36 in [visual-style.md](../design/visual-style.md)). Nothing on screen may show the answer early, so a listening ear stays until the reveal. Each sound goes out the same day on both accounts, one in the box look and one in the photo look, swapped every time (`look` in `sounds/plan-2026-W53.json`). Compared on Instagram views and watch time three days after each post, TikTok left out; with six videos per look only a large difference counts.
+- **Plain questions (founder, 2026-12-29):** the question just asks what the sound is, without comparisons, jokes or an opening line ("Ktoré zviera počuješ?").
 - **Independent critic (founder, 2026-12-29):** the `social-critic` agent reviews every batch before the founder does.
 - **Decision rule after 10 January:** keep the format if its median on Instagram is above the account's usual ~115 for rounds; otherwise stop.
 

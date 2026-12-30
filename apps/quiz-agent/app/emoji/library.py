@@ -31,9 +31,10 @@ def manifest() -> dict[str, dict[str, Any]]:
 
 def picture_name(media_url: Optional[str]) -> Optional[str]:
     """The picture a question's ``media_url`` points at; None = not one of ours."""
-    if not media_url or not media_url.startswith(URL_PREFIX):
+    path = (media_url or "").removeprefix(SITE)
+    if not path.startswith(URL_PREFIX):
         return None
-    name = media_url.removeprefix(URL_PREFIX)
+    name = path.removeprefix(URL_PREFIX)
     return name if name in manifest() else None
 
 
@@ -46,7 +47,8 @@ def picture_bytes(name: str) -> Optional[bytes]:
 
 def public_url(media_url: Optional[str]) -> Optional[str]:
     """The full address of one of our pictures; anything else unchanged."""
-    return SITE + media_url if picture_name(media_url) else media_url
+    name = picture_name(media_url)
+    return f"{SITE}{URL_PREFIX}{name}" if name else media_url
 
 
 def spoken_pictures(media_url: Optional[str]) -> str:

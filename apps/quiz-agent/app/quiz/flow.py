@@ -575,6 +575,7 @@ class QuizFlowService:
                     translated_q_dict["question"],
                     translated_q_dict.get("possible_answers"),
                     session,
+                    translated_q_dict.get("media_url"),
                 ),
                 session.language,
             )

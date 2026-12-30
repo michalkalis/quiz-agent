@@ -20,7 +20,6 @@ from ...auth.identity import AuthSubject
 from ...session.manager import SessionBusy, SessionConflict, SessionManager
 from ...retrieval.question_retriever import QuestionRetriever
 from ...tts.number_normalization import normalize_numbers_for_tts
-from ...emoji.library import spoken_pictures
 from ...sounds.library import speech_with_clip
 from ...tts.spoken_text import spoken_question_text
 from ...config import get_settings
@@ -184,14 +183,16 @@ async def question_audio_response(
 
         # MCQ options are part of the spoken audio (founder 2026-08-03) but
         # never of the cached display text.
-        speech_text = spoken_question_text(question_text, possible_answers, session)
-
-        # #269: the voice names an emoji puzzle's pictures first, so it can be
-        # played without looking. The text on screen stays just the question.
-        if session.include_emoji:
+        # #269: an emoji puzzle is known by its picture, so the row is needed.
+        asked = None
+        if session.include_emoji or session.include_sounds:
             asked = await question_retriever.get(session.current_question_id)
-            if asked and (pictures := spoken_pictures(asked.media_url)):
-                speech_text = f"{pictures} {speech_text}"
+        speech_text = spoken_question_text(
+            question_text,
+            possible_answers,
+            session,
+            asked.media_url if asked else None,
+        )
 
         # Founder bug 2026-07-12: tts-1 reads embedded digits with English
         # pronunciation in Slovak text — spell them out for the TTS input only
@@ -202,10 +203,8 @@ async def question_audio_response(
             question_text=tts_text, language=session.language
         )
 
-        if session.include_sounds:
-            asked = await question_retriever.get(session.current_question_id)
-            if asked and asked.type == "audio":
-                audio_data = await speech_with_clip(audio_data, asked.media_url)
+        if session.include_sounds and asked and asked.type == "audio":
+            audio_data = await speech_with_clip(audio_data, asked.media_url)
 
         return Response(
             content=audio_data,

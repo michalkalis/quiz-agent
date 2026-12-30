@@ -18,6 +18,7 @@ import pytest
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
 from PIL import Image
+from quiz_shared.database.pgvector_client import _build_where
 from quiz_shared.models.question import Question
 from quiz_shared.models.session import QuizSession
 
@@ -122,6 +123,25 @@ async def test_the_draw_keeps_the_language_and_the_review_gate(language):
     assert drawn["language"] == language and "$or" not in drawn
     assert drawn["review_status"] == "approved" and drawn["pack_id"] is None
     assert (drawn["type"], drawn["image_subtype"]) == ("image", "emoji")
+
+
+@pytest.mark.asyncio
+async def test_a_player_with_pictures_on_gets_puzzles_only_from_their_own_draw():
+    """A puzzle is stored as an image. Without its own exclusion the ordinary
+    draw would serve it past the switch, the cap and the chosen categories,
+    and the voice would not name the pictures."""
+    session = _session(include_images=True)
+    store = Store([_question("emo1")])
+    retriever = QuestionRetriever(question_store=store, rng=random.Random(1))
+    ordinary = retriever._build_metadata_filters("easy", session)
+    assert "image" in ordinary["type"]["$in"]
+    (kept,) = _build_where({"image_subtype": ordinary["image_subtype"]})
+    sql = str(kept.compile(compile_kwargs={"literal_binds": True}))
+    assert "NOT LIKE 'emoji'" in sql and "IS NULL" in sql  # maps still pass
+
+    session.asked_question_ids = [f"txt{i}" for i in range(9)]
+    assert (await retriever._emoji_question(session, [])).id == "emo1"
+    assert store.filters[0]["image_subtype"] == "emoji"
 
 
 @pytest.mark.asyncio

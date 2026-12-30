@@ -886,6 +886,12 @@ class QuestionRetriever:
         else:
             filters.update(english_rows)
 
+        # #269: an emoji puzzle is stored as an image, but only its own draw
+        # (`_emoji_question`, which overrides this key) may serve it: that is
+        # where the switch, the one in ten and the "mixed quiz only" live.
+        if session.include_images:
+            filters["image_subtype"] = {"$not_prefix_or_null": EMOJI_SUBTYPE}
+
         # #206: a player who switched local questions off gets only universal
         # rows. Unlabelled rows are NULL too, so a classifier miss never hides
         # a question from anyone.

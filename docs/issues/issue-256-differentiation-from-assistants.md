@@ -1,7 +1,7 @@
 # #256 — Odlíšenie od AI asistentov: hra spolu, viditeľné overenie, pamäť otázok
 
 **Triage:** enhancement · ready-for-human
-**Status:** 2026-12-25: v bete zapnutý. Zahraj pár kôl hlasom aj bez hlasu, skús hru spolu na dvoch telefónoch a povedz, či ho zapnúť všetkým. Predošlé označenie: enhancement · ready-for-agent
+**Status:** 2026-12-30: limit len na hlas je zapnutý aj pre App Store (verzia 1.4 a novšia, 100 hlasových odpovedí zadarmo). Ostáva skúška hry spolu na dvoch telefónoch. Predošlé označenie: enhancement · ready-for-agent
 **Founder:** 2026-12-03 (session quiz-agent-eb, dve stránky /decide)
 **Súvisí:** [#212 — Hra spolu](issue-212-multiplayer-same-room.md) · [#217 — Verejné vydanie v App Store](issue-217-app-store-launch.md) · [#229 — audit vyhľadávania a duplicít](issue-229-vector-search-dedup-audit.md) · [#238 — kontroly kvality otázok](issue-238-question-qa-gates.md) · [#182 — hranie balíka po dávkach](issue-182-incremental-pack-play.md) · rešerš [ai-assistants-quiz-competition-2026-11-07](../research/ai-assistants-quiz-competition-2026-11-07.md)
 
@@ -134,7 +134,7 @@ Founder 12-03: riadok „Vlastná téma pre túto partiu“ ako prvý v Mojich b
 | 256.5a Dočasné čísla pre vydanú verziu | zrušené: founder 12-04 „na produkcii vo verzii v App Store nič nemeniť“ |
 | 256.5b, 256.5c Server: limit len na hlas, hra spolu, denná odmena ako hlas | hotovo, nasadené, vypnuté (PR #1103, #1106, #1107, #1113) |
 | 256.5d Appka: texty a obrazovky | hotovo (PR #1114 karta na Profile, #1131 menšia karta „87/100“, #1135 oznam v hre „Viac hlasu“ + upozornenie pre Plus, #1137 ponuka, „Hlasový balík 100“, denná výzva, hra spolu, sk „ťuknúť“). Rozhodnutia foundera 12-04: počítadlo len na Profile, na Domove nič |
-| 256.5e Zapnutie | po vydaní novej verzie: `voice_only_limit` + `voice_only_min_build` (spúšťa founder alebo s jeho povolením); pri vydaní nahrať do App Store názov „Hlasový balík 100“ (texty sú v `store_copy.json`) |
+| 256.5e Zapnutie | hotovo 2026-12-30 (founder: „Zapni ho hneď“): prepínač bez hornej hranice buildu; web a podmienky opravené, popis v App Store ide s ďalšou verziou. `room_partial_pack_min_build` ostáva vypnutý |
 | 256.6a Riadok „Vlastná téma pre túto partiu“ | hotovo (PR #1109); udalosť `pack_order_opened` je na serveri povolená a nasadená |
 | 256.6b Štart hry spolu po prvej dávke | server hotový, nasadený, vypnutý (PR #1129, prepínač `room_partial_pack_min_build`, pole `awaiting_question`, pokračuje len telefón hostiteľa); appka hotová (PR #1133); zapnúť po vydaní novej verzie prepínačom `room_partial_pack_min_build` |
 

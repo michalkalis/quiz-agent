@@ -1,0 +1,48 @@
+[
+ {
+  "id": "de73fc92-7107-55c5-b05b-3b425d370460",
+  "question": "Which network were home computers connecting to when they made this sound?",
+  "media_url": "/api/v1/sounds/clip-19.mp3",
+  "correct_answer": "The internet",
+  "alternative_answers": [
+   "internet",
+   "the net",
+   "the web",
+   "world wide web"
+  ],
+  "topic": "Technology",
+  "explanation": "It is a dial-up modem. Two modems used an ordinary phone line to agree on a speed.",
+  "source_url": "https://www.windytan.com/2012/11/the-sound-of-dialup-pictured.html",
+  "type": "audio",
+  "possible_answers": null,
+  "category": "general",
+  "difficulty": "easy",
+  "language": "en",
+  "tags": [
+   "sound"
+  ]
+ },
+ {
+  "id": "ae10dd86-49db-551e-a9be-f170fb61e128",
+  "question": "What does a device that crackles like this measure?",
+  "media_url": "/api/v1/sounds/clip-20.mp3",
+  "correct_answer": "Radiation",
+  "alternative_answers": [
+   "radioactivity",
+   "ionizing radiation",
+   "nuclear radiation",
+   "radiation level"
+  ],
+  "topic": "Science",
+  "explanation": "It is a Geiger counter. It clicks when radiation knocks electrons off the gas inside its tube.",
+  "source_url": "https://www.nrc.gov/reading-rm/basic-ref/students/science-101/what-is-a-geiger-counter",
+  "type": "audio",
+  "possible_answers": null,
+  "category": "general",
+  "difficulty": "easy",
+  "language": "en",
+  "tags": [
+   "sound"
+  ]
+ }
+]

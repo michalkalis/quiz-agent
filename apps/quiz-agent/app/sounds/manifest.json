@@ -142,5 +142,21 @@
     "license_url": null,
     "changes": null,
     "verified_on": "2026-12-29"
+  },
+  "clip-19.mp3": {
+    "author": "ezwa",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Dial_up_connection.ogg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "changes": "shortened, volume adjusted",
+    "verified_on": "2026-12-30"
+  },
+  "clip-20.mp3": {
+    "author": "uyt384",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Geiger_counter_sound_KCl.oga",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "changes": "shortened, volume adjusted",
+    "verified_on": "2026-12-30"
   }
 }

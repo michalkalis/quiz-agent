@@ -64,6 +64,7 @@ BOOL_KEYS = (
     "voice_only_limit",
     "stt_shadow_enabled",
     "sound_questions_enabled",
+    "emoji_questions_enabled",
 )
 # #205: lowest app build number that sees the daily challenge before it is on
 # for everyone (see ``daily_challenge.gate``); null = no beta preview.
@@ -212,6 +213,8 @@ def env_values(settings: Settings) -> dict[str, Any]:
         "stt_shadow_enabled": False,
         # #267: sound questions for builds that ask for them.
         "sound_questions_enabled": False,
+        # #269: emoji puzzles in the mixed quiz.
+        "emoji_questions_enabled": False,
         "room_partial_pack_min_build": None,
         # #257: lowest build that plays a kids topic together; older builds
         # cannot show an unranked game. 97 = first build after the newest one
@@ -245,6 +248,7 @@ def effective(settings: Settings, overrides: dict[str, str | None]) -> dict[str,
             "voice_only_limit",
             "stt_shadow_enabled",
             "sound_questions_enabled",
+            "emoji_questions_enabled",
         ):
             out[key] = raw == "true"
         elif key in LIST_KEYS:

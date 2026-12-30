@@ -1,6 +1,6 @@
 # Skúška: verné vygenerované zvuky
 
-Krok 267.5 v [#267 — zvukové otázky](../../../issues/issue-267-sound-questions.md). Stav 2026-12-30: pripravené, zvuky ešte nevznikli (čaká sa na súhlas s kreditmi).
+Krok 267.5 v [#267 — zvukové otázky](../../../issues/issue-267-sound-questions.md). Stav 2026-12-30: 18 zvukov vygenerovaných (model `eleven_text_to_sound_v3`, 1 440 kreditov, 80 za zvuk), founder ohodnotil, podmienka úspechu splnená. Zo skutočných nahrávok schválil modem a Geigerov prístroj, písací stroj zamietol („nesedí mi zvuk“).
 
 **Otázka skúšky:** znie vygenerovaný zvuk skutočnej veci tak verne, že sa z neho dá odpoveď spoznať? Syntetická siréna v prvej skúške v tomto zlyhala.
 
@@ -32,6 +32,33 @@ Podklady: [zvonček](https://patents.google.com/patent/US1873766), [praskanie](h
 - Generovanie zvuku od OpenAI, z ktorého nápad vyšiel, je podľa dostupných zdrojov len v ChatGPT a Codexe, nie cez API.
 - Z troch pokusov sa vyberie jeden a founder ho vypočuje bez odpovede: spoznal, neistý, nespoznal, a či ho otázka baví.
 - Úspech: aspoň 4 zo 6 spozná a aspoň 3 ho bavia. Inak ostávame pri voľných nahrávkach a vlastných melódiách.
+
+## Výber a automatická kontrola
+
+Na vypočutie išli modem 1, písací stroj 2, Geiger 1, pukance 2, stolný tenis 2, štrkáč 2, vybrané podľa priebehu zvuku (počet a rytmus úderov, prítomnosť zvončeka). Pomocný popis zvukov cez rozpoznávanie reči ElevenLabs spoznal len modem (vytáčanie telefónu) a písací stroj; pri ostatných písal niečo iné (Geiger ako klepanie, pukance ako skákajúcu loptu, tenis ako tlieskanie, štrkáča ako prskanie). Nie je to spoľahlivý sudca, rozhoduje vypočutie.
+
+Zvuky nie sú v repozitári, lebo je verejný a licencia zakazuje samostatné súbory; sú na Macu v `~/.cache/quiz-agent/sound-fidelity-2026-12-30`.
+
+## Hodnotenie foundera (2026-12-30)
+
+Spoznal všetkých 6, bavili ho 4.
+
+| Zvuk | Hodnotenie | Ďalej |
+|---|---|---|
+| Modem | baví | skutočná nahrávka |
+| Písací stroj | spoznal, zvonček neznie presne | skutočná nahrávka |
+| Geigerov prístroj | baví, „nie úplne presne, ale ok“ | skutočná nahrávka |
+| Pukance | baví | generovaný zvuk, čaká na licenciu; voľnú nahrávku som na Wikimedia nenašiel |
+| Stolný tenis | baví, ale „dosť jednoduché, detské“ | nezaradiť do bežnej hry |
+| Štrkáč | nuda, „detské“ | vyradiť |
+
+**Záver:** generovaný zvuk stačí na všeobecne známy dej (pukance), pri konkrétnom prístroji človek počuje nepresnosť. Prednosť má skutočná voľná nahrávka, ktorá navyše nemá problém s licenciou. Otázky typu „ktorý šport“ a „ktoré zviera“ sú pre dospelých priľahké.
+
+Skutočné nahrávky:
+
+- Modem: [Dial up connection](https://commons.wikimedia.org/wiki/File:Dial_up_connection.ogg), ezwa (PDSounds), voľné dielo, výrez 9,4 až 20,8 s.
+- Písací stroj Erika 5: [WWS Typewriter](https://commons.wikimedia.org/wiki/File:WWS_Typewriter.ogg), Work With Sounds / Konrad Gutkowski, CC BY 4.0, výrez 12,4 až 22,2 s. Opis nahrávky potvrdzuje, že zvonček oznamuje koniec riadka.
+- Geigerov prístroj: [Geiger counter sound KCl](https://commons.wikimedia.org/wiki/File:Geiger_counter_sound_KCl.oga), uyt384, CC BY 3.0, výrez 1,0 až 9,9 s.
 
 ## Pred zaradením do hry
 

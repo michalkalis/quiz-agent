@@ -7,6 +7,7 @@
 - Čaká na foundera: schválenie prerobených príspevkov na siete.
 - Udalosť „Hra spolu na sviatky“ sa nerobí (founder 2026-12-21: „ani jedno neni dobre, radsej nedavat asi“); PR #1286 (udalosť do obchodu, návrh) zatvorený, Applu nič neodišlo.
 - **1.5 (build 101) je podaná na kontrolu Applu 2026-12-21** (founder: „Hneď do App Store, bez mojej skúšky“), vydá sa sama po schválení. Obsah: nová inštalácia začína s hlasom a hrou na čas. „Čo je nové“ a poznámky pre kontrolórov sú na 1.5 (hlas zapnutý po inštalácii, „S deťmi“ ako rodinné nastavenie).
+- **2026-12-30: limit len na hlas platí aj pre App Store** (founder: „Zapni ho hneď“). `voice_only_max_build` zrušený, ostatné prepínače bez zmeny; platí od buildu 97. Popis v App Store je pripravený v `fastlane/metadata`, Apple ho prijme až s ďalšou verziou. Riadok nižšie je predošlý stav.
 - **Limit len na hlas je od 2026-12-21 zapnutý iba pre betu** (buildy 97 až 99, 100 hlasových odpovedí zadarmo; prepínače `voice_only_limit`, `voice_only_min_build` 97, `voice_only_max_build` 99, `voice_only_free_voice_answers` 100). Buildy z App Store (100, 101) ostávajú na starých pravidlách. `room_partial_pack_min_build` ostal vypnutý (týkal by sa aj App Store). Nový beta build bude mať číslo nad 99: vtedy posunúť okno.
 - Príspevky na siete prerobené 12-21 (o čom Trubbo je, nie čo sa zmenilo), čakajú na schválenie foundera (PR #1281 — príspevky a video k vydaniu 1.4).
 - Sedem dní po vydaní sledovať pády, recenzie a nákupy; minimálnu verziu nezvyšovať.

@@ -26,9 +26,9 @@
       "deep_link": null,
       "screenshots": ["09-daily.png", "10-dailyresult.png", "02-listening.jpg", "01-result.jpg", "03-home.jpg"],
       "promotional_text": {
-        "en": "A new quiz every day, the same questions for every player in your language. Finish it for extra questions that last until midnight.",
-        "sk": "Každý deň nový kvíz, rovnaké otázky pre všetkých hráčov v tvojom jazyku. Keď ho dohráš, dostaneš otázky navyše, ktoré platia do polnoci.",
-        "cs": "Každý den nový kvíz, stejné otázky pro všechny hráče ve tvém jazyce. Když ho dohraješ, dostaneš otázky navíc, které platí do půlnoci."
+        "en": "A new quiz every day, the same questions for every player in your language. Finish it for extra voice answers that last until midnight.",
+        "sk": "Každý deň nový kvíz, rovnaké otázky pre všetkých hráčov v tvojom jazyku. Keď ho dohráš, dostaneš hlasové odpovede navyše, ktoré platia do polnoci.",
+        "cs": "Každý den nový kvíz, stejné otázky pro všechny hráče ve tvém jazyce. Když ho dohraješ, dostaneš hlasové odpovědi navíc, které platí do půlnoci."
       }
     }
   ],
@@ -50,17 +50,17 @@
       "en": {
         "name": "Daily challenge",
         "short": "A new quiz every day, for all players",
-        "long": "Same questions for everyone each day. Finish them and get extra questions until midnight."
+        "long": "Same questions for everyone each day. Finish them for extra voice answers until midnight."
       },
       "sk": {
         "name": "Denná výzva",
         "short": "Každý deň nový kvíz pre všetkých hráčov",
-        "long": "Každý deň tie isté otázky pre všetkých. Keď ich dohráš, dostaneš otázky navyše do polnoci."
+        "long": "Každý deň tie isté otázky pre všetkých. Keď ich dohráš, máš hlasové odpovede navyše do polnoci."
       },
       "cs": {
         "name": "Denní výzva",
         "short": "Každý den nový kvíz pro všechny hráče",
-        "long": "Každý den stejné otázky pro všechny. Když je dohraješ, dostaneš otázky navíc do půlnoci."
+        "long": "Každý den stejné otázky pro všechny. Když je dohraješ, máš hlasové odpovědi navíc do půlnoci."
       }
     }
   }

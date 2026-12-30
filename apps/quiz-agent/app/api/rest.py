@@ -13,6 +13,7 @@ from .routes import (
     auth,
     daily_challenge,
     dictation,
+    emoji,
     entitlements,
     extra_categories,
     family,
@@ -49,6 +50,7 @@ router.include_router(voice.router)
 router.include_router(dictation.router)
 router.include_router(tts.router)
 router.include_router(sounds.router)
+router.include_router(emoji.router)
 router.include_router(misc.router)
 router.include_router(entitlements.router)
 router.include_router(feedback.router)

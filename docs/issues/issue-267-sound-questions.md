@@ -68,4 +68,6 @@ Práva: [právny prieskum obrázkov a zvukov](../research/image-audio-questions-
 - [ ] 267.4 Beta: founder skúša v telefóne aj v aute cez Bluetooth, kde môže byť zvuk pri zapnutom mikrofóne horší. Až potom App Store.
 - [ ] 267.5 Skúška verných vygenerovaných zvukov (founder schválil 2026-12-30): 6 otázok, pri ktorých zvuk z kódu nestačí. Návrh, zadania a podmienky: [`sound-fidelity-2026-12-30`](../testing/runs/sound-fidelity-2026-12-30/README.md). Len na vypočutie, do hry nejde nič. Pred hrou treba vyriešiť licenciu: podmienky ElevenLabs zakazujú sprístupniť vygenerovaný zvuk ako samostatný súbor, čo naše tlačidlo „Prehraj zvuk“ robí.
 
-**Peniaze:** zatiaľ nič. Hlas otázky ide cez dnešné čítanie, platené zdroje zvukov nie sú potrebné.
+**Strop:** 100 000 kreditov ElevenLabs na generované zvuky k zvukovým otázkam (skúška 267.5 aj ďalšie zvuky). Founder 2026-12-30 schválil použitie kreditov a vyšší limit, lebo ich kryje grant; sumu určil agent. Z grantu ostáva asi 32,6 milióna kreditov do 2027-11-12.
+
+**Peniaze:** nič nad rámec stropu. Hlas otázky ide cez dnešné čítanie, platené zdroje zvukov nie sú potrebné.

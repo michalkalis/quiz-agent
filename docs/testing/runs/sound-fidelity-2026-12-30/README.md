@@ -1,6 +1,6 @@
 # Skúška: verné vygenerované zvuky
 
-Krok 267.5 v [#267 — zvukové otázky](../../../issues/issue-267-sound-questions.md). Stav 2026-12-30: pripravené, zvuky ešte nevznikli (čaká sa na súhlas s kreditmi).
+Krok 267.5 v [#267 — zvukové otázky](../../../issues/issue-267-sound-questions.md). Stav 2026-12-30: kredity schválené (strop v pláne #267), zvuky ešte nevznikli: kľúč ElevenLabs nemá povolenie na Sound Effects.
 
 **Otázka skúšky:** znie vygenerovaný zvuk skutočnej veci tak verne, že sa z neho dá odpoveď spoznať? Syntetická siréna v prvej skúške v tomto zlyhala.
 

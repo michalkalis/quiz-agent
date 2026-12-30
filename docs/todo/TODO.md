@@ -9,6 +9,7 @@
 ## Robí sa a je na rade
 
 - [~] **#266 — Práca cez Projects**: fázy 1 a 2 hotové (pravidlá uvoľnené, prísna brána len pre App Store, repozitár upratený, princípy produktu, dizajnu a bezpečnosti schválené a v repozitári, overovacie zručnosti a príprava cloudu). Ostáva založiť projekt „Trubbo“, vyskúšať ho na malej a veľkej úlohe a zaviesť údržbové rutiny. [plán](../issues/issue-266-projects-workflow.md)
+- [~] **#269 — Emoji hádanky**: server a prvých 21 slovenských hádaniek je hotových, nová verzia appky netreba. Ostáva nasadiť, zapnúť pre betu a vyskúšať na telefóne. [plán](../issues/issue-269-emoji-puzzles.md)
 - [~] **#268 — Hĺbková analytika**: prehľad cesty hráča od prvého otvorenia po nákup je hotový. Ostáva rozhodnúť, čo zmeniť v prvom kvíze nového hráča, a pravidelné obnovovanie. [plán](../issues/issue-268-deep-analytics.md)
 - [~] **#267 — Zvukové otázky**: server je v produkcii a zapnutý, tlačidlo v appke zlúčené. V produkcii je len pre betu 18 otázok (z toho 3 pesničkové), aj po slovensky a česky. Zoznam autorov zvukov je v nastaveniach appky. Ostáva nasadiť jeho serverovú časť, asi 5 ďalších zvukov a skúška v bete. [plán](../issues/issue-267-sound-questions.md)
 - [~] **#263 — Pripomienky z bety 2026-12-14**: všetko z decembra je v App Store. Ostáva zlúčiť nahrávanie počas čítania (PR #1261), vyhodnotiť z neho povely počas čítania a povely potichu. [plán](../issues/issue-263-beta-feedback-2026-12-14.md)

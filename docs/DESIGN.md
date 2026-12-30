@@ -28,7 +28,7 @@ The code is the source of truth for colours, type and components. The catalog mi
 - **Native over custom.** System bars, sheets, gestures and the back swipe stay standard. Why: they are familiar, accessible and survive the next iOS.
 - **Show the real thing.** Real screens, real questions, the real voice. Never a mock of something the app cannot do.
 - **Flat colour, outlines, few effects.** Colour belongs to content and categories, the main action is ink, status colours keep one meaning each.
-- **One family of pictures.** Our own rounded two colour illustrations. No emoji, stock pictures or generic system icons where a picture should tell a story.
+- **One family of pictures.** Our own rounded two colour illustrations. No emoji, stock pictures or generic system icons where a picture should tell a story. The one exception is an emoji puzzle, where the emoji are the question itself (founder, 2026-12-30, #269 — emoji puzzles).
 - **An option deserves a picture that explains it.** Text comes second and stays at a few words.
 - **Big text stays on one line** and shrinks before it wraps. Buttons never end in "…".
 - **Avoid the generated look:** gradients everywhere, glowing cards, three identical boxes in a row. A guide to taste, not a ban list.

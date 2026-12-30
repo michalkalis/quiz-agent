@@ -26,6 +26,7 @@ from quiz_shared.database.pgvector_client import (
 from quiz_shared.utils.embeddings import generate_embedding_async, calculate_similarity
 
 from ..config import get_settings
+from ..emoji.library import SUBTYPE as EMOJI_SUBTYPE, picture_name
 from ..sounds.library import clip_name
 
 T = TypeVar("T")
@@ -36,6 +37,8 @@ MIXED_DIFFICULTY_WEIGHTS = {"easy": 0.50, "medium": 0.35, "hard": 0.15}
 
 # #267: at most one sound question in every ten.
 SOUND_BLOCK = 10
+# #269: and at most one emoji puzzle.
+EMOJI_BLOCK = 10
 
 # #268.5: how many easy questions open a player's very first quiz.
 FIRST_QUIZ_OPENING = 2
@@ -414,6 +417,8 @@ class QuestionRetriever:
             return opening
         if sound := await self._sound_question(session, all_excluded_ids):
             return sound
+        if puzzle := await self._emoji_question(session, all_excluded_ids):
+            return puzzle
 
         logger.debug(
             "Excluding %d questions total (session: %d, client: %d)",
@@ -529,6 +534,47 @@ class QuestionRetriever:
         )
         return next(
             (q for q in rows if clip_name(q.media_url) and not q.is_expired()), None
+        )
+
+    async def _emoji_question(
+        self, session: QuizSession, excluded_ids: List[str]
+    ) -> Optional[Question]:
+        """An emoji puzzle for this place in the mixed quiz, or None (#269).
+
+        Drawn on its own for the same reasons as a sound: one at a random
+        place in each block of ten, never its first. Puzzles are written in
+        one language and never translated, so only the session's own language
+        fits (the wordplay of "komár, somár" exists in Slovak alone).
+        """
+        if not session.include_emoji or (
+            session.pack_id or session.age_band or session.preferred_categories
+        ):
+            return None
+        place = len(session.asked_question_ids) % EMOJI_BLOCK
+        if place == 0 or self._rng.random() >= 1 / (EMOJI_BLOCK - place):
+            return None
+        if any(
+            q.image_subtype == EMOJI_SUBTYPE
+            for q in await self._get_recent_questions(session, place)
+        ):
+            return None
+        filters = self._build_metadata_filters(
+            session.current_difficulty, session, exclude_pulled=True
+        )
+        filters.pop("$or", None)
+        filters.pop("language_dependent", None)
+        filters |= {
+            "language": session.language,
+            "type": "image",
+            "image_subtype": EMOJI_SUBTYPE,
+        }
+        if session.current_difficulty == "random":
+            del filters["difficulty"]
+        rows = await self._store.sample(
+            filters=filters, n_results=5, excluded_ids=excluded_ids
+        )
+        return next(
+            (q for q in rows if picture_name(q.media_url) and not q.is_expired()), None
         )
 
     def _build_semantic_query(self, session: QuizSession) -> str:

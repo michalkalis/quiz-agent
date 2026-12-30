@@ -289,7 +289,7 @@ def render_legal(template: str, page: str, lang: str, strings: dict) -> str:
     generated = {
         "gen.lang": lang,
         "gen.page": page,
-        "gen.title": TAG.sub("", title.group(1)),
+        "gen.title": TAG.sub("", title.group(1)) + " · Trubbo",
         "gen.home": LANGS[lang],
         "gen.canonical": SITE + LANGS[lang] + page,
         "gen.alternates": alternates(page),

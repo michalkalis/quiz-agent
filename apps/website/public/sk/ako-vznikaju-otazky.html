@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ako vznikajú otázky v Trubbo</title>
+<title>Ako vznikajú otázky v Trubbe</title>
 <meta name="description" content="Otázky pre Trubbo pomáha písať AI. Každá má zdroj a prejde kontrolami, kým sa dostane do appky.">
 <link rel="canonical" href="https://trubbo.app/sk/ako-vznikaju-otazky">
 <link rel="alternate" hreflang="en" href="https://trubbo.app/how-questions-are-made">
@@ -17,7 +17,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0F1014">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Trubbo">
-<meta property="og:title" content="Ako vznikajú otázky v Trubbo">
+<meta property="og:title" content="Ako vznikajú otázky v Trubbe">
 <meta property="og:description" content="Otázky pre Trubbo pomáha písať AI. Každá má zdroj a prejde kontrolami, kým sa dostane do appky.">
 <meta property="og:url" content="https://trubbo.app/sk/ako-vznikaju-otazky">
 <meta property="og:image" content="https://trubbo.app/og.png">
@@ -67,7 +67,7 @@ header.top{display:flex;align-items:center;gap:12px;padding:20px 0}
 /* one readable column; the real question and the drawings break out of it */
 article{max-width:720px;padding:16px 0 0}
 article h1{font-size:clamp(38px,6vw,60px);line-height:1.02;text-wrap:balance}
-.lead{margin-top:18px;font-size:21px;color:var(--ink2)}
+.lead{text-wrap:pretty;margin-top:18px;font-size:20px;color:var(--ink2)}
 article h2{margin-top:56px;font-size:clamp(28px,4vw,36px);line-height:1.1}
 article h2+p{margin-top:12px}
 article p+p{margin-top:12px}
@@ -75,7 +75,7 @@ article p+p{margin-top:12px}
 .steps li{counter-increment:m;display:grid;grid-template-columns:44px 1fr;column-gap:12px;padding:18px 0;border-top:1px solid var(--line)}
 .steps li::before{content:counter(m);grid-row:span 2;font-family:var(--display);font-size:30px;line-height:1.1;color:var(--ink2)}
 .steps h3{font-size:20px;line-height:1.3}
-.steps p{margin-top:4px;color:var(--ink2);font-size:17px}
+.steps p{margin-top:4px;color:var(--ink2);font-size:16px}
 @media (max-width:719px){.steps li{grid-template-columns:32px 1fr;column-gap:10px}.steps li::before{font-size:26px}}
 .specimen{margin:28px 0 0;border-radius:28px;padding:26px 24px 24px;background:var(--yellow);color:#111214}
 @media (min-width:720px){.specimen{padding:32px 32px 28px}}
@@ -89,11 +89,11 @@ article p+p{margin-top:12px}
 
 .cta{margin:56px 0 0;max-width:720px;border-radius:28px;background:var(--blue);color:#fff;padding:28px 24px;display:grid;gap:20px}
 .cta h2{font-size:clamp(26px,4vw,34px);line-height:1.1}
-.cta p{margin-top:8px;color:rgba(255,255,255,.88);font-size:17px}
+.cta p{margin-top:8px;color:rgba(255,255,255,.88);font-size:16px}
 .store{display:inline-flex;line-height:0;border-radius:10px;justify-self:start}
 .store img{display:block;height:52px;width:auto}
 
-footer{padding:48px 0 48px;color:var(--ink2);font-size:14px}
+footer{padding:48px 0 48px;color:var(--ink2);font-size:15px}
 footer .row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:24px}
 footer nav{display:flex;flex-wrap:wrap;gap:16px}
 footer a{color:var(--ink2)}
@@ -110,16 +110,15 @@ footer address{font-style:normal;margin-top:12px}
   </header>
   <main>
     <article>
-      <h1 class="disp">Ako vznikajú otázky v Trubbo</h1>
+      <h1 class="disp">Ako vznikajú otázky v Trubbe</h1>
       <p class="lead">Otázky nám pomáha písať AI. Tu je, čím každá prejde, kým ju v appke počuješ.</p>
 
       <h2 class="disp">Cesta jednej otázky</h2>
-      <p>Každá otázka v Trubbo má odpoveď, krátke vysvetlenie a odkaz na zdroj. Takto vzniká:</p>
       <ol class="steps">
         <li><h3>AI navrhne otázku.</h3><p>Návrhy píše jazykový model Claude podľa našich pravidiel, napríklad bez neznámych mien a s krátkym vysvetlením ku každej odpovedi. Nové slovenské a české otázky píše priamo po slovensky a česky.</p></li>
         <li><h3>Odpoveď sa overí podľa zdroja.</h3><p>Odpoveď sa skontroluje na webe a k otázke sa uloží odkaz na zdroj. Zdroj vidíš aj ty v prehľade otázok na konci kvízu.</p></li>
         <li><h3>Slabé otázky vypadnú.</h3><p>Ďalšie AI modely otázku ohodnotia. Tie s nízkym hodnotením zahodíme alebo prepíšeme.</p></li>
-        <li><h3>Do App Store idú len overené.</h3><p>Vo verzii z App Store sú len otázky, ktoré prešli všetkými kontrolami.</p></li>
+        <li><h3>Do App Store idú len overené.</h3></li>
       </ol>
 
       <figure class="specimen">
@@ -148,7 +147,6 @@ footer address{font-style:normal;margin-top:12px}
 <footer>
   <div class="wrap">
     <div class="row">
-      <span>© missinghue s.r.o.</span>
       <nav aria-label="Právne informácie">
         <a href="/sk/denny-kviz/">Denný kvíz</a>
         <a href="/sk/otazky/">Kvízové otázky</a>
@@ -160,7 +158,7 @@ footer address{font-style:normal;margin-top:12px}
       </nav>
     </div>
     <nav class="social" aria-label="Trubbo na sociálnych sieťach"><a href="https://www.instagram.com/trubboapp.sk/" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@trubboapp_sk" rel="me noopener">YouTube</a><a href="https://www.facebook.com/1447421928452448" rel="me noopener">Facebook</a></nav>
-    <address>missinghue s.r.o., Kotěrova 1588/2a, Praha 6, IČO 07288093</address>
+    <address>© missinghue s.r.o., Kotěrova 1588/2a, Praha 6, IČO 07288093</address>
   </div>
 </footer><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "329a3f70f8ae476d8e4bc5646eb80e1e"}'></script>
 </body>

@@ -81,23 +81,21 @@ def source_label(url: str) -> str:
     return host
 
 
-def cards(lang: str, texts: dict, questions: dict, skip: str = "") -> str:
+def cards(lang: str, texts: dict, skip: str = "") -> str:
     out = []
     if skip != fresh.SLUGS[lang]:  # the weekly page leads every list of topics
         out.append(
             f'<li><a class="topic fresh" href="{hub(lang)}{fresh.SLUGS[lang]}/">'
             f'<span class="t">{esc(texts["fresh.card"])}</span><span class="n">{esc(texts["fresh.badge"])}</span>'
-            f'<span class="ex">{esc(texts["fresh.card.d"])}</span></a></li>'
+            '</a></li>'
         )
     for i, t in enumerate(texts["topics"]):
         if t["slug"] == skip:
             continue
-        first = questions[t["slug"]][0]["q"]
         out.append(
             f'<li><a class="topic c-{COLORS[i % len(COLORS)]}" href="{hub(lang)}{t["slug"]}/">'
             f'<span class="t">{esc(t["about"][:1].upper() + t["about"][1:])}</span>'
-            f'<span class="n">{esc(texts["count"].format(n=len(questions[t["slug"]])))}</span>'
-            f'<span class="ex">{esc(first)}</span></a></li>'
+            '</a></li>'
         )
     return '<ul class="topics">' + "".join(out) + "</ul>"
 
@@ -133,7 +131,7 @@ def topic_main(lang: str, texts: dict, questions: dict, i: int, link: str) -> st
         f'<p class="how">{esc(texts["count"].format(n=len(items)))}. {esc(texts["how"])}</p></section>'
         + question_list(texts, items, color)
         + cta(lang, texts, link)
-        + f'<section class="more"><h2 class="disp">{esc(texts["more"])}</h2>{cards(lang, texts, questions, t["slug"])}</section>'
+        + f'<section class="more"><h2 class="disp">{esc(texts["more"])}</h2>{cards(lang, texts, t["slug"])}</section>'
     )
 
 
@@ -145,7 +143,7 @@ def fresh_main(lang: str, texts: dict, questions: dict, data: dict, link: str) -
         f'<p class="how">{esc(fresh.updated(texts, data["updated"]))}. {esc(texts["how"])}</p></section>'
         + question_list(texts, data["questions"], "rose")
         + cta(lang, texts, link)
-        + f'<section class="more"><h2 class="disp">{esc(texts["more"])}</h2>{cards(lang, texts, questions, fresh.SLUGS[lang])}</section>'
+        + f'<section class="more"><h2 class="disp">{esc(texts["more"])}</h2>{cards(lang, texts, fresh.SLUGS[lang])}</section>'
     )
 
 
@@ -153,7 +151,7 @@ def hub_main(lang: str, texts: dict, questions: dict, link: str) -> str:
     return (
         f'<section class="head"><h1 class="disp">{esc(texts["title.prefix"] + " " + texts["title.suffix"])}</h1>'
         f'<p class="lead">{esc(texts["hub.lead"])}</p></section>'
-        + cards(lang, texts, questions)
+        + cards(lang, texts)
         + cta(lang, texts, link)
     )
 
@@ -237,7 +235,7 @@ def home(src: Path, lang: str) -> tuple[str, str]:
     section = (
         f'<section class="qs"><h2 class="disp">{esc(texts["home.title"])}</h2>'
         f'<p class="lead">{esc(texts["how"])}</p><ul class="hqs">{cards}</ul>'
-        f'<a class="btn" href="{path}">{esc(texts["home.all"])}</a></section>'
+        f'<a class="btn btn-o" href="{path}">{esc(texts["home.all"])}</a></section>'
     )
     return nav, section
 

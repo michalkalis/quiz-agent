@@ -88,7 +88,7 @@ button:focus-visible{outline:3px solid var(--link);outline-offset:3px}
 .rate span{flex:1}
 .rate button{flex:none;min-width:60px;min-height:44px;padding:0 16px;border:1px solid var(--ink2);border-radius:22px;background:none;font-weight:600}
 .go{display:flex;justify-content:center;align-items:center;width:100%;min-height:56px;margin-top:14px;border:0;border-radius:28px;background:var(--btn);color:var(--btn-ink);font-weight:600;font-size:18px}
-.wait{border-radius:30px;background:var(--soft);padding:72px 24px;text-align:center;font-weight:600}
+.wait{border-radius:30px;background:var(--soft);padding:24px;min-height:350px;display:grid;align-content:center;text-align:center;font-weight:600}
 .res{border-radius:30px;background:var(--blue);color:#fff;padding:26px 22px 30px;text-align:center}
 .res img{width:92px;height:auto}
 .res h1{font:400 clamp(60px,18vw,92px)/1 var(--display);margin:6px 0}
@@ -97,12 +97,12 @@ button:focus-visible{outline:3px solid var(--link);outline-offset:3px}
 .tiles .ok{background:#3FE0AE;color:#08372A}
 .msg{font-size:15px;color:var(--ink2);margin-top:12px;text-align:center;white-space:pre-line}
 .after{margin-top:32px}
-.after h2,.about h2{font-size:27px;line-height:1.15}
+.after h2,.about h2{font-size:26px;line-height:1.15}
 .after p,.about p{margin:8px 0 16px;color:var(--ink2)}
 .after img{display:block;height:52px;width:auto}
 .about{margin-top:48px;border-top:1px solid var(--line);padding-top:28px}
 
-footer{padding:48px 0 48px;color:var(--ink2);font-size:14px}
+footer{padding:48px 0 48px;color:var(--ink2);font-size:15px}
 footer .row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:24px}
 footer nav{display:flex;flex-wrap:wrap;gap:16px}
 footer a{color:var(--ink2)}
@@ -118,7 +118,7 @@ footer address{font-style:normal;margin-top:12px}
   </header>
   <main class="game">
     <div class="bar"><span>{{page.name}}</span><span id="date"></span></div>
-    <div class="dots" id="dots" role="img" hidden></div>
+    <div class="dots" id="dots" role="img" aria-label="{{page.name}}"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="wait" id="wait" role="status"><p id="waittext"><noscript>{{page.noscript}}</noscript></p><button class="go" id="retry" hidden></button></div>
     <div id="play" hidden>
       <section class="card" id="card"><p class="cat" id="cat"></p><h1 id="q" tabindex="-1"></h1><div id="opts"></div></section>
@@ -131,7 +131,7 @@ footer address{font-style:normal;margin-top:12px}
       <section class="after" id="iphone" hidden><h2 class="disp">{{page.after.iphone}}</h2><p>{{page.after.iphone.d}}</p><a id="store" class="store" href="{{gen.store}}"><img src="/app-store-badge.svg" width="156" height="52" alt="{{page.store}}"></a></section>
       <section class="after" id="other" hidden><h2 class="disp">{{page.after.other}}</h2><p>{{page.after.other.d}}</p><a href="{{gen.hub}}">{{page.more}}</a></section>
     </div>
-    <section class="about"><h2 class="disp">{{page.about}}</h2><p>{{page.about.d}}</p></section>
+    <section class="about" id="about"><h2 class="disp">{{page.about}}</h2><p>{{page.about.d}}</p></section>
   </main>
 </div>
 
@@ -175,7 +175,8 @@ footer address{font-style:normal;margin-top:12px}
   var good = function (i) { return picks[i] === Q[i].answer; };
   var total = function () { return Q.filter(function (_, i) { return good(i); }).length; };
 
-  function show(id) { ["wait", "play", "end"].forEach(function (x) { $(x).hidden = x !== id; }); $("dots").hidden = id === "wait"; }
+  function show(id) { ["wait", "play", "end"].forEach(function (x) { $(x).hidden = x !== id; }); $("dots").hidden = id === "end"; about(); }
+  function about() { $("about").hidden = picks.length > 0; } // for newcomers only: gone once the quiz is under way
   function dots(label) {
     $("dots").replaceChildren.apply($("dots"), Q.map(function (_, i) {
       var d = document.createElement("i");
@@ -217,6 +218,7 @@ footer address{font-style:normal;margin-top:12px}
     rate(x.id);
     $("next").textContent = n < Q.length - 1 ? T.next : T.finish;
     $("reveal").hidden = false;
+    about();
     dots(fill(T.progress, { n: n + 1, total: Q.length }));
     $("next").focus({ preventScroll: true });
     $("next").scrollIntoView({ block: "nearest" });
@@ -243,7 +245,6 @@ footer address{font-style:normal;margin-top:12px}
   function end(moved) {
     var s = total(), values = { n: s, total: Q.length };
     show("end");
-    dots(fill(T.done, values));
     $("score").textContent = fill(T.result, values);
     $("line").textContent = T.score[s];
     $("tiles").replaceChildren.apply($("tiles"), Q.map(function (_, i) {

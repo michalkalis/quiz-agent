@@ -76,12 +76,13 @@ header.top{display:flex;align-items:center;gap:12px;padding:20px 0}
 .qnav+.lang{margin-left:0}
 @media (max-width:429px){header.top{gap:6px}.lang{gap:0}.lang a{min-width:34px}.qnav{padding:0 8px}}
 
-/* hero: headline left, the playable question card right (below on phones) */
-.hero{display:grid;gap:40px 56px;align-items:center;padding:24px 0 40px}
-@media (min-width:960px){.hero{grid-template-columns:1fr 1fr}}
-.fresh{display:inline-flex;align-items:center;gap:8px;margin-bottom:18px;padding:6px 14px;border-radius:18px;background:var(--soft);color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}
-.hero h1{font-size:clamp(42px,6vw,80px);line-height:.98;letter-spacing:-.02em;text-wrap:balance}
-.hero .lead{margin-top:24px;color:var(--ink2);max-width:32em}
+/* hero: headline and App Store left, the playable question card right; on phones the card sits between them, on the first screen */
+.hero{display:grid;gap:0 56px;align-items:center;padding:8px 0 40px}
+@media (min-width:960px){.hero{padding-top:24px;grid-template:1fr auto auto 1fr/1fr 1fr}.hero>div:first-child{grid-row:2}.hero>.ctas{grid-row:3}.hero>.deck{grid-area:1/2/5/3}}
+.fresh{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;border-radius:26px;border:1.5px solid var(--line);color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}
+.hero h1{font-size:clamp(38px,6vw,80px);line-height:.98;letter-spacing:-.02em;text-wrap:balance}
+.hero .lead{margin-top:16px;color:var(--ink2);max-width:32em}
+@media (max-width:959px){.hero .lead{margin-top:10px}}
 .ctas{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
 .note{font-size:15px;color:var(--ink2)}
 .store{display:inline-flex;border-radius:10px}
@@ -94,7 +95,7 @@ header.top{display:flex;align-items:center;gap:12px;padding:20px 0}
 .deck .b1{background:var(--orange);transform:rotate(-6deg) translate(-14px,6px)}
 .deck .b2{background:var(--green);transform:rotate(4.5deg) translate(14px,-4px)}
 @media (max-width:719px){.deck .b1{transform:rotate(-4deg) translate(-6px,4px)}.deck .b2{transform:rotate(3deg) translate(4px,-2px)}}
-.mascot{position:absolute;right:34px;top:0;width:110px;transform:rotate(8deg)}
+.mascot{position:absolute;right:26px;top:0;width:110px;transform:rotate(8deg)}
 .mascot svg{display:block;width:100%;height:auto}
 .front{position:relative;border-radius:30px;background:var(--blue);color:#fff;padding:28px 26px 24px;display:flex;flex-direction:column;gap:18px;box-shadow:var(--deck-sh)}
 @media (min-width:720px){.front{padding:34px 34px 28px}}
@@ -132,13 +133,9 @@ header.top{display:flex;align-items:center;gap:12px;padding:20px 0}
 .steps h3{font-family:var(--display);font-weight:500;font-size:26px;line-height:1.12;letter-spacing:-.01em}
 .steps p{font-size:16px;margin-top:auto}
 @media (min-width:720px){.steps li{min-height:240px}}
+@media (max-width:719px){.how{padding-top:48px}.steps{gap:12px}.steps li{display:grid;grid-template-columns:84px 1fr;gap:2px 16px;padding:20px;align-items:center}.steps img{width:84px;height:63px;margin:0;grid-row:span 2}.steps h3{font-size:22px}.steps p{margin:0}}
 .k-blue{background:var(--blue)}.k-yellow{background:var(--yellow)}.k-green{background:var(--green)}.k-purple{background:var(--purple)}
 .steps .k-blue,.steps .k-purple{color:#fff}
-.ends{display:grid;gap:0 56px;margin-top:40px;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
-.ends div{border-top:1px solid var(--line);padding:24px 0}
-.ends span{font-size:15px;color:var(--ink2)}
-.ends h3{font-size:22px;line-height:1.25;margin-top:4px}
-.ends p{margin-top:6px;color:var(--ink2)}
 
 .qs{padding-top:64px}
 .qs h2{font-size:clamp(34px,4vw,44px);line-height:1.05}
@@ -158,8 +155,8 @@ header.top{display:flex;align-items:center;gap:12px;padding:20px 0}
 .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .tiers div{padding:28px 0}
 @media (min-width:960px){.tiers div{padding:28px}.tiers div:first-child{padding-left:0}.tiers div+div{border-left:1px solid var(--line)}}
-@media (max-width:959px){.tiers div+div{border-top:1px solid var(--line)}}
-.tiers b{display:block;font-family:var(--display);font-weight:500;font-size:44px;line-height:1.05;letter-spacing:-.01em}
+@media (max-width:959px){.tiers div{padding:18px 0}.tiers div+div{border-top:1px solid var(--line)}}
+.tiers b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(32px,4vw,44px);line-height:1.05;letter-spacing:-.01em}
 .tiers p{margin-top:8px;color:var(--ink2)}
 
 .faq{padding-top:64px}
@@ -173,8 +170,6 @@ header.top{display:flex;align-items:center;gap:12px;padding:20px 0}
 .faq details p{padding:0 0 22px;color:var(--ink2);max-width:40em}
 
 .end{display:grid;gap:40px 56px;align-items:start;padding:72px 0;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
-.end .where span{font-size:15px;color:var(--ink2)}
-.end .where p{margin-top:6px;font-family:var(--display);font-weight:500;font-size:clamp(26px,3vw,34px);line-height:1.15;letter-spacing:-.01em}
 .end .close{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .end .close h2{font-size:clamp(44px,5vw,56px);line-height:1}
 .end .close p{color:var(--ink2);max-width:32em}
@@ -209,14 +204,8 @@ footer address{font-style:normal;margin-top:12px}
 
   <section class="hero">
     <div>
-      {{gen.fresh}}
       <h1 class="disp">{{hero.title}}</h1>
       <p class="lead">{{hero.lead}}</p>
-      <div class="ctas">
-        <a class="store" href="{{gen.store}}"><img src="/app-store-badge.svg" width="156" height="52" alt="{{cta.store}}"></a>
-        <span class="note">{{cta.note}}</span>
-      </div>
-      <a class="beta" href="{{gen.beta}}">{{cta.beta}}</a>
     </div>
     <div class="deck" id="deck">
       <div class="back b1" aria-hidden="true"></div>
@@ -240,6 +229,10 @@ footer address{font-style:normal;margin-top:12px}
       </div>
       <audio id="voice" preload="none" src="/audio/question-{{gen.lang}}.mp3"></audio>
     </div>
+    <div class="ctas">
+      <a class="store" href="{{gen.store}}"><img src="/app-store-badge.svg" width="156" height="52" alt="{{cta.store}}"></a>
+      {{gen.fresh}}
+    </div>
   </section>
 
   <section class="how">
@@ -250,10 +243,6 @@ footer address{font-style:normal;margin-top:12px}
       <li class="k-green"><img src="/steps/step3-meaning-card.svg" width="144" height="108" alt=""><h3>{{s3.title}}</h3><p>{{s3.body}}</p></li>
       <li class="k-purple"><img src="/steps/step4-explain-card.svg" width="144" height="108" alt=""><h3>{{s4.title}}</h3><p>{{s4.body}}</p></li>
     </ol>
-    <div class="ends">
-      <div><span>{{s0.n}}</span><h3>{{s0.title}}</h3><p>{{s0.body}}</p></div>
-      <div><span>{{s5.n}}</span><h3>{{s5.title}}</h3><p>{{s5.body}}</p></div>
-    </div>
   </section>
 
   {{gen.qsection}}
@@ -274,15 +263,13 @@ footer address{font-style:normal;margin-top:12px}
     <details class="qa"><summary>{{faq.q3}}</summary><p>{{faq.a3}}</p></details>
     <details class="qa"><summary>{{faq.q4}}</summary><p>{{faq.a4}}</p></details>
     <details class="qa"><summary>{{faq.q5}}</summary><p>{{faq.a5}}</p></details>
-    <details class="qa"><summary>{{faq.q6}}</summary><p>{{faq.a6}}</p></details>
   </section>
 
   <section class="end">
-    <div class="where"><span>{{where.title}}</span><p>{{where.line}}</p></div>
     <div class="close">
       <h2 class="disp">{{close.title}}</h2>
       <p>{{close.body_html}}</p>
-      <div class="ctas"><a class="store" href="{{gen.store}}"><img src="/app-store-badge.svg" width="156" height="52" alt="{{cta.store}}"></a><a class="beta" href="{{gen.beta}}">{{cta.beta}}</a></div>
+      <div class="ctas"><a class="store" href="{{gen.store}}"><img src="/app-store-badge.svg" width="156" height="52" alt="{{cta.store}}"></a><span class="note">{{cta.note}}</span><a class="beta" href="{{gen.beta}}">{{cta.beta}}</a></div>
     </div>
   </section>
 </div>

@@ -8,7 +8,7 @@
 import SwiftUI
 
 /// Error screen — Fwafe frame. Bound to AppErrorModel (52.7 mapping).
-/// #194 C9: a face-down card with the warning glyph, "OOPS" overline, the
+/// #194 C9: a face-down card with the warning glyph, the
 /// model's title as headline, its description, and the CTA stack for its action.
 struct ErrorView: View {
     @ObservedObject var viewModel: QuizViewModel
@@ -79,16 +79,12 @@ struct ErrorView: View {
 
     private var heroBlock: some View {
         VStack(spacing: Theme.Hangs.Spacing.sm) {
-            Text("OOPS")
-                .font(.hangsOverline)
-                .foregroundStyle(Theme.Hangs.Colors.muted)
-                .accessibilityAddTraits(.isHeader)
-
             Text(model.title)
                 .font(.hangsTitle)
                 .foregroundStyle(Theme.Hangs.Colors.ink)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("error.title")
 
             Text(model.description)

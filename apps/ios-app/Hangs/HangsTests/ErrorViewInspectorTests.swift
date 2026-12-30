@@ -5,8 +5,8 @@
 //  #52 task 52.14 — Error screen (Fwafe frame) bound to AppErrorModel (52.7).
 //
 //  Why these tests matter:
-//  - The "OOPS" headline and model.title must both render so regressions that
-//    drop one of the two text layers fail immediately.
+//  - The model.title headline must render so a regression that drops it
+//    fails immediately.
 //  - CTA selection driven by model.retryAction is the semantic contract of 52.7:
 //    a .retryOperation model must show "Try Again"; a .goHome model must not.
 //
@@ -36,21 +36,12 @@ private func makeErrorView(
     return ErrorView(viewModel: vm, model: model)
 }
 
-// MARK: - Structural: "OOPS" + title + description render
+// MARK: - Structural: title + description render
 
 @MainActor
 @Suite("ErrorView — structure")
 struct ErrorViewStructureTests {
-    @Test("'OOPS' headline always renders")
-    func oopsHeadlineRenders() async throws {
-        let view = makeErrorView()
-        try await ViewHosting.host(view) {
-            let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(text: "OOPS") }
-        }
-    }
-
-    @Test("model.title renders below OOPS")
+    @Test("model.title renders as the headline")
     func modelTitleRenders() async throws {
         let view = makeErrorView(title: "Čas vypršal")
         try await ViewHosting.host(view) {

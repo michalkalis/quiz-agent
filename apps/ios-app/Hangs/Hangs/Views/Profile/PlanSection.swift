@@ -112,7 +112,7 @@ struct PlanSection: View {
             Task { await viewModel.refreshUsage() }
         } label: {
             HangsCard(padding: HomePlanCardMetrics.padding) {
-                HStack(spacing: Theme.Hangs.Spacing.xs) {
+                LargeTextStack(spacing: Theme.Hangs.Spacing.xs) {
                     Image(systemName: "bolt.slash")
                         .font(.hangsCaption.weight(.semibold))
                         .foregroundStyle(Theme.Hangs.Colors.muted)

@@ -6,7 +6,7 @@
 //    z8TS6 — subscription paywall (monthly-only for v1, founder 2026-09-18):
 //            Monthly card + one-time pack card, single CTA that purchases
 //            whichever is selected.
-//    PouwN — offline paywall ("CAN'T REACH THE STORE") shown when the offering
+//    PouwN — offline paywall ("Can't reach the store") shown when the offering
 //            is unavailable after a completed load attempt.
 //
 //  #194 C6: restyled to "Sklo nad kartami" — glass ✕, a small card stack,
@@ -183,7 +183,7 @@ struct PaywallView: View {
             }
 
             VStack(spacing: Theme.Hangs.Spacing.sm) {
-                Text(productID == StoreProduct.packId ? "PACK ADDED" : "YOU'RE ALL SET")
+                Text(productID == StoreProduct.packId ? "Pack added" : "You're all set")
                     .font(.hangsDisplaySM)
                     .hangsHeadlineFit()
                     .foregroundStyle(Theme.Hangs.Colors.ink)
@@ -217,7 +217,7 @@ struct PaywallView: View {
             }
 
             VStack(spacing: Theme.Hangs.Spacing.sm) {
-                Text("FINISHING UP")
+                Text("Finishing up")
                     .font(.hangsDisplaySM)
                     .hangsHeadlineFit()
                     .foregroundStyle(Theme.Hangs.Colors.ink)
@@ -252,7 +252,6 @@ struct PaywallView: View {
             // #96 P3 (founder no-wrap): single line — scales down before it
             // would wrap.
             Text("Trubbo Plus")
-                .textCase(.uppercase)
                 .font(.hangsDisplaySM)
                 .foregroundStyle(Theme.Hangs.Colors.ink)
                 .hangsHeadlineFit()
@@ -648,7 +647,7 @@ struct PaywallView: View {
 
     private var offlineHeroBlock: some View {
         VStack(spacing: Theme.Hangs.Spacing.sm) {
-            Text("CAN'T REACH\nTHE STORE")
+            Text("Can't reach\nthe store")
                 .font(.hangsDisplaySM)
                 .foregroundStyle(Theme.Hangs.Colors.ink)
                 .multilineTextAlignment(.center)

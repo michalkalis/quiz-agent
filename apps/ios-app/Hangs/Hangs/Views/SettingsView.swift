@@ -66,7 +66,7 @@ struct SettingsView: View {
         ScrollView {
             VStack(spacing: 0) {
                 // #194 C8 (canvas Bg-Settings): a plain large title, no accent rule.
-                Text("SETTINGS")
+                Text("Settings")
                     .font(.hangsTitle)
                     .foregroundStyle(Theme.Hangs.Colors.ink)
                     .hangsHeadlineFit()
@@ -109,9 +109,8 @@ struct SettingsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
-                Text("SETTINGS")
-                    .font(.hangsMono(13, weight: .semibold))
-                    .tracking(2)
+                Text("Settings")
+                    .font(.hangsLabel)
                     .foregroundColor(Theme.Hangs.Colors.ink)
                     .opacity(isHeroCollapsed ? 1 : 0)
                     .accessibilityHidden(!isHeroCollapsed)
@@ -632,7 +631,7 @@ struct SettingsView: View {
                 Text("Your spoken answers and the topics you type for packs are processed by AI services from OpenAI, Anthropic, ElevenLabs, Amazon and OpenRouter.")
                     .accessibilityIdentifier("settings.aiServices")
             }
-            .font(.hangsBody(12))
+            .font(.hangsCaption)
             .foregroundColor(Theme.Hangs.Colors.mutedFaint)
             .multilineTextAlignment(.leading)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -948,7 +947,7 @@ struct SettingsView: View {
     private var audioRouteRow: some View {
         VStack(alignment: .leading, spacing: 3) {
             Text("Audio route")
-                .font(.hangsBody(16, weight: .semibold))
+                .font(.hangsLabel)
                 .foregroundColor(Theme.Hangs.Colors.ink)
             Text(verbatim: diagnostics.audioRouteSummary)
                 .font(.hangsMono(12, weight: .medium))

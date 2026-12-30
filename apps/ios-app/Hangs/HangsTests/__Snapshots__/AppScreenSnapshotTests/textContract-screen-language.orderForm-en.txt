@@ -5,7 +5,6 @@ Famous bridges of the world and the engineers who built them
 Quiz topic
 E.g. space for kids, tough questions on Slovak history, 90s music…
 60 / 1000
-Tell us what the quiz should be about. A few words are enough.
 Difficulty
 Easy
 Medium
@@ -24,7 +23,6 @@ Quiz language
 English
 Quiz language
 English
-Preselected from your quiz language in Settings.
 Continue
 # identifiers
 orderPack.prompt

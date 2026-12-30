@@ -1,6 +1,5 @@
 # texts
 Для якого віку?
-Відповідаєш ти, а діти вгадують разом із тобою.
 4–6
 Прості запитання, батьки допоможуть
 7–9
@@ -11,7 +10,6 @@
 # identifiers
 family.band.sheet
 family.band.close
-family.band.adultAnswers
 family.band.kids_4_6
 family.band.kids_7_9
 family.band.kids_10_12

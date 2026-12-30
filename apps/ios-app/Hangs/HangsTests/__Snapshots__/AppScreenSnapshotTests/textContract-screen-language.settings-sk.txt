@@ -1,11 +1,11 @@
 # texts
-NASTAVENIA
+Nastavenia
 hlas
-Hlasové príkazy
+Hlasové povely
 Ovládaj kvíz hlasom, bez ťukania
 
-Nápoveda príkazov
-Zobrazovať hlasové príkazy, ktoré môžeš povedať
+Nápoveda povelov
+Zobrazovať hlasové povely, ktoré môžeš povedať
 
 Automaticky potvrdzovať odpovede
 Odpoveď sa odošle sama po 3 sekundách, ak ju nezmeníš
@@ -25,7 +25,7 @@ Jazyk kvízu
 English
 Jazyk kvízu
 English
-Otázky, hlas aj celá aplikácia
+Otázky, hlas aj celá appka
 kvíz
 5s
 10s
@@ -89,7 +89,7 @@ Vytvor balík
 
 Vytvor balík
 
-o aplikácii
+o appke
 Verzia
 Verzia
 Vynuluj históriu otázok

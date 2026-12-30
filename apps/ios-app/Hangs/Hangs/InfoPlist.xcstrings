@@ -7,7 +7,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trubbo používá mikrofon k poslouchání tvých hlasových odpovědí v kvízu a hlasových příkazů."
+            "value" : "Trubbo používá mikrofon k poslouchání tvých hlasových odpovědí v kvízu a hlasových povelů."
           }
         },
         "en" : {
@@ -19,7 +19,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trubbo používa mikrofón na počúvanie tvojich hlasových odpovedí v kvíze a hlasových príkazov."
+            "value" : "Trubbo používa mikrofón na počúvanie tvojich hlasových odpovedí v kvíze a hlasových povelov."
           }
         },
         "uk" : {
@@ -36,7 +36,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ovládáš kvíz hlasovými příkazy, třeba „dál“. Řeč se rozpoznává jen ve tvém zařízení."
+            "value" : "Ovládáš kvíz hlasovými povely, třeba „dál“. Řeč se rozpoznává jen ve tvém zařízení."
           }
         },
         "en" : {
@@ -48,7 +48,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ovládaš kvíz hlasovými príkazmi, napríklad „ďalej“. Reč sa rozpoznáva len v tvojom zariadení."
+            "value" : "Ovládaš kvíz hlasovými povelmi, napríklad „ďalej“. Reč sa rozpoznáva len v tvojom zariadení."
           }
         },
         "uk" : {

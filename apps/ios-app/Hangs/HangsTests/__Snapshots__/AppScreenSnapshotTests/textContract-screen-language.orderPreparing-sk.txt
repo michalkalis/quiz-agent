@@ -2,7 +2,7 @@
 
 Pripravujem tvoj balík…
 Každú otázku overujeme podľa zdrojov, preto to trvá pár minút.
-Aplikáciu môžeš zavrieť. Hotový balík nájdeš v Mojich balíkoch.
+Appku môžeš zavrieť. Hotový balík nájdeš v Mojich balíkoch.
 Rozumiem
 # identifiers
 orderPack.gotIt

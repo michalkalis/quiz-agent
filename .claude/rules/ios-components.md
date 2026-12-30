@@ -39,6 +39,7 @@ images the design catalog is built from). Tokens: `Utilities/Theme.swift` only.
 | `HangsToggleRow` | Settings on/off row. |
 | `HangsValueRow` | Read-only label + mono value (build info, stats). |
 | `HangsDivider` | Hairline between rows. |
+| `LargeTextStack` | A sentence beside a short action (retry row, Plus card): `HStack` at every ordinary text size, stacked at the accessibility sizes so words don't break. |
 | `HangsBrandMark`, `TrubboMark` | The brand mark: mascot head + "trubbo" wordmark (centre of Home's top bar between the Profile and Settings buttons, recap and ranking share images); `TrubboMark` is the head alone. |
 | `HangsTopBar` | Logo-less top row for every other screen (end of round, paywall): its controls on the trailing side at the brand row's height (#198). |
 

@@ -81,6 +81,22 @@ struct InterfaceLanguageTests {
         #expect(InterfaceLanguage.locale.region == Locale.current.region)
     }
 
+    /// WHY: a half point read "7.5" on a Slovak round end, where the decimal
+    /// mark is a comma (UI audit 2026-12-30).
+    @Test("a half point is written with the interface language's decimal mark")
+    func scoreFollowsTheLanguage() {
+        defer { InterfaceLanguage.set(nil) }
+        let summary = QuizCompleteSummary.from(
+            score: 7.5, questionsAnswered: 10, correctCount: 7, incorrectCount: 2, maxQuestions: 10, stats: .empty
+        )
+        for language in ["sk", "cs", "uk"] {
+            InterfaceLanguage.set(language)
+            #expect(summary.displayScore == "7,5", "\(language)")
+        }
+        InterfaceLanguage.set("en")
+        #expect(summary.displayScore == "7.5")
+    }
+
     /// WHY: with the interface tied to the quiz, a fresh install whose quiz
     /// defaulted to English would open a Slovak phone's app in English —
     /// worse than before. A first launch takes the phone's language when

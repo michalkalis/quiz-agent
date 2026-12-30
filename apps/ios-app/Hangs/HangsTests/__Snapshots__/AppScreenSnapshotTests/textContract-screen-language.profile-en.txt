@@ -1,5 +1,5 @@
 # texts
-PROFILE
+Profile
 Your name
 Michal
 Your name

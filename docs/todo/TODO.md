@@ -75,11 +75,13 @@
 - [ ] **#262 — Samostatné testovanie hlasu z nahrávok bety**: koniec nahrávania sa už skúša na reálnych nahrávkach. Ďalej viac údajov k nahrávke, povely, označovanie a pravidelný beh pred vydaním. [plán](../issues/issue-262-voice-self-testing.md)
 - [ ] **Prerušenie čítania hlasom** (#67, časť B): až podľa skúseností z auta. [plán](../issues/issue-67-audio-interruption-and-barge-in.md)
 - [ ] **#186 — Stabilizácia stavov kvízu**: kroky 1 a 2 v App Store, kroky 3 a 4 neskôr. [plán](../issues/issue-186-quiz-state-robustness.md)
+- [ ] **Chyby rozpoznania hlasu z bety ako trvalé testy**: zle prepísané odpovede zoskupiť a z každej skupiny spraviť test, ktorý beží znova. Zatiaľ nie, hráčov je málo; vrátiť sa, keď pribudnú. Nadväzuje na #262 (testovanie hlasu z nahrávok). [podnet](https://nyc.aitinkerers.org/talks/rsvp_GDk7NRFRJA4)
 - [ ] **#121 — Blikanie lišty povelov po spustení**: hlásené v júli, lišta sa odvtedy prerobila, treba overiť. [plán](../issues/issue-121-voice-hud-flicker-cold-launch.md)
 - [ ] **#124 — Appka na Úvode sama zvýši hlasitosť**: hlásené v júli, zvuk sa odvtedy prerobil, treba overiť. [plán](../issues/issue-124-home-auto-volume-raise.md)
 
 ### Otázky
 
+- [ ] **Vydrží rozhodca námietku?** Najprv posúdiť, či to pre Trubbo dáva zmysel: kde hráč alebo druhý model môže namietať (sporná odpoveď, kontrola faktov) a či správny verdikt po námietke vydrží. Až potom prípadný test. [podnet](https://www.theguardian.com/science/2026/dec/24/doctors-ai-abandon-medical-advice-patients)
 - [ ] **#259 — Krátke možnosti pri otázkach s výberom**: najviac asi 40 znakov, 15 starých otázok prepísať. [plán](../issues/issue-259-short-mcq-options.md)
 - [ ] **#168 — Preklady slovenčiny a češtiny**: korpus preložený a naživo. Ostáva prestať prekladať za behu, keď uložený preklad zastará. [plán](../issues/issue-168-batch-translation-pipeline-sk-cs.md)
 - [ ] **#170 — Riadenie tém proti duplicitám**: pripravené a vypnuté, zapnúť len ak budú duplicity znova problém. [plán](../issues/issue-170-question-dedup-coverage-steering.md)

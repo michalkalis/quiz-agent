@@ -1,6 +1,6 @@
 # Skúška: verné vygenerované zvuky
 
-Krok 267.5 v [#267 — zvukové otázky](../../../issues/issue-267-sound-questions.md). Stav 2026-12-30: kredity schválené (strop v pláne #267), zvuky ešte nevznikli: kľúč ElevenLabs nemá povolenie na Sound Effects.
+Krok 267.5 v [#267 — zvukové otázky](../../../issues/issue-267-sound-questions.md). Stav 2026-12-30: 18 zvukov vygenerovaných (model `eleven_text_to_sound_v3`, 1 440 kreditov, 80 za zvuk), čaká sa na hodnotenie foundera.
 
 **Otázka skúšky:** znie vygenerovaný zvuk skutočnej veci tak verne, že sa z neho dá odpoveď spoznať? Syntetická siréna v prvej skúške v tomto zlyhala.
 
@@ -32,6 +32,12 @@ Podklady: [zvonček](https://patents.google.com/patent/US1873766), [praskanie](h
 - Generovanie zvuku od OpenAI, z ktorého nápad vyšiel, je podľa dostupných zdrojov len v ChatGPT a Codexe, nie cez API.
 - Z troch pokusov sa vyberie jeden a founder ho vypočuje bez odpovede: spoznal, neistý, nespoznal, a či ho otázka baví.
 - Úspech: aspoň 4 zo 6 spozná a aspoň 3 ho bavia. Inak ostávame pri voľných nahrávkach a vlastných melódiách.
+
+## Výber a automatická kontrola
+
+Na vypočutie išli modem 1, písací stroj 2, Geiger 1, pukance 2, stolný tenis 2, štrkáč 2, vybrané podľa priebehu zvuku (počet a rytmus úderov, prítomnosť zvončeka). Pomocný popis zvukov cez rozpoznávanie reči ElevenLabs spoznal len modem (vytáčanie telefónu) a písací stroj; pri ostatných písal niečo iné (Geiger ako klepanie, pukance ako skákajúcu loptu, tenis ako tlieskanie, štrkáča ako prskanie). Nie je to spoľahlivý sudca, rozhoduje vypočutie.
+
+Zvuky nie sú v repozitári, lebo je verejný a licencia zakazuje samostatné súbory; sú na Macu v `~/.cache/quiz-agent/sound-fidelity-2026-12-30`.
 
 ## Pred zaradením do hry
 

@@ -127,7 +127,7 @@ enum AnalyticsEvent: Equatable {
     case micPermissionAsked(source: MicPermissionSource, granted: Bool)
     /// #257.4: the explanation before the permissions, when "Voice" is turned on at Home.
     case homeVoiceExplanation(outcome: HomeVoiceExplanationOutcome)
-    /// #253 / #257.3: the Home "All quiz settings" disclosure was opened.
+    /// #253 / #257.3: the Home "More settings" disclosure was opened.
     case homePlaySettingsOpened
     /// #257.5: a quiz was started by saying "start" on Home.
     case homeVoiceStart

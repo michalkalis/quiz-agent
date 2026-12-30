@@ -73,18 +73,40 @@ struct RoomVoiceAnswerTests {
     // MARK: - Solo's controls
 
     // WHY: the founder asked for solo's buttons so nobody has to learn a new
-    // layout: Answer (mic) and Type on a typed-answer question, solo's bar
-    // under the question, and no seconds label in the players' strip any more.
-    @Test("a typed-answer question shows solo's Answer, Type and bar; the strip has no timer")
+    // layout: Answer (mic) and Type on a typed-answer question, the answer time
+    // as solo's line on the question card, no listen bar and no seconds label
+    // in the players' strip any more.
+    @Test("a typed-answer question shows solo's Answer, Type and time line; no bar, the strip has no timer")
     func soloControls() async throws {
         let model = await guestAtTypedQuestion()
         defer { model.stopAll() }
         let view = try RoomQuestionView(viewModel: model).inspect()
-        for id in ["room.answer.record", "room.answer.type", "room.question.bar"] {
+        for id in ["room.answer.record", "room.answer.type", "question.countdown"] {
             #expect(throws: Never.self, "missing \(id)") { try view.find(viewWithAccessibilityIdentifier: id) }
         }
-        #expect(throws: (any Error).self) { try view.find(viewWithAccessibilityIdentifier: "room.question.timer") }
+        for id in ["room.question.timer", "listen-bar"] {
+            #expect(throws: (any Error).self, "\(id) is back") { try view.find(viewWithAccessibilityIdentifier: id) }
+        }
         #expect(model.listenPhase == .thinking(remaining: 20, total: 20))
+    }
+
+    // WHY: while the player speaks, solo's recording bar shows that the phone
+    // hears them; a bar that stands still reads as "the app is not listening".
+    @Test("recording takes the whole row and its bars follow the microphone")
+    func recordingShowsTheVoice() async throws {
+        let silence = MockSilenceDetectionService()
+        let model = await guestAtTypedQuestion(silence: silence)
+        defer { model.stopAll() }
+        await model.toggleRecording()
+        silence.simulateInputLevel(InputLevel(db: -20, noiseFloorDb: -50))
+        await pumpUntil { model.inputLevel.level > 0 }
+        let view = try RoomQuestionView(viewModel: model).inspect()
+        #expect(throws: Never.self) { try view.find(viewWithAccessibilityIdentifier: "room.answer.stop") }
+        for id in ["room.answer.record", "room.answer.type"] {
+            #expect(throws: (any Error).self, "\(id) beside the recording bar") { try view.find(viewWithAccessibilityIdentifier: id) }
+        }
+        model.cancelRecording()
+        #expect(model.inputLevel.level == 0, "a closed mic must not look open")
     }
 
     // WHY: A–D stays a tap, as in solo's option grid; a mic there would be a

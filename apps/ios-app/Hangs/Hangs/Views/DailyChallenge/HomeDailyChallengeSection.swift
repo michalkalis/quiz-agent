@@ -93,12 +93,14 @@ struct HomeDailyChallengeSection: View {
                             .accessibilityIdentifier("home.daily.questionCount")
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    HangsPrimaryButton(
+                    // Light: the one ink button on Home is Start.
+                    HangsSecondaryButton(
                         title: "Play daily",
-                        isLoading: isStarting,
                         height: Metrics.pillHeight,
                         singleLineTitle: true,
                         fillsWidth: false,
+                        isLoading: isStarting,
+                        onCard: true,
                         action: play
                     )
                     .disabled(isStartDisabled)

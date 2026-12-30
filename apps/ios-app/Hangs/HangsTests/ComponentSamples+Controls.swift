@@ -24,6 +24,11 @@ nonisolated extension ComponentSample {
             ComponentSample("primaryButton.longText") { HangsPrimaryButton(title: LocalizedStringKey(longSlovak)) {} },
             ComponentSample("secondaryButton.default") { HangsSecondaryButton(title: "Settings", icon: "gearshape") {} },
             ComponentSample("secondaryButton.disabled") { HangsSecondaryButton(title: "Settings", icon: "gearshape") {}.disabled(true) },
+            ComponentSample("secondaryButton.onCard") {
+                HangsSecondaryButton(title: "Start quiz", icon: "play.fill", onCard: true) {}
+                    .padding(Theme.Hangs.Spacing.md)
+                    .background { HangsCard { Color.clear } }
+            },
             ComponentSample("secondaryButton.longText") { HangsSecondaryButton(title: LocalizedStringKey(longSlovak)) {} },
             ComponentSample("ghostButton.default") { HangsGhostButton(title: "Restore purchases") {} },
             // #267: loading has no sample, it shows a system spinner.

@@ -141,6 +141,9 @@ struct QuestionCountdownLine: View {
                         .frame(width: geo.size.width * shown)
                 }
                 .animation(model.animation, value: shown)
+                // Only the drain is animated: when the card around the line
+                // resizes, the line is in its new place at once.
+                .geometryGroup()
             }
             .frame(height: QuestionVoiceMetrics.lineHeight)
             Text(verbatim: "\(seconds) s")

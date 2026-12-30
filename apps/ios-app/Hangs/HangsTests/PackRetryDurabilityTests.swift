@@ -151,4 +151,15 @@ struct MyPacksRetryActionTests {
             try tree.find(viewWithAccessibilityIdentifier: "myPacks.retry")
         }
     }
+
+    // WHY: a finished pack is recognised by its Start button; a status word is
+    // worth reading only when the player has to wait or something went wrong.
+    @Test("only an unfinished or lost pack names its status")
+    func statusOnlyWhenItMatters() async throws {
+        for (status, shows) in [("delivered", false), ("pending", true), ("failed", true), ("refunded", true)] {
+            let tree = try await loadedMyPacksView([order(status)]).inspect()
+            let label = try? tree.find(viewWithAccessibilityIdentifier: "myPacks.status")
+            #expect((label != nil) == shows, "\(status)")
+        }
+    }
 }

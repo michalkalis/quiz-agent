@@ -16,9 +16,8 @@ struct DailyMarkTiles: View {
     var tileHeight: CGFloat = Metrics.homeTileHeight
 
     enum Metrics {
-        /// Design slots: compact on the Home card, larger on the round end.
+        /// Design slot: compact on the Home card.
         static let homeTileHeight: CGFloat = 36
-        static let roundEndTileHeight: CGFloat = 56
         static let corner: CGFloat = 8
         static let edge: CGFloat = 2
         static let glyph: CGFloat = 14
@@ -79,7 +78,7 @@ struct DailyMarkTiles: View {
     #Preview {
         VStack(spacing: 16) {
             DailyMarkTiles(marks: [nil, nil, nil, nil, nil])
-            DailyMarkTiles(marks: [true, true, false, true, true], tileHeight: DailyMarkTiles.Metrics.roundEndTileHeight)
+            DailyMarkTiles(marks: [true, true, false, true, true])
         }
         .padding(16)
         .background(Theme.Hangs.Colors.bg)

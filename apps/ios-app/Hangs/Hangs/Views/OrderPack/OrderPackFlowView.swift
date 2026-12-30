@@ -84,6 +84,11 @@ struct OrderPackFlowView: View {
                 .padding(.horizontal, Theme.Hangs.Spacing.md)
                 .padding(.vertical, Theme.Hangs.Spacing.lg)
             }
+            .safeAreaBar(edge: .bottom) {
+                if viewModel.state == .confirming {
+                    OrderPackPayButton(viewModel: viewModel)
+                }
+            }
             .scrollBounceBehavior(.basedOnSize)
             .scrollIndicators(.hidden)
             .background(Theme.Hangs.Colors.bg.ignoresSafeArea())

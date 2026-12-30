@@ -20,7 +20,6 @@ import SwiftUI
 
 struct DailyRoundEndView: View {
     @Environment(\.scenePhase) private var scenePhase
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ObservedObject var viewModel: QuizViewModel
     @StateObject private var daily: DailyChallengeViewModel
     /// #232 (daily text B): the same five questions as a link.
@@ -94,7 +93,10 @@ struct DailyRoundEndView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.sm) {
                     scoreBlock
-                    DailyMarkTiles(marks: content.marks, tileHeight: DailyMarkTiles.Metrics.roundEndTileHeight)
+                    // The same cards as an ordinary round's end.
+                    RoundCardRow(outcomes: content.marks.map { mark in
+                        mark.map { $0 ? .correct : .incorrect } ?? .skipped
+                    })
                         .accessibilityIdentifier("daily.tiles")
                     if let left = daily.bonusLeft {
                         DailyRewardLine(left: left, voiceOnly: viewModel.usesVoiceOnlyLimit)

@@ -4,48 +4,13 @@
 //
 //  #249.5 (founder 2026-11-26: "buttons like in single mode, so the layout
 //  doesn't change needlessly"): a game together answers a typed-answer
-//  question with solo's footer (`QuestionVoiceFooter`): Answer (mic) and Type
-//  side by side; Type opens solo's capsule field with its send button. The
-//  answer time is solo's bar under the question (`RoomListenBar`). A game
-//  together has no Skip: running out of time is the way to pass.
+//  question with solo's footer (`QuestionVoiceFooter`): Answer and the keyboard
+//  button; while the mic is open solo's recording bar has the row. The answer
+//  time is the line on the question card. A game together has no Next: running
+//  out of time is the way to pass.
 //
 
 import SwiftUI
-
-/// Solo's bar under the question, in the room's state (`RoomViewModel.listenPhase`).
-/// Its slot stays reserved while it is hidden, so nothing below it moves. Takes
-/// values, not the model: the question screen's timeline redraws it each tick.
-struct RoomListenBar: View {
-    @Environment(\.openURL) private var openURL
-    let phase: QuestionListenPhase?
-    let secondsLeft: Int?
-    /// Solo's "Microphone is off for Trubbo" + Settings (typed-answer question, mic refused).
-    let showsMicOff: Bool
-
-    var body: some View {
-        ZStack {
-            if let phase {
-                QuestionListenBar(
-                    phase: phase,
-                    showsWords: false,
-                    size: .full,
-                    // The open mic counts down the same shared answer time.
-                    answerRemaining: phase == .listening(.open) ? secondsLeft : nil,
-                    commandsAccessory: showsMicOff ? .micOff : nil,
-                    onOpenSettings: openSystemSettings
-                )
-                .transition(.opacity)
-            }
-        }
-        .frame(maxWidth: .infinity, minHeight: QuestionListenBar.slotHeight(size: .full))
-        .animation(.easeInOut(duration: 0.25), value: phase == nil)
-        .accessibilityIdentifier("room.question.bar")
-    }
-
-    private func openSystemSettings() {
-        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-    }
-}
 
 /// Answer · Type, or the typed field once Type is tapped (solo's footer).
 struct RoomOpenAnswerControls: View {
@@ -63,8 +28,12 @@ struct RoomOpenAnswerControls: View {
                 textInputRow
             } else {
                 HStack(spacing: Theme.Hangs.Spacing.xs) {
-                    recordButton
-                    typeButton
+                    if isRecording {
+                        recordingBar
+                    } else {
+                        recordButton
+                        typeButton
+                    }
                 }
                 // Solo's pair cap: both labels fit side by side without shrinking.
                 .dynamicTypeSize(...Metrics.pairTypeCap)
@@ -75,37 +44,43 @@ struct RoomOpenAnswerControls: View {
 
     private var isRecording: Bool { viewModel.voicePhase == .recording }
 
+    private var recordingBar: some View {
+        ListeningAnswerButton(level: viewModel.inputLevel, height: QuestionSkipButton.rowHeight) {
+            Task { await viewModel.toggleRecording() }
+        }
+        .accessibilityIdentifier("room.answer.stop")
+    }
+
+    /// The room does not listen for the word "Answer", so the button never
+    /// shows solo's microphone and quotes: it is tapped.
     private var recordButton: some View {
-        HangsPrimaryButton(
-            title: isRecording ? "Stop" : "Answer",
-            icon: isRecording ? "stop.fill" : "mic.fill",
-            isLoading: viewModel.voicePhase == .sending,
-            loadingStyle: .spinnerOnly,
+        LivingVoiceButton(
+            title: "Answer",
+            state: canSpeak || (viewModel.answersByTyping && canAnswer) ? .idle : .disabled,
             height: QuestionSkipButton.rowHeight,
-            tint: isRecording ? Theme.Hangs.Colors.listenStrong : nil,
-            singleLineTitle: true
+            busyLabel: isSending ? "Processing…" : nil
         ) {
             // A refused mic (or voice refused by the server) never leaves a
             // dead button: Answer opens typing.
-            if viewModel.answersByTyping, !isRecording {
+            if viewModel.answersByTyping {
                 openTyping()
             } else {
                 Task { await viewModel.toggleRecording() }
             }
         }
-        .disabled(!isRecording && !canSpeak && !(viewModel.answersByTyping && canAnswer))
-        .accessibilityIdentifier(isRecording ? "room.answer.stop" : "room.answer.record")
+        .frame(maxWidth: .infinity)
+        .accessibilityIdentifier("room.answer.record")
     }
 
+    private var isSending: Bool { viewModel.voicePhase == .sending || viewModel.submittingAnswer != nil }
+
+    /// Solo's keyboard button; its name stays "Type" for VoiceOver.
     private var typeButton: some View {
         Button(action: openTyping) {
-            Label("Type", systemImage: "keyboard")
+            Image(systemName: "keyboard")
                 .font(.hangsButton)
-                .lineLimit(1)
-                .minimumScaleFactor(HangsButtonTitle.singleLineMinimumScale)
-                .foregroundColor(Theme.Hangs.Colors.ink)
-                .frame(maxWidth: .infinity)
-                .frame(height: QuestionSkipButton.rowHeight)
+                .foregroundStyle(Theme.Hangs.Colors.ink)
+                .frame(width: QuestionSkipButton.rowHeight, height: QuestionSkipButton.rowHeight)
                 .background(Capsule().fill(Theme.Hangs.Colors.bgCard))
                 .overlay(Capsule().strokeBorder(Theme.Hangs.Colors.subtleBorder, lineWidth: 1))
                 .contentShape(Capsule())
@@ -113,6 +88,7 @@ struct RoomOpenAnswerControls: View {
         .buttonStyle(.plain)
         .disabled(!canType)
         .opacity(canType ? 1 : Metrics.dimmed)
+        .accessibilityLabel(Text("Type"))
         .accessibilityIdentifier("room.answer.type")
     }
 
@@ -137,11 +113,17 @@ struct RoomOpenAnswerControls: View {
             Button {
                 Task { await viewModel.submitTypedAnswer() }
             } label: {
-                Image(systemName: "arrow.up")
-                    .font(.hangsBody(Metrics.glyphSize, weight: .bold))
-                    .foregroundColor(empty ? Theme.Hangs.Colors.muted : Theme.Hangs.Colors.textOnAction)
-                    .frame(width: QuestionSkipButton.compactRowHeight, height: QuestionSkipButton.compactRowHeight)
-                    .background(Circle().fill(empty ? Theme.Hangs.Colors.mutedBorder : Theme.Hangs.Colors.action))
+                Group {
+                    if viewModel.submittingAnswer != nil {
+                        ProgressView().tint(Theme.Hangs.Colors.textOnAction)
+                    } else {
+                        Image(systemName: "arrow.up")
+                            .font(.hangsBody(Metrics.glyphSize, weight: .bold))
+                    }
+                }
+                .foregroundColor(empty ? Theme.Hangs.Colors.muted : Theme.Hangs.Colors.textOnAction)
+                .frame(width: QuestionSkipButton.compactRowHeight, height: QuestionSkipButton.compactRowHeight)
+                .background(Circle().fill(empty ? Theme.Hangs.Colors.mutedBorder : Theme.Hangs.Colors.action))
             }
             .buttonStyle(.plain)
             .disabled(empty)

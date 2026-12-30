@@ -7,8 +7,8 @@ J
 Jana
 Pauza pre všetkých
 SCIENCE & NATURE
+Zopakuj
 Which planet has the most known moons?
-Premýšľaj
 20 s
 A
 Jupiter
@@ -18,7 +18,6 @@ C
 Uranus
 D
 Neptune
-Ostatní uvidia tvoju odpoveď až po otázke.
 # identifiers
 room.close
 question.mute
@@ -32,9 +31,7 @@ room.question.paused
 question.category
 room.readAgain
 question.text
-room.question.bar
-listen-bar
-listen-bar.seconds
+question.countdown
 room.question.options
 mcq.option.a
 mcq.option.b

@@ -76,36 +76,12 @@ struct CompletionViewSummaryTests {
     }
 }
 
-// MARK: - Structural: breakdown rows in view tree
+// MARK: - Structural: the result is said once
 
 @MainActor
-@Suite("CompletionView — breakdown card structure (NPlqf)")
-struct CompletionViewBreakdownTests {
-    @Test("'Skipped' label renders in the breakdown card, 'Accuracy' does not (#200)")
-    func skippedRowReplacesAccuracy() async throws {
-        let vm: QuizViewModel = {
-            let v = QuizViewModel(
-                networkService: MockNetworkService(),
-                audioService: MockAudioService(),
-                persistenceStore: MockPersistenceStore(),
-                silenceDetectionService: MockSilenceDetectionService()
-            )
-            v.currentSession = Fixtures.session(score: 8, answered: 10)
-            v.quizState = .finished
-            return v
-        }()
-        let view = CompletionView(viewModel: vm)
-        try await ViewHosting.host(view) {
-            let tree = try view.inspect()
-            let breakdown = try tree.find(viewWithAccessibilityIdentifier: "completion.breakdown").text().string()
-            #expect(breakdown.contains("Skipped"))
-            #expect(throws: (any Error).self) {
-                try tree.find(text: "Accuracy")
-            }
-        }
-    }
-
-    @Test("'Avg points' label does NOT render (replaced by the breakdown)")
+@Suite("CompletionView — no second telling of the score")
+struct CompletionViewScoreOnceTests {
+    @Test("'Avg points' label does NOT render")
     func avgPointsRowAbsent() async throws {
         let vm: QuizViewModel = {
             let v = QuizViewModel(

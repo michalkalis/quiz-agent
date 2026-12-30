@@ -9,7 +9,7 @@
 import Foundation
 
 extension QuizViewModel {
-    /// The Home "All quiz settings" disclosure was opened (#257.3 replaced
+    /// The Home "More settings" disclosure was opened (#257.3 replaced
     /// the "How you play" card; the event keeps its name).
     func playSettingsOpened() {
         trackAnalytics(.homePlaySettingsOpened)

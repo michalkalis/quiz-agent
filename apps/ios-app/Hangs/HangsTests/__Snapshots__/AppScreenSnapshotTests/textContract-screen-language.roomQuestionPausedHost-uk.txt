@@ -7,8 +7,8 @@ J
 Jana
 Пауза для всіх
 SCIENCE & NATURE
+Повтори
 Which planet has the most known moons?
-Подумай
 20 s
 A
 Jupiter
@@ -18,7 +18,6 @@ C
 Uranus
 D
 Neptune
-Інші побачать твою відповідь лише після питання.
 # identifiers
 room.close
 question.mute
@@ -32,9 +31,7 @@ room.question.paused
 question.category
 room.readAgain
 question.text
-room.question.bar
-listen-bar
-listen-bar.seconds
+question.countdown
 room.question.options
 mcq.option.a
 mcq.option.b

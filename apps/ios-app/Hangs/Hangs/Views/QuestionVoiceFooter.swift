@@ -269,6 +269,7 @@ struct QuestionVoiceFooter: View {
             }
             // The field stays up while a silent answer is graded; one send.
             .disabled(textAnswer.isEmpty || !canInteract)
+            .accessibilityLabel(Text("Send answer"))
             .accessibilityIdentifier("question.textSubmit")
 
             skipButton

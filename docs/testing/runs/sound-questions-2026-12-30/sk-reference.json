@@ -1,0 +1,14 @@
+[
+ {
+  "id": "de73fc92-7107-55c5-b05b-3b425d370460",
+  "question": "Do akej siete sa domáce počítače pripájali s týmto zvukom?",
+  "answer": "Internet",
+  "explanation": "Je to vytáčaný modem. Dva modemy sa cez obyčajnú telefónnu linku dohodli na rýchlosti."
+ },
+ {
+  "id": "ae10dd86-49db-551e-a9be-f170fb61e128",
+  "question": "Čo meria prístroj, ktorý takto praská?",
+  "answer": "Žiarenie",
+  "explanation": "Je to Geigerov prístroj. Praská, keď žiarenie vyrazí elektróny z plynu v jeho trubici."
+ }
+]

@@ -25,10 +25,9 @@ nonisolated extension ComponentSample {
             ComponentSample("secondaryButton.default") { HangsSecondaryButton(title: "Settings", icon: "gearshape") {} },
             ComponentSample("secondaryButton.disabled") { HangsSecondaryButton(title: "Settings", icon: "gearshape") {}.disabled(true) },
             ComponentSample("secondaryButton.onCard") {
-                HangsCard {
-                    HangsSecondaryButton(title: "Start quiz", icon: "play.fill", onCard: true) {}
-                        .padding(Theme.Hangs.Spacing.md)
-                }
+                HangsSecondaryButton(title: "Start quiz", icon: "play.fill", onCard: true) {}
+                    .padding(Theme.Hangs.Spacing.md)
+                    .background { HangsCard { Color.clear } }
             },
             ComponentSample("secondaryButton.longText") { HangsSecondaryButton(title: LocalizedStringKey(longSlovak)) {} },
             ComponentSample("ghostButton.default") { HangsGhostButton(title: "Restore purchases") {} },

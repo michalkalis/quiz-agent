@@ -135,4 +135,6 @@ export type SoundProps = {
 	source?: SoundSource;
 	/** The opening line, read aloud. */
 	introVoice?: VoiceClip | null;
+	/** Trial: the sound opens the video at 0:00 and the opening line is only written, not read. */
+	soundFirst?: boolean;
 };

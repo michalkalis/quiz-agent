@@ -97,20 +97,22 @@ const SOUND_HOOK_MIN_MS = 2000;
 export type SoundLengths = {hookMs: number; clipMs: number; questionMs: number; answerMs: number; questionChars: number; whyChars: number; noCount?: boolean};
 /** The opening line is on screen (and read) this long before the first taste of the sound. */
 const SOUND_INTRO_MS = 900;
-export const soundTimeline = (items: SoundLengths[], introMs = 0) => {
-	const hookClip = introMs ? introMs + 100 : SOUND_INTRO_MS;
+/** `soundFirst`: the sound plays from the very first frame, with nothing said before it, runs on
+ * under the countdown (no silence) and the end card is short. */
+export const soundTimeline = (items: SoundLengths[], introMs = 0, soundFirst = false) => {
+	const hookClip = soundFirst ? 0 : introMs ? introMs + 100 : SOUND_INTRO_MS;
 	const hookClipEnd = hookClip + items[0].hookMs;
 	let at = Math.max(SOUND_HOOK_MIN_MS, hookClipEnd);
 	const steps = items.map((o) => {
 		const question = at;
 		const questionVoice = question + LEAD_MS;
 		const listen = questionVoice + (o.questionMs || Math.max(2500, o.questionChars * WHY_MS_PER_CHAR)) + 200;
-		const reveal = listen + Math.max(5000, o.clipMs + (o.noCount ? SOUND_THINK_MS : SOUND_COUNT_MS));
+		const reveal = listen + Math.max(5000, o.clipMs + (soundFirst ? 0 : o.noCount ? SOUND_THINK_MS : SOUND_COUNT_MS));
 		const answerVoice = reveal + ANSWER_LEAD_MS;
 		const spoken = spokenAnswer(answerVoice, o.answerMs);
 		const why = spoken?.whyStart ?? answerVoice + 500;
 		at = spoken?.end ?? why + whyHoldMs(o.whyChars, 6500);
 		return {question, questionVoice, listen, reveal, answerVoice, why, end: at};
 	});
-	return {hookClip, hookClipEnd, steps, end: at, totalMs: at + SOUND_END_MS};
+	return {hookClip, hookClipEnd, steps, end: at, totalMs: at + (soundFirst ? SOUND_END_MS / 2 : SOUND_END_MS)};
 };

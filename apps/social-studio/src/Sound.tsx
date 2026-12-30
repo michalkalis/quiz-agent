@@ -20,12 +20,12 @@ export const soundLengths = (it: SoundItem) => ({
 	whyChars: it.explanation.length,
 });
 
-export const Sound: React.FC<SoundProps> = ({language, hook, items, source, introVoice}) => {
+export const Sound: React.FC<SoundProps> = ({language, hook, items, source, introVoice, soundFirst}) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 	const now = ms(frame, fps);
 	const copy = COPY[language];
-	const t = soundTimeline(items.map(soundLengths), introVoice?.ms);
+	const t = soundTimeline(items.map(soundLengths), introVoice?.ms, soundFirst);
 	const k = Math.max(0, now >= t.end ? items.length - 1 : t.steps.findIndex((s) => now < s.end));
 	const step = t.steps[k];
 	const {clip, noCount} = items[k];

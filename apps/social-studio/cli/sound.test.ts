@@ -55,3 +55,13 @@ test('a hand-picked opening is short enough to be an opening', () => {
 		assert.ok(from >= 0 && to > from && to - from <= SOUND_HOOK_MAX_MS, q.art);
 	}
 });
+
+// Trial 2026-12-30: most viewers left at 0:01, so the thing to guess must be heard at once, not after an intro.
+test('with soundFirst the sound starts at zero and the question still waits for its end', () => {
+	const one = {hookMs: 2000, clipMs: 6000, questionMs: 1500, answerMs: 6000, questionChars: 23, whyChars: 90};
+	const t = soundTimeline([one], 0, true);
+	assert.equal(t.hookClip, 0);
+	assert.ok(t.steps[0].question >= t.hookClipEnd);
+	assert.equal(t.steps[0].reveal, t.steps[0].listen + one.clipMs); // no silence before the answer
+	assert.ok(soundTimeline([one], 900).hookClip > 900);
+});

@@ -68,5 +68,12 @@
 		"license": "Pexels License (free commercial use, editing allowed, no attribution required)",
 		"source_url": "https://www.pexels.com/photo/vintage-gramophone-with-golden-brass-horn-32492064/",
 		"edit": "cropped to 4000x4600 at 0,0 of 4000x6000 so that the maker's label is out of the picture, scaled down to 2609x3000; horn cut out"
+	},
+	{
+		"art": "modem",
+		"author": "Frunze103",
+		"license": "CC0 1.0",
+		"source_url": "https://commons.wikimedia.org/wiki/File:External_33.6k_serial_dial-up_modem.jpg",
+		"edit": "cut out, background removed"
 	}
 ]

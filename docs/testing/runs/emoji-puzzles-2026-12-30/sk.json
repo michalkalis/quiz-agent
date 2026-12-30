@@ -1,0 +1,443 @@
+[
+ {
+  "id": "31277d03-4b85-5ad9-b14e-3505d935213d",
+  "question": "Ktorý film je to?",
+  "type": "image",
+  "image_subtype": "emoji",
+  "media_url": "/api/v1/emoji/sk-01.png",
+  "correct_answer": "Ratatouille",
+  "alternative_answers": [
+   "Ratatuj"
+  ],
+  "possible_answers": null,
+  "topic": "Filmy",
+  "category": "general",
+  "difficulty": "easy",
+  "explanation": "Potkan Remy varí v parížskej reštaurácii.",
+  "source_url": "https://en.wikipedia.org/wiki/Ratatouille_(film)",
+  "language": "sk",
+  "tags": [
+   "emoji"
+  ]
+ },
+ {
+  "id": "d6fb9c0b-1ec0-5fbf-9d2b-e2c501e7162d",
+  "question": "Ktoré porekadlo je to?",
+  "type": "image",
+  "image_subtype": "emoji",
+  "media_url": "/api/v1/emoji/sk-02.png",
+  "correct_answer": "Robiť z komára somára",
+  "alternative_answers": [
+   "Z komára somár",
+   "Urobiť z komára somára"
+  ],
+  "possible_answers": null,
+  "topic": "Slovenčina",
+  "category": "general",
+  "difficulty": "easy",
+  "explanation": "Hovorí sa to o človeku, ktorý zveličuje maličkosť.",
+  "source_url": "https://www.slovensky.eu/komar/",
+  "language": "sk",
+  "tags": [
+   "emoji"
+  ]
+ },
+ {
+  "id": "dc42aafa-f9ad-5958-a818-da47654a8ff0",
+  "question": "Ktoré slovenské mesto je to?",
+  "type": "image",
+  "image_subtype": "emoji",
+  "media_url": "/api/v1/emoji/sk-03.png",
+  "correct_answer": "Nové Zámky",
+  "alternative_answers": [],
+  "possible_answers": null,
+  "topic": "Slovensko",
+  "category": "general",
+  "difficulty": "easy",
+  "explanation": "Mesto vyrástlo okolo pevnosti, ktorú postavili proti Turkom.",
+  "source_url": "https://en.wikipedia.org/wiki/Nov%C3%A9_Z%C3%A1mky",
+  "language": "sk",
+  "tags": [
+   "emoji"
+  ]
+ },
+ {
+  "id": "07d25612-4441-53cc-bc16-75582634ddcb",
+  "question": "Ktorý film je to?",
+  "type": "image",
+  "image_subtype": "emoji",
+  "media_url": "/api/v1/emoji/sk-04.png",
+  "correct_answer": "Marťan",
+  "alternative_answers": [
+   "The Martian"
+  ],
+  "possible_answers": null,
+  "topic": "Filmy",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "Astronaut Mark Watney si na Marse dopestuje zemiaky.",
+  "source_url": "https://en.wikipedia.org/wiki/The_Martian_(film)",
+  "language": "sk",
+  "tags": [
+   "emoji"
+  ]
+ },
+ {
+  "id": "4237b625-fd73-5c75-a689-056e95f4bc98",
+  "question": "Ktorá pesnička je to?",
+  "type": "image",
+  "image_subtype": "emoji",
+  "media_url": "/api/v1/emoji/sk-05.png",
+  "correct_answer": "Eye of the Tiger",
+  "alternative_answers": [
+   "Tigrie oko",
+   "Oko tigra"
+  ],
+  "possible_answers": null,
+  "topic": "Hudba",
+  "category": "general",
+  "difficulty": "easy",
+  "explanation": "Skupina Survivor ju nahrala pre film Rocky III.",
+  "source_url": "https://en.wikipedia.org/wiki/Eye_of_the_Tiger",
+  "language": "sk",
+  "tags": [
+   "emoji"
+  ]
+ },
+ {
+  "id": "78dee854-1a19-5ca2-b6a0-0923114fbaff",
+  "question": "Ktorý film je to?",
+  "type": "image",
+  "image_subtype": "emoji",
+  "media_url": "/api/v1/emoji/sk-06.png",
+  "correct_answer": "Perinbaba",
+  "alternative_answers": [],
+  "possible_answers": null,
+  "topic": "Filmy",
+  "category": "general",
+  "difficulty": "easy",
+  "explanation": "Film Juraja Jakubiska mal premiéru v roku 1985.",
+  "source_url": "https://en.wikipedia.org/wiki/The_Feather_Fairy",
+  "language": "sk",
+  "tags": [
+   "emoji"
+  ]
+ },
+ {
+  "id": "d1bb095c-eac8-5c8d-bd0c-b83dd7c01139",
+  "question": "Ktorý štát je to?",
+  "type": "image",
+  "image_subtype": "emoji",
+  "media_url": "/api/v1/emoji/sk-07.png",
+  "correct_answer": "Pobrežie Slonoviny",
+  "alternative_answers": [
+   "Côte d'Ivoire",
+   "Ivory Coast"
+  ],
+  "possible_answers": null,
+  "topic": "Zemepis",
+  "category": "general",
+  "difficulty": "easy",
+  "explanation": "Krajina má meno podľa obchodu so slonovinou.",
+  "source_url": "https://en.wikipedia.org/wiki/Ivory_Coast",
+  "language": "sk",
+  "tags": [
+   "emoji"
+  ]
+ },
+ {
+  "id": "a5b6927d-81c9-54d2-a212-011fa0d98f7b",
+  "question": "Ktorá rozprávka je to?",
+  "type": "image",
+  "image_subtype": "emoji",
+  "media_url": "/api/v1/emoji/sk-08.png",
+  "correct_answer": "Soľ nad zlato",
+  "alternative_answers": [],
+  "possible_answers": null,
+  "topic": "Rozprávky",
+  "category": "general",
+  "difficulty": "easy",
+  "explanation": "Princezná povie otcovi, že ho má rada ako soľ.",
+  "source_url": "https://en.wikipedia.org/wiki/The_Salt_Prince",
+  "language": "sk",
+  "tags": [
+   "emoji"
+  ]
+ },
+ {
+  "id": "131a013e-1695-513d-b517-fcc217038c5f",
+  "question": "Ktoré porekadlo je to?",
+  "type": "image",
+  "image_subtype": "emoji",
+  "media_url": "/api/v1/emoji/sk-09.png",
+  "correct_answer": "Kúpiť mačku vo vreci",
+  "alternative_answers": [
+   "Mačka vo vreci",
+   "Kupovať mačku vo vreci",
+   "Kupovať mačku v mechu"
+  ],
+  "possible_answers": null,
+  "topic": "Slovenčina",
+  "category": "general",
+  "difficulty": "easy",
+  "explanation": "Hovorí sa to o nákupe naslepo.",
+  "source_url": "https://www.zones.sk/studentske-prace/frazeologicky-slovnik/16535-kupit-macku-vo-vreci-kupovat-macku-v-mechu/",
+  "language": "sk",
+  "tags": [
+   "emoji"
+  ]
+ },
+ {
+  "id": "15e3c386-ac90-5207-b972-009d83f55bcc",
+  "question": "Ktorý film je to?",
+  "type": "image",
+  "image_subtype": "emoji",
+  "media_url": "/api/v1/emoji/sk-10.png",
+  "correct_answer": "Mlčanie jahniat",
+  "alternative_answers": [
+   "The Silence of the Lambs"
+  ],
+  "possible_answers": null,
+  "topic": "Filmy",
+  "category": "general",
+  "difficulty": "easy",
+  "explanation": "Film získal päť hlavných Oscarov.",
+  "source_url": "https://en.wikipedia.org/wiki/The_Silence_of_the_Lambs_(film)",
+  "language": "sk",
+  "tags": [
+   "emoji"
+  ]
+ },
+ {
+  "id": "81f004d8-a0ab-5e3a-b05b-b5830ec1fbab",
+  "question": "Ktorá pesnička je to?",
+  "type": "image",
+  "image_subtype": "emoji",
+  "media_url": "/api/v1/emoji/sk-11.png",
+  "correct_answer": "Purple Rain",
+  "alternative_answers": [
+   "Fialový dážď"
+  ],
+  "possible_answers": null,
+  "topic": "Hudba",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "Prince ju vydal v roku 1984.",
+  "source_url": "https://en.wikipedia.org/wiki/Purple_Rain_(song)",
+  "language": "sk",
+  "tags": [
+   "emoji"
+  ]
+ },
+ {
+  "id": "431f919b-ca7e-5674-86d6-eb7451bf8487",
+  "question": "Ktorá kniha je to?",
+  "type": "image",
+  "image_subtype": "emoji",
+  "media_url": "/api/v1/emoji/sk-12.png",
+  "correct_answer": "Starec a more",
+  "alternative_answers": [
+   "The Old Man and the Sea"
+  ],
+  "possible_answers": null,
+  "topic": "Knihy",
+  "category": "general",
+  "difficulty": "easy",
+  "explanation": "Napísal ju Ernest Hemingway.",
+  "source_url": "https://en.wikipedia.org/wiki/The_Old_Man_and_the_Sea",
+  "language": "sk",
+  "tags": [
+   "emoji"
+  ]
+ },
+ {
+  "id": "5fa779e1-9ba7-5cd1-9843-32610a9378ad",
+  "question": "Ktorý film je to?",
+  "type": "image",
+  "image_subtype": "emoji",
+  "media_url": "/api/v1/emoji/sk-13.png",
+  "correct_answer": "Tisícročná včela",
+  "alternative_answers": [],
+  "possible_answers": null,
+  "topic": "Filmy",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "Juraj Jakubisko ho nakrútil podľa románu Petra Jaroša.",
+  "source_url": "https://en.wikipedia.org/wiki/The_Millennial_Bee",
+  "language": "sk",
+  "tags": [
+   "emoji"
+  ]
+ },
+ {
+  "id": "723ef410-3bcf-5118-9474-9f3efa09a8c3",
+  "question": "Ktoré príslovie je to?",
+  "type": "image",
+  "image_subtype": "emoji",
+  "media_url": "/api/v1/emoji/sk-14.png",
+  "correct_answer": "Dva razy meraj, raz strihaj",
+  "alternative_answers": [
+   "Dvakrát meraj, raz strihaj",
+   "Dvakrát meraj, raz rež",
+   "Dva razy meraj a raz strihaj",
+   "Dvakrát meraj a raz strihaj"
+  ],
+  "possible_answers": null,
+  "topic": "Slovenčina",
+  "category": "general",
+  "difficulty": "easy",
+  "explanation": "Radí dobre si vec premyslieť, kým ju urobíš.",
+  "source_url": "https://encyklopediapoznania.sk/clanok/4761/prislovia-porekadla-pranostiky-frazeologizmus",
+  "language": "sk",
+  "tags": [
+   "emoji"
+  ]
+ },
+ {
+  "id": "57484ef7-f4e4-51d6-8fdc-388bbc486db1",
+  "question": "Ktorý štát je to?",
+  "type": "image",
+  "image_subtype": "emoji",
+  "media_url": "/api/v1/emoji/sk-15.png",
+  "correct_answer": "Čierna Hora",
+  "alternative_answers": [
+   "Montenegro"
+  ],
+  "possible_answers": null,
+  "topic": "Zemepis",
+  "category": "general",
+  "difficulty": "easy",
+  "explanation": "Rovnaký význam má aj medzinárodný názov Montenegro.",
+  "source_url": "https://en.wikipedia.org/wiki/Montenegro",
+  "language": "sk",
+  "tags": [
+   "emoji"
+  ]
+ },
+ {
+  "id": "48a8f2cf-c772-59bf-8f28-5baf1a6dd0d7",
+  "question": "Ktorá pesnička je to?",
+  "type": "image",
+  "image_subtype": "emoji",
+  "media_url": "/api/v1/emoji/sk-16.png",
+  "correct_answer": "Hej, sokoly",
+  "alternative_answers": [
+   "Hej sokoly"
+  ],
+  "possible_answers": null,
+  "topic": "Hudba",
+  "category": "general",
+  "difficulty": "easy",
+  "explanation": "Spieva sa na Slovensku, v Poľsku aj na Ukrajine.",
+  "source_url": "https://en.wikipedia.org/wiki/Hej_Soko%C5%82y",
+  "language": "sk",
+  "tags": [
+   "emoji"
+  ]
+ },
+ {
+  "id": "a875481b-de59-5100-b793-1b4d75bdc791",
+  "question": "Ktorý film je to?",
+  "type": "image",
+  "image_subtype": "emoji",
+  "media_url": "/api/v1/emoji/sk-17.png",
+  "correct_answer": "Krotitelia duchov",
+  "alternative_answers": [
+   "Ghostbusters",
+   "Krotitelé duchů"
+  ],
+  "possible_answers": null,
+  "topic": "Filmy",
+  "category": "general",
+  "difficulty": "easy",
+  "explanation": "Prečiarknutého ducha majú hrdinovia aj na aute.",
+  "source_url": "https://creativereview.co.uk/ghostbusters-and-the-no-ghost-logo",
+  "language": "sk",
+  "tags": [
+   "emoji"
+  ]
+ },
+ {
+  "id": "b7543f67-7b64-5059-8587-813e3a0eb81e",
+  "question": "Ktorá rozprávka je to?",
+  "type": "image",
+  "image_subtype": "emoji",
+  "media_url": "/api/v1/emoji/sk-18.png",
+  "correct_answer": "Dlhý, Široký a Bystrozraký",
+  "alternative_answers": [
+   "Dlhý, Široký, Bystrozraký",
+   "Dlouhý, Široký a Bystrozraký"
+  ],
+  "possible_answers": null,
+  "topic": "Rozprávky",
+  "category": "general",
+  "difficulty": "medium",
+  "explanation": "Traja spoločníci pomôžu princovi vyslobodiť princeznú z moci čarodejníka.",
+  "source_url": "https://en.wikipedia.org/wiki/Long,_Broad_and_Sharpsight",
+  "language": "sk",
+  "tags": [
+   "emoji"
+  ]
+ },
+ {
+  "id": "59fdaf35-296a-5eed-8267-c86388596e74",
+  "question": "Ktoré slovenské mesto je to?",
+  "type": "image",
+  "image_subtype": "emoji",
+  "media_url": "/api/v1/emoji/sk-19.png",
+  "correct_answer": "Komárno",
+  "alternative_answers": [],
+  "possible_answers": null,
+  "topic": "Slovensko",
+  "category": "general",
+  "difficulty": "easy",
+  "explanation": "V Komárne je lodenica.",
+  "source_url": "https://en.wikipedia.org/wiki/Kom%C3%A1rno",
+  "language": "sk",
+  "tags": [
+   "emoji"
+  ]
+ },
+ {
+  "id": "5b99995c-66d0-557b-ad10-2fbc6b99239f",
+  "question": "Ktorá pesnička je to?",
+  "type": "image",
+  "image_subtype": "emoji",
+  "media_url": "/api/v1/emoji/sk-20.png",
+  "correct_answer": "Dancing Queen",
+  "alternative_answers": [
+   "Tancujúca kráľovná"
+  ],
+  "possible_answers": null,
+  "topic": "Hudba",
+  "category": "general",
+  "difficulty": "easy",
+  "explanation": "Skupina ABBA ju vydala v roku 1976.",
+  "source_url": "https://en.wikipedia.org/wiki/Dancing_Queen",
+  "language": "sk",
+  "tags": [
+   "emoji"
+  ]
+ },
+ {
+  "id": "5c3d9a4d-8548-5d1e-bc55-fc4cd91d8bbf",
+  "question": "Ktorý film je to?",
+  "type": "image",
+  "image_subtype": "emoji",
+  "media_url": "/api/v1/emoji/sk-21.png",
+  "correct_answer": "Tri oriešky pre Popolušku",
+  "alternative_answers": [
+   "Tři oříšky pro Popelku"
+  ],
+  "possible_answers": null,
+  "topic": "Filmy",
+  "category": "general",
+  "difficulty": "easy",
+  "explanation": "Film z roku 1973 vznikol v spolupráci Československa a východného Nemecka.",
+  "source_url": "https://en.wikipedia.org/wiki/Three_Wishes_for_Cinderella_(1973_film)",
+  "language": "sk",
+  "tags": [
+   "emoji"
+  ]
+ }
+]

@@ -9,6 +9,7 @@ the TTS cache key matches across them.
 from typing import Any, Dict, Optional
 
 from ..client_capabilities import OPTION_LABELS, has_capability
+from ..emoji.library import spoken_pictures
 from ..evaluation.mcq_matcher import label_scheme, option_labels, spoken_label
 
 
@@ -16,6 +17,7 @@ def spoken_question_text(
     question_text: str,
     possible_answers: Optional[Dict[str, Any]] = None,
     session: Any = None,
+    media_url: Optional[str] = None,
 ) -> str:
     """Stem plus read-aloud MCQ options ("a: … b: …"); stem alone otherwise.
 
@@ -26,7 +28,13 @@ def spoken_question_text(
     en "First: … Second: …"; founder 2026-12-07). Every other
     session hears the keys exactly as before, so its text (and TTS cache key)
     is unchanged.
+
+    #269: an emoji puzzle (known by its ``media_url``) starts with the names of
+    its pictures, so it can be played without looking. Every caller passes the
+    URL, or the warmed-up audio would not be the one the phone asks for.
     """
+    if pictures := spoken_pictures(media_url):
+        question_text = f"{pictures} {question_text}"
     if not possible_answers:
         return question_text
     labels: Dict[str, str] = {key: key for key in possible_answers}

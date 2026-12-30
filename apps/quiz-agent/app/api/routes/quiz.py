@@ -350,6 +350,7 @@ async def start_quiz(
                         translated_question_dict["question"],
                         translated_question_dict.get("possible_answers"),
                         session,
+                        translated_question_dict.get("media_url"),
                     ),
                     session.language,
                 )

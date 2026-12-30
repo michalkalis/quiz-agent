@@ -236,7 +236,8 @@ class Question(BaseModel):
     # Media (for audio/image/video types)
     media_url: Optional[str] = Field(None, description="URL to audio/image/video file")
     image_subtype: Optional[str] = Field(
-        None, description="Image question subtype: silhouette | blind_map | hint_image"
+        None,
+        description="Image question subtype: silhouette | blind_map | hint_image | emoji",
     )
     media_duration_seconds: Optional[int] = Field(
         None, description="Duration for audio/video"

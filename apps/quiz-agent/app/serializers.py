@@ -11,6 +11,7 @@ from quiz_shared.models.question import PublicQuestion, Question
 from quiz_shared.models.session import QuizSession
 from quiz_shared.utils.text_normalization import normalize_text
 
+from .emoji.library import public_url
 from .evaluation.mcq_matcher import option_labels
 from .review_badge import apply_review_badge
 from .sounds.library import media_credit
@@ -63,6 +64,8 @@ def question_to_dict(question: Question) -> Dict[str, Any]:
     public = PublicQuestion.from_question(question)
     if question.type == "audio":
         public.media_credit = media_credit(question.media_url)
+    elif question.type == "image":
+        public.media_url = public_url(question.media_url)
     return _with_option_labels(public.model_dump())
 
 

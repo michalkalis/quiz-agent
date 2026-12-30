@@ -185,3 +185,88 @@ async def test_start_prefetch_uses_the_session_language():
 
     assert SK_STEM not in provider.calls
     assert any("tisícdeväťsto" in c for c in provider.calls)
+
+
+PUZZLE_SPOKEN = "Komár, šípka, somár. Ktoré porekadlo je to?"
+
+
+def _puzzle() -> Question:
+    return _question("q_next", "Ktoré porekadlo je to?").model_copy(
+        update={
+            "type": "image",
+            "image_subtype": "emoji",
+            "media_url": "/api/v1/emoji/sk-02.png",
+            "language": "sk",
+        }
+    )
+
+
+async def test_an_emoji_puzzle_is_synthesized_once_from_start_to_playback():
+    """#269: the voice names the pictures first. Warming up the bare question
+    would pay for audio nobody hears and make the player wait for the real one."""
+    service, provider = _service()
+    manager = SessionManager()
+    session = await manager.create_session(user_id="u_owner")
+    session.language = "sk"
+    session.include_emoji = True
+    await manager.update_session(session)
+    retriever = MagicMock()
+    retriever.get_next_question = AsyncMock(return_value=_puzzle())
+    retriever.get = AsyncMock(return_value=_puzzle())
+    owner = AuthSubject(subject_id="u_owner", is_legacy=False, authenticated=True)
+
+    await start_quiz(
+        request=_Req(),
+        session_id=session.session_id,
+        body=StartQuizRequest(),
+        session_manager=manager,
+        question_retriever=retriever,
+        usage_tracker=None,
+        translation_service=None,
+        tts_service=service,
+        audio=True,
+        subject=owner,
+    )
+    await _drain_prefetch()
+    await get_question_audio(
+        request=_Req(),
+        session_id=session.session_id,
+        session_manager=manager,
+        tts_service=service,
+        question_retriever=retriever,
+        translation_service=None,
+        subject=owner,
+    )
+
+    assert provider.calls == [PUZZLE_SPOKEN]
+
+
+async def test_the_next_emoji_puzzle_is_warmed_up_with_its_pictures():
+    service, provider = _service()
+    session = await SessionManager().create_session()
+    session.language = "sk"
+    session.transition(to=SessionPhase.ASKING, caller="test")
+    session.current_question_id = "q_current"
+    session.asked_question_ids = ["q_current"]
+    input_parser = MagicMock()
+    input_parser.parse = AsyncMock(
+        return_value=[{"intent_type": "answer", "extracted_data": {"answer": "1969"}}]
+    )
+    retriever = MagicMock()
+    retriever.get = AsyncMock(return_value=_question("q_current", "Kedy?"))
+    retriever.get_next_question = AsyncMock(return_value=_puzzle())
+    evaluator = MagicMock(evaluate=AsyncMock(return_value=("correct", 1.0)))
+    flow = QuizFlowService(
+        session_manager=AsyncMock(),
+        input_parser=input_parser,
+        question_retriever=retriever,
+        answer_evaluator=evaluator,
+        tts_service=service,
+        usage_tracker=None,
+        translation_service=None,
+    )
+
+    await flow.process_answer(session=session, answer_text="1969", include_audio=True)
+    await _drain_prefetch()
+
+    assert PUZZLE_SPOKEN in provider.calls

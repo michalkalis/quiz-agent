@@ -169,6 +169,9 @@ async def create_session(
         session.include_sounds = body.include_sounds and await app_switches.is_on(
             get_settings(), auth_sessionmaker, "sound_questions_enabled"
         )
+        session.include_emoji = await app_switches.is_on(
+            get_settings(), auth_sessionmaker, "emoji_questions_enabled"
+        )
         session.skip_local_questions = body.skip_local_questions
         # TestFlight builds may see pending_review questions (founder rule,
         # 2026-08-28); the value is whitelisted so a garbage header can never

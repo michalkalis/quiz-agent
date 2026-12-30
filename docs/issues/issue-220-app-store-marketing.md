@@ -143,6 +143,9 @@ Kandidáti na štart (nie finál, doplní 220.2):
   Od 2026-12-29 aj hodnotenie otázok jedným ťuknutím (founder schválil, PR 1371; krok `rated` v `web_daily`), nech máme spätnú väzbu na otázky bez písania.
   Oslovenia (podcast, médiá, organizátori kvízov) founder 2026-12-29 odložil: najprv poriadne otestovať, získať viac hráčov appky a spätnú väzbu, na komunikáciu nemá kapacitu. Znova až keď to otvorí on. 12. 1. vyhodnotiť (cieľ 60 % dohrá).
 
+- [x] **220.16 Audit dizajnu webu** · agent, founder schválil 2026-12-30
+  Malé opravy na všetkých stránkach (PR 1385: správnych 150 otázok zadarmo, kontakt na podpore hore, čistejšie témy a denný kvíz) a kratší úvod: na mobile je otázka na hranie na prvej obrazovke, denný kvíz je pri tlačidle App Store, odkaz na betu len dole, bez častí „Pred začiatkom“, „Na konci“ a „Kde sa dá hrať“.
+
 ## Otázky pre foundera
 
 1. **Názov v obchode:** pridať k „Trubbo“ popis, napr. „Trubbo: Hlasový kvíz“ (sk/cs) a „Trubbo: Voice Trivia Quiz“ (en)? Na ploche iPhonu ostane „Trubbo“. *Odporúčam áno, názov je najsilnejšie pole a dnes je takmer prázdny.*

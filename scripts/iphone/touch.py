@@ -9,8 +9,8 @@ import os
 import subprocess
 import sys
 import time
-from pathlib import Path
 import urllib.request as r
+from pathlib import Path
 
 B = "http://127.0.0.1:8100"
 

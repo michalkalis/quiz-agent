@@ -15,7 +15,7 @@ Find what changed (`git diff --stat origin/main...HEAD` plus uncommitted files) 
 | `apps/ios-app/**` | `apps/ios-app/.claude/skills/verify/SKILL.md` | **no** | yes (Xcode, simulator) |
 | `apps/website/**` | `apps/website/.claude/skills/verify/SKILL.md` | yes | yes |
 | `packages/shared/**` | both backend recipes; an API model change also needs `/verify-api` | yes | yes |
-| `apps/social-studio/**` | no recipe yet: `npm test && npm run typecheck`, render the changed composition, look at it | not tried | yes |
+| `apps/social-studio/**` | no recipe yet: `npm test && npm run typecheck`, render the changed composition, look at it (cloud: pass `browserExecutable` /opt/pw-browsers/chromium_headless_shell; no voice, no prod rows) | yes | yes |
 | `infra/**`, `.github/workflows/**`, scripts | run the script or its dry run; a workflow counts as verified only by its own run on the PR | depends | depends |
 
 Cloud thread and the recipe says Mac: do what the cloud can do, push the branch, then ask the project to continue in a thread on the Mac (`docs/setup/claude-projects.md`). Do not stop at "tests pass".

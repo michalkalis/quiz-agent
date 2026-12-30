@@ -1,17 +1,13 @@
-// End card shared by the Pinned launch reel and the AppDemo reel: monkey, "Trubbo",
-// tagline, App Store badge (English only; sk/cs show the line) and `copy.soon`.
+// End card shared by the Pinned launch reel and the AppDemo reel: the same card as the question reels (ReelParts), with
+// an optional big word above it. No App Store badge: in a video nobody can tap it, and it repeated the line under it.
 import React from 'react';
-import {AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {COPY} from './copy';
+import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {TitleText} from './DemoCaptions';
-import {Monkey} from './Monkey';
-import {SAFE} from './ReelParts';
-import {INK, SURF, tintFor} from './theme';
+import {EndCardBody} from './ReelParts';
+import {INK, tintFor} from './theme';
 import type {Language} from './types';
 
 export const END_CARD_S = 3.2;
-/** Same inset on both sides (the wider one), so the card is centred on the frame, not on the asymmetric safe area. */
-const SIDE = Math.max(SAFE.left, SAFE.right);
 
 export const END_TINT = tintFor('science-nature');
 
@@ -46,24 +42,11 @@ const EndWord: React.FC<{text: string; size: number}> = ({text, size}) => {
 
 /** Fades in over whatever is underneath; place it in a Sequence of `frames` frames. */
 export const EndCard: React.FC<{language: Language; frames: number; word?: string; wordSize?: number}> = ({language, frames, word, wordSize = 160}) => {
-	const copy = COPY[language];
 	return (
 		<Fade frames={frames} bg={END_TINT.bg} out={false}>
-			<AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', flexDirection: 'column', gap: word ? 40 : 56, padding: `${SAFE.top}px ${SIDE}px ${SAFE.bottom - 120}px ${SIDE}px`}}>
+			<EndCardBody language={language} color={INK}>
 				{word ? <EndWord text={word} size={wordSize} /> : null}
-				<div style={{width: 340, height: 340, borderRadius: 170, background: SURF, display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-					<Monkey size={260} mood="happy" />
-				</div>
-				<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20}}>
-					<div style={{fontSize: 120, fontWeight: 800, color: INK, letterSpacing: -2}}>Trubbo</div>
-					<div style={{fontSize: 60, fontWeight: 700, lineHeight: 1.1, textAlign: 'center', color: INK}}>{copy.tagline}</div>
-					{/* Apple's badge exists in English here; sk/cs show the line only. */}
-					{language === 'en' ? (
-						<Img src={staticFile('store/app-store-badge.svg')} style={{height: 120, marginTop: 40}} />
-					) : null}
-					<div style={{fontSize: 44, fontWeight: 600, color: INK, opacity: 0.85, marginTop: language === 'en' ? 12 : 32}}>{copy.soon}</div>
-				</div>
-			</AbsoluteFill>
+			</EndCardBody>
 		</Fade>
 	);
 };

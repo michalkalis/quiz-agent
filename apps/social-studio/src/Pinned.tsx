@@ -8,6 +8,7 @@ import {COPY} from './copy';
 import {END_CARD_S, EndCard, Fade} from './EndCard';
 import {Monkey} from './Monkey';
 import {SAFE} from './ReelParts';
+import {typeset} from './text';
 import {FONT, INK, SURF, tintFor} from './theme';
 import type {Language} from './types';
 
@@ -53,7 +54,7 @@ export const Pinned: React.FC<PinnedProps> = ({language, shots, line}) => {
 						<div style={{width: 340, height: 340, borderRadius: 170, background: SURF, display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
 							<Monkey size={260} mood="happy" />
 						</div>
-						<div style={{fontSize: 96, fontWeight: 800, lineHeight: 1.08, textAlign: 'center', color: INK, letterSpacing: -1.5}}>{line ?? copy.live}</div>
+						<div style={{fontSize: 96, fontWeight: 800, lineHeight: 1.08, textAlign: 'center', color: INK, letterSpacing: -1.5}}>{typeset(line ?? copy.live)}</div>
 					</AbsoluteFill>
 				</Fade>
 			</Sequence>

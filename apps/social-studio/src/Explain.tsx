@@ -10,7 +10,7 @@ import {FONT, INK, INK2, OK, SURF} from './theme';
 import {VOICE_RATE} from './timing';
 import type {ExplainStyle, ExplainTrack, ReelQuestion, TimedWord} from './types';
 
-const CARD = {background: SURF, borderRadius: 44, boxShadow: '0 22px 44px rgba(17,18,22,.18)'} as const;
+const CARD = {background: SURF, borderRadius: 44} as const;
 
 /** Index of the word being said at `t` (ms from the explanation start), -1 before the first. */
 const wordAt = (words: TimedWord[], t: number) => {

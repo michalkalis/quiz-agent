@@ -1,6 +1,6 @@
 # Skúška: verné vygenerované zvuky
 
-Krok 267.5 v [#267 — zvukové otázky](../../../issues/issue-267-sound-questions.md). Stav 2026-12-30: 18 zvukov vygenerovaných (model `eleven_text_to_sound_v3`, 1 440 kreditov, 80 za zvuk), founder ohodnotil, podmienka úspechu splnená. Tri otázky dostali skutočné nahrávky, ktoré čakajú na jeho vypočutie.
+Krok 267.5 v [#267 — zvukové otázky](../../../issues/issue-267-sound-questions.md). Stav 2026-12-30: 18 zvukov vygenerovaných (model `eleven_text_to_sound_v3`, 1 440 kreditov, 80 za zvuk), founder ohodnotil, podmienka úspechu splnená. Zo skutočných nahrávok schválil modem a Geigerov prístroj, písací stroj zamietol („nesedí mi zvuk“).
 
 **Otázka skúšky:** znie vygenerovaný zvuk skutočnej veci tak verne, že sa z neho dá odpoveď spoznať? Syntetická siréna v prvej skúške v tomto zlyhala.
 

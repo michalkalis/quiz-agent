@@ -2,7 +2,6 @@
 Geography
 0
 z 10
-Správne 1 · Nesprávne 1 · Preskočené 1
 Najťažšia uhádnutá: Paris
 Otázky
 Prehraj súhrn
@@ -17,7 +16,6 @@ Four
 # identifiers
 recap.close
 recap.hero
-completion.breakdown
 recap.highlight
 recap.cards
 recap.playSummary

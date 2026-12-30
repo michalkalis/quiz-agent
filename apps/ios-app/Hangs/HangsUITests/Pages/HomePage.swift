@@ -52,7 +52,7 @@ struct HomePage {
         }
     }
 
-    /// Opens "All quiz settings" (question count, language, when to show answers).
+    /// Opens "More settings" (question count, language, when to show answers).
     func openAllSettings(scenario: String) {
         let toggle = app.buttons["home.allSettings"]
         if !toggle.isHittable { app.swipeUp() }

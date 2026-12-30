@@ -29,7 +29,7 @@ struct HomeSetupSection<AboveCard: View>: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State var showsAllSettings: Bool
 
-    /// `startsExpanded`: "All quiz settings" opens with the screen (tests and previews).
+    /// `startsExpanded`: "More settings" opens with the screen (tests and previews).
     init(
         viewModel: QuizViewModel,
         tilesTouched: Binding<Bool>,

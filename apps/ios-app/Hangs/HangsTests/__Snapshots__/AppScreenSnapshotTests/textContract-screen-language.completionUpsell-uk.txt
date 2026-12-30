@@ -2,7 +2,6 @@
 Geography
 7.5
 з 10
-Правильно 7 · Неправильно 3 · Пропущено 0
 Найважче вгадане: Answer 10
 Безплатні питання закінчуються
 Цього місяця в тебе залишається 4 безплатного питання.
@@ -33,7 +32,6 @@ Answer 10
 # identifiers
 completion.close
 completion.score
-completion.breakdown
 completion.highlight
 completion.cards
 completion.upsell

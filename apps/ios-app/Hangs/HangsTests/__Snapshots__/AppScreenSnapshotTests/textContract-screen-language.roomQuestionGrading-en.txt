@@ -6,6 +6,7 @@ P
 Peťo
 SCIENCE & NATURE
 Which planet has the most known moons?
+0 s
 Answer locked
 Jupiter
 The others see it after the question.
@@ -19,7 +20,7 @@ question.counter
 room.question.players
 question.category
 question.text
-room.question.bar
+question.countdown
 room.answer.locked
 room.answer.answeredBy
 room.question.grading

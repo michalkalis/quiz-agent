@@ -303,10 +303,10 @@ struct QuestionViewListenBarPresenceTests {
             }
         }
 
-        let room = RoomListenBar(phase: .thinking(remaining: 12, total: 30), secondsLeft: nil, showsMicOff: false)
-        try await ViewHosting.host(room) {
-            #expect(throws: Never.self, "control: the same lookup must find the bar in Room") {
-                try room.inspect().find(viewWithAccessibilityIdentifier: "listen-bar")
+        let bar = QuestionListenBar(phase: .thinking(remaining: 12, total: 30))
+        try await ViewHosting.host(bar) {
+            #expect(throws: Never.self, "control: the same lookup must find a bar that is drawn") {
+                try bar.inspect().find(viewWithAccessibilityIdentifier: "listen-bar")
             }
         }
     }

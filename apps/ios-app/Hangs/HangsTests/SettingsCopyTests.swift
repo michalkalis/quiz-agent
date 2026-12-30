@@ -5,8 +5,8 @@
 //  #200 — TF test of the redesign (2026-10-12), Settings copy.
 //
 //  Why these tests matter:
-//  - Settings rows whose effect is not obvious from the title (voice commands,
-//    voice hints, auto-confirm, recording sounds, read aloud) must say what they
+//  - Settings rows whose effect is not obvious from the title (voice hints,
+//    auto-confirm, recording sounds, read aloud) must say what they
 //    do, in words a driver understands. A row that only repeats its title, names
 //    a "listening bar" nobody sees, or promises "scores" while it mutes every
 //    voice is the bug the founder found on the TestFlight build.
@@ -47,7 +47,7 @@ struct SettingsCopyTests {
     @Test("voice rows say what they do instead of repeating the title or naming a listening bar")
     func voiceRowsExplainThemselves() async throws {
         let texts = try await settingsTexts()
-        #expect(texts.contains("Control the quiz by voice, without tapping"))
+        #expect(!texts.contains("Control the quiz by voice, without tapping"), "\"Voice commands\" says it already")
         #expect(texts.contains("Show the voice commands you can say"))
         #expect(!texts.contains("Hands-free voice commands"), "the old subtitle only repeated the title")
         #expect(!texts.contains { $0.localizedCaseInsensitiveContains("listening bar") })

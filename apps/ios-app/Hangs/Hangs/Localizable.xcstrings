@@ -3060,30 +3060,6 @@
         }
       }
     },
-    "All quiz settings" : {
-      "comment" : "Home: low-key disclosure that opens question count, language and when to show answers",
-      "extractionState" : "manual",
-      "localizations" : {
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Všetky nastavenia kvízu"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Všechna nastavení kvízu"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Усі налаштування вікторини"
-          }
-        }
-      }
-    },
     "ANSWER BY VOICE" : {
       "extractionState" : "stale",
       "comment" : "A title for a page that describes how to use Trubbo to answer questions by voice.",
@@ -5058,34 +5034,6 @@
         }
       }
     },
-    "Commands are spoken in English by default — Slovak command words can be enabled in Settings." : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Povely říkáš ve výchozím nastavení anglicky. Když v Nastavení přepneš jazyk kvízu na češtinu, říkáš je česky."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Povely hovoríš predvolene po anglicky. Keď v Nastaveniach prepneš jazyk kvízu na slovenčinu, hovoríš ich po slovensky."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Commands are spoken in English by default. Set your quiz language to Slovak or Czech in Settings to speak them in that language."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "За замовчуванням команди кажеш англійською. Якщо в Налаштуваннях перемкнеш мову вікторини на українську, кажеш їх українською."
-          }
-        }
-      }
-    },
     "Commands while the question is read" : {
       "localizations" : {
         "cs" : {
@@ -5267,29 +5215,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Продовж у телефоні"
-          }
-        }
-      }
-    },
-    "Control the quiz by voice, without tapping" : {
-      "comment" : "Subtitle of the Voice commands settings toggle: what it does.",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ovládej kvíz hlasem, bez klepání"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ovládaj kvíz hlasom, bez ťukania"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Керуй вікториною голосом, без натискань"
           }
         }
       }
@@ -15331,34 +15256,6 @@
         }
       }
     },
-    "Questions per session" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Počet otázek v kvízu"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Počet otázok v kvíze"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Questions per quiz"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Кількість питань у вікторині"
-          }
-        }
-      }
-    },
     "Questions read by" : {
       "localizations" : {
         "cs" : {
@@ -15423,28 +15320,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Питання, відповіді й голос"
-          }
-        }
-      }
-    },
-    "Questions, voice and the whole app" : {
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otázky, hlas i celá appka"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otázky, hlas aj celá appka"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Питання, голос і весь застосунок"
           }
         }
       }
@@ -20383,29 +20258,6 @@
         }
       }
     },
-    "The others see your answer after the question." : {
-      "comment" : "Hra spolu (#212)",
-      "localizations" : {
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ostatní uvidia tvoju odpoveď až po otázke."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ostatní uvidí tvou odpověď až po otázce."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Інші побачать твою відповідь лише після питання."
-          }
-        }
-      }
-    },
     "The pack product isn't available right now. Please try again later." : {
       "comment" : "Pack purchase error: App Store returned no product for the custom-pack id",
       "localizations" : {
@@ -24234,30 +24086,6 @@
         }
       }
     },
-    "language" : {
-      "comment" : "Label for the section of the settings view that lets the user change the app's language.",
-      "isCommentAutoGenerated" : true,
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "jazyk"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "jazyk"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "мова"
-          }
-        }
-      }
-    },
     "left Trubbo during %lld questions" : {
       "comment" : "Hra spolu (#212)",
       "localizations" : {
@@ -26159,30 +25987,6 @@
         }
       }
     },
-    "Correct %lld · Wrong %lld · Skipped %lld" : {
-      "comment" : "One-line breakdown under the final score: right, wrong and skipped counts",
-      "extractionState" : "manual",
-      "localizations" : {
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Správně %lld · Nesprávně %lld · Přeskočeno %lld"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Správne %lld · Nesprávne %lld · Preskočené %lld"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Правильно %lld · Неправильно %lld · Пропущено %lld"
-          }
-        }
-      }
-    },
     "New" : {
       "comment" : "#249.1: small gray line under a free rotating extra category in the category list, no end date announced",
       "localizations" : {
@@ -26753,6 +26557,30 @@
           }
         }
       }
+    },
+    "More settings" : {
+      "localizations" : {
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Další nastavení"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ďalšie nastavenia"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Інші налаштування"
+          }
+        }
+      },
+      "comment" : "Home: low-key disclosure that opens question count, language and when to show answers",
+      "extractionState" : "manual"
     }
   },
   "version" : "1.1"

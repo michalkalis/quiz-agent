@@ -8,12 +8,12 @@ nebo si dokup hlasové odpovědi bez předplatného
 Hlasový balíček 100
 Jednorázový nákup · nikdy nevyprší
 €2.99
-Kup Hlasový balíček 100 za €2.99
 Obnov nákupy
 Obnovuje se automaticky, dokud ho nezrušíš. Zrušit můžeš kdykoli v Nastavení.
 Zásady ochrany soukromí
 ·
 Podmínky používání
+Kup Hlasový balíček 100 za €2.99
 # identifiers
 paywall-close-x-button
 paywall.icon
@@ -22,8 +22,8 @@ paywall.subtitle
 paywall.unlimitedLine
 paywall-plan-monthly
 paywall-plan-pack
-paywall-purchase-button
 paywall-restore-button
 paywall.legal
 paywall.privacyPolicy
 paywall.termsOfUse
+paywall-purchase-button

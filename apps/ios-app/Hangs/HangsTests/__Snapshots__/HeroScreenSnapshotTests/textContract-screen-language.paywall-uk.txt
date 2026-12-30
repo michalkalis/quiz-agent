@@ -8,12 +8,12 @@ Trubbo Plus
 Набір зі 100 питань
 Разова покупка · без терміну дії
 €2.99
-Оформи Trubbo Plus за €4.99 / місяць
 Віднови покупки
 Підписка поновлюється автоматично, доки ти її не скасуєш. Скасувати можна будь-коли в Параметрах.
 Політика конфіденційності
 ·
 Умови використання
+Оформи Trubbo Plus за €4.99 / місяць
 # identifiers
 paywall-close-x-button
 paywall.icon
@@ -22,8 +22,8 @@ paywall.subtitle
 paywall.countdownPill
 paywall-plan-monthly
 paywall-plan-pack
-paywall-purchase-button
 paywall-restore-button
 paywall.legal
 paywall.privacyPolicy
 paywall.termsOfUse
+paywall-purchase-button

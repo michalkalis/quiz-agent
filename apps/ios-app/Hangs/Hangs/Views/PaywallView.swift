@@ -43,6 +43,7 @@ struct PaywallView: View {
     /// Analytics: the paywall is open and the store returned no products.
     let onProductsMissing: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var selectedPlan: PaywallPlan
     @State private var reportedProductsMissing = false
 
@@ -106,55 +107,41 @@ struct PaywallView: View {
 
     // MARK: - z8TS6 — Subscription paywall (plan picker)
 
+    /// The offer scrolls, the button that buys is pinned under it: on the
+    /// smallest iPhone the offer is taller than the screen and the button used
+    /// to be cut off.
     private var paywallBody: some View {
-        // The CTA stack sits at the bottom while everything fits and follows
-        // the content when it doesn't (large text); the reader is outside the
-        // scroll view, so measuring never feeds its own layout.
         GeometryReader { viewport in
+            let pinsDetails = viewport.size.height >= Metrics.roomyHeight && !dynamicTypeSize.isAccessibilitySize
             ScrollView {
-                paywallContent
-                    .padding(.horizontal, Theme.Hangs.Spacing.md)
-                    .padding(.bottom, Theme.Hangs.Spacing.md)
-                    .frame(minHeight: viewport.size.height, alignment: .top)
+                Group {
+                    switch storeManager.purchaseState {
+                    case let .success(productID):
+                        purchaseSuccessBlock(productID: productID)
+                            .padding(.vertical, Theme.Hangs.Spacing.xxl)
+                            .frame(minHeight: viewport.size.height)
+                    case .activating:
+                        // #102 finding 4: RC confirmed the purchase but the server
+                        // `/usage` mirror hasn't caught up yet: show "finishing
+                        // activation" instead of claiming the entitlement is fully
+                        // live. Does not auto-dismiss (unlike `.success`); the user
+                        // can close manually, and later reconcile passes
+                        // (launch/foreground, next paywall open) catch it up.
+                        activatingBlock
+                            .padding(.vertical, Theme.Hangs.Spacing.xxl)
+                            .frame(minHeight: viewport.size.height)
+                    default:
+                        offerContent(pinsDetails: pinsDetails)
+                    }
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, Theme.Hangs.Spacing.md)
+            }
+            .safeAreaBar(edge: .bottom) {
+                if showsOffer { pinnedCTA(withDetails: pinsDetails) }
             }
             .scrollBounceBehavior(.basedOnSize)
             .scrollIndicators(.hidden)
-        }
-                    // #102 finding 4: RC confirmed the purchase but the server
-                    // `/usage` mirror hasn't caught up yet — show "finishing
-                    // activation" instead of claiming the entitlement is fully
-                    // live. Does not auto-dismiss (unlike `.success` below);
-                    // the user can close manually, and later reconcile passes
-                    // (launch/foreground, next paywall open) catch it up.
-    }
-
-    @ViewBuilder
-    private var paywallContent: some View {
-        VStack(spacing: Theme.Hangs.Spacing.md) {
-            if case let .success(productID) = storeManager.purchaseState {
-                Spacer(minLength: Theme.Hangs.Spacing.xxl)
-                purchaseSuccessBlock(productID: productID)
-                Spacer(minLength: Theme.Hangs.Spacing.xxl)
-            } else if case .activating = storeManager.purchaseState {
-                Spacer(minLength: Theme.Hangs.Spacing.xxl)
-                activatingBlock
-                Spacer(minLength: Theme.Hangs.Spacing.xxl)
-            } else {
-                paywallIconCircle
-
-                paywallHeroBlock
-
-                if let resetDate = limitError?.resetDate {
-                    CountdownPill(resetDate: resetDate, isSubscriber: !subscriptionOffered)
-                }
-
-                planPicker
-                    .padding(.top, Theme.Hangs.Spacing.xs)
-
-                Spacer(minLength: Theme.Hangs.Spacing.sm)
-
-                paywallCTAStack
-            }
         }
         .onAppear { storeManager.resetPurchaseState() }
         // Show the confirmation beat, then close — the paywall owns its own
@@ -168,6 +155,49 @@ struct PaywallView: View {
             guard !Task.isCancelled else { return }
             onDismiss()
         }
+    }
+
+    private var showsOffer: Bool {
+        switch storeManager.purchaseState {
+        case .success, .activating: false
+        default: true
+        }
+    }
+
+    private func offerContent(pinsDetails: Bool) -> some View {
+        VStack(spacing: Theme.Hangs.Spacing.md) {
+            paywallIconCircle
+
+            paywallHeroBlock
+
+            if let resetDate = limitError?.resetDate {
+                CountdownPill(resetDate: resetDate, isSubscriber: !subscriptionOffered)
+            }
+
+            planPicker
+                .padding(.top, Theme.Hangs.Spacing.xs)
+
+            if !pinsDetails {
+                ctaDetails
+            }
+        }
+        .padding(.bottom, Theme.Hangs.Spacing.sm)
+    }
+
+    /// On a small phone, and at the largest text sizes, the small print would
+    /// hide the offer itself: it scrolls with it and only the button, with the
+    /// store's answer under it, stays pinned.
+    private func pinnedCTA(withDetails: Bool) -> some View {
+        VStack(spacing: Theme.Hangs.Spacing.xs) {
+            ctaButton
+            if withDetails {
+                ctaDetails
+            }
+            purchaseNotices
+        }
+        .padding(.horizontal, Theme.Hangs.Spacing.md)
+        .padding(.top, Theme.Hangs.Spacing.sm)
+        .padding(.bottom, Theme.Hangs.Spacing.md)
     }
 
     // MARK: - Purchase success
@@ -496,6 +526,9 @@ struct PaywallView: View {
     }
 
     private enum Metrics {
+        /// Room for the whole offer and the pinned small print: every current
+        /// iPhone, not the 667 pt ones.
+        static let roomyHeight: CGFloat = 640
         static let planMinHeight: CGFloat = 80
         static let packMinHeight: CGFloat = 72
         static let pricePillHeight: CGFloat = 30
@@ -541,10 +574,9 @@ struct PaywallView: View {
         .accessibilityIdentifier("paywall-purchase-button")
     }
 
-    private var paywallCTAStack: some View {
+    /// Restore, the legal line and the links.
+    private var ctaDetails: some View {
         VStack(spacing: Theme.Hangs.Spacing.xs) {
-            ctaButton
-
             HangsGhostButton(
                 title: "Restore purchases",
                 color: Theme.Hangs.Colors.blueText,
@@ -561,30 +593,6 @@ struct PaywallView: View {
             // #179 finding 9: "Maybe tomorrow" is gone from both variants — the
             // ✕ in the brand row is the one way out, so there is exactly one
             // dismiss affordance instead of two competing ones.
-
-            if let error = storeManager.purchaseError {
-                Text(error)
-                    .font(.hangsCaption.weight(.semibold))
-                    .foregroundStyle(Theme.Hangs.Colors.error)
-                    .multilineTextAlignment(.center)
-                    .accessibilityIdentifier("paywall.purchaseError")
-            }
-
-            if storeManager.purchaseState == .pending {
-                Text("Purchase is awaiting approval. You'll get access as soon as it's approved.")
-                    .font(.hangsCaption.weight(.semibold))
-                    .foregroundStyle(Theme.Hangs.Colors.muted)
-                    .multilineTextAlignment(.center)
-                    .accessibilityIdentifier("paywall.pendingNotice")
-            }
-
-            if storeManager.purchaseState == .nothingToRestore {
-                Text("No previous purchase found for this Apple Account.")
-                    .font(.hangsCaption.weight(.semibold))
-                    .foregroundStyle(Theme.Hangs.Colors.muted)
-                    .multilineTextAlignment(.center)
-                    .accessibilityIdentifier("paywall.nothingToRestore")
-            }
 
             // App Store review requirement: auto-renew disclosure (z8TS6 legal).
             // Only while a subscription is on offer.
@@ -608,6 +616,34 @@ struct PaywallView: View {
             }
             .font(.hangsCaption.weight(.semibold))
             .foregroundStyle(Theme.Hangs.Colors.muted)
+        }
+    }
+
+    /// What the store answered: an error, a purchase waiting for approval, or
+    /// nothing to restore.
+    @ViewBuilder private var purchaseNotices: some View {
+        if let error = storeManager.purchaseError {
+            Text(error)
+                .font(.hangsCaption.weight(.semibold))
+                .foregroundStyle(Theme.Hangs.Colors.error)
+                .multilineTextAlignment(.center)
+                .accessibilityIdentifier("paywall.purchaseError")
+        }
+
+        if storeManager.purchaseState == .pending {
+            Text("Purchase is awaiting approval. You'll get access as soon as it's approved.")
+                .font(.hangsCaption.weight(.semibold))
+                .foregroundStyle(Theme.Hangs.Colors.muted)
+                .multilineTextAlignment(.center)
+                .accessibilityIdentifier("paywall.pendingNotice")
+        }
+
+        if storeManager.purchaseState == .nothingToRestore {
+            Text("No previous purchase found for this Apple Account.")
+                .font(.hangsCaption.weight(.semibold))
+                .foregroundStyle(Theme.Hangs.Colors.muted)
+                .multilineTextAlignment(.center)
+                .accessibilityIdentifier("paywall.nothingToRestore")
         }
     }
 

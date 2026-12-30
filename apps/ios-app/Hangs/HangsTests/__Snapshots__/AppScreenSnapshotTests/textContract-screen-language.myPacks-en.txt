@@ -1,6 +1,5 @@
 # texts
 30
-Delivered
 Famous bridges of the world and the engineers who built them
 English
 Played 4 / 30
@@ -23,8 +22,11 @@ Create a pack
 myPacks.language
 myPacks.progress
 myPacks.startQuiz
+myPacks.status
 myPacks.progress
 myPacks.readyCount
 myPacks.startQuiz
+myPacks.status
+myPacks.status
 myPacks.retry
 myPacks.createPack

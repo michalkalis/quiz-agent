@@ -2,7 +2,6 @@
 Nastavenia
 hlas
 Hlasové povely
-Ovládaj kvíz hlasom, bez ťukania
 
 Nápoveda povelov
 Zobrazovať hlasové povely, ktoré môžeš povedať
@@ -17,15 +16,6 @@ Automatic
 Režim hovoru
 Používa Bluetooth mikrofón (v aute sa môže tváriť ako hovor)
 
-jazyk
-English
-Slovenčina
-Čeština
-Jazyk kvízu
-English
-Jazyk kvízu
-English
-Otázky, hlas aj celá appka
 kvíz
 5s
 10s
@@ -37,14 +27,6 @@ No limit
 Čas na rozmyslenie
 10s
 Pauza, kým sa zapne mikrofón
-5 questions
-8 questions
-10 questions
-15 questions
-Počet otázok v kvíze
-8 questions
-Počet otázok v kvíze
-8 questions
 Right after the verdict
 8s
 15s
@@ -54,12 +36,6 @@ Right after the verdict
 Automatický posun
 Right after the verdict
 Pauza na výsledku pred ďalšou otázkou
-After each question
-At the end of the quiz
-Kedy ukázať odpovede
-After each question
-Kedy ukázať odpovede
-After each question
 zvuková odozva
 Čítať nahlas
 Otázky, výsledky aj skóre
@@ -118,29 +94,17 @@ settings.voiceHints
 settings.autoConfirm
 settings-microphone-row
 settings-call-mode-toggle
-settings-language-menu
-settings.language.en
-settings.language.sk
-settings.language.cs
 settings-thinking-time-menu
 settings.thinkingTime.5
 settings.thinkingTime.10
 settings.thinkingTime.20
 settings.thinkingTime.30
 settings.thinkingTime.noLimit
-settings-question-count-menu
-settings.questionCount.5
-settings.questionCount.8
-settings.questionCount.10
-settings.questionCount.15
 settings-auto-advance-menu
 settings.autoAdvance.0
 settings.autoAdvance.8
 settings.autoAdvance.15
 settings.autoAdvance.waitForNext
-settings-answer-reveal-menu
-settings.answerReveal.per_question
-settings.answerReveal.end_of_set
 settings-speak-scores-toggle
 settings-recording-sounds-toggle
 account.signInWithApple

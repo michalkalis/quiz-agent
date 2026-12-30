@@ -2,7 +2,6 @@
 Settings
 voice
 Voice commands
-Control the quiz by voice, without tapping
 
 Command hints
 Show the voice commands you can say
@@ -17,15 +16,6 @@ Automatic
 Call Mode
 Uses Bluetooth microphone (may show as phone call in car)
 
-language
-English
-Slovenčina
-Čeština
-Quiz language
-English
-Quiz language
-English
-Questions, voice and the whole app
 quiz
 5s
 10s
@@ -37,14 +27,6 @@ Thinking time
 Thinking time
 10s
 Pause before the microphone turns on
-5 questions
-8 questions
-10 questions
-15 questions
-Questions per quiz
-8 questions
-Questions per quiz
-8 questions
 Right after the verdict
 8s
 15s
@@ -54,12 +36,6 @@ Right after the verdict
 Auto-advance delay
 Right after the verdict
 Pause on the result before the next question
-After each question
-At the end of the quiz
-When to show answers
-After each question
-When to show answers
-After each question
 audio feedback
 Read aloud
 Questions, results and scores
@@ -118,29 +94,17 @@ settings.voiceHints
 settings.autoConfirm
 settings-microphone-row
 settings-call-mode-toggle
-settings-language-menu
-settings.language.en
-settings.language.sk
-settings.language.cs
 settings-thinking-time-menu
 settings.thinkingTime.5
 settings.thinkingTime.10
 settings.thinkingTime.20
 settings.thinkingTime.30
 settings.thinkingTime.noLimit
-settings-question-count-menu
-settings.questionCount.5
-settings.questionCount.8
-settings.questionCount.10
-settings.questionCount.15
 settings-auto-advance-menu
 settings.autoAdvance.0
 settings.autoAdvance.8
 settings.autoAdvance.15
 settings.autoAdvance.waitForNext
-settings-answer-reveal-menu
-settings.answerReveal.per_question
-settings.answerReveal.end_of_set
 settings-speak-scores-toggle
 settings-recording-sounds-toggle
 account.signInWithApple

@@ -5,11 +5,11 @@ Questions reset in
 Набір зі 100 питань
 Разова покупка · без терміну дії
 €2.99
-Купи набір зі 100 питань за €2.99
 Віднови покупки
 Політика конфіденційності
 ·
 Умови використання
+Купи набір зі 100 питань за €2.99
 # identifiers
 paywall-close-x-button
 paywall.icon
@@ -17,7 +17,7 @@ paywall.headline
 paywall.subtitle
 paywall.countdownPill
 paywall-plan-pack
-paywall-purchase-button
 paywall-restore-button
 paywall.privacyPolicy
 paywall.termsOfUse
+paywall-purchase-button

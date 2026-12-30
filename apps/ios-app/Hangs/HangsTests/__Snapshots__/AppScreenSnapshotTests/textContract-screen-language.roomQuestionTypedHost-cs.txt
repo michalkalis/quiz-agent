@@ -6,12 +6,10 @@ Michal
 J
 Jana
 SCIENCE & NATURE
+Zopakuj
 What is the capital of Australia?
-Přemýšlej
 20 s
 Odpověz
-Napiš
-Ostatní uvidí tvou odpověď až po otázce.
 # identifiers
 room.close
 question.mute
@@ -24,8 +22,6 @@ room.question.players
 question.category
 room.readAgain
 question.text
-room.question.bar
-listen-bar
-listen-bar.seconds
+question.countdown
 room.answer.record
 room.answer.type

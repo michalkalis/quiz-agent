@@ -330,7 +330,7 @@ struct HomeSetupBehaviourTests {
     }
 
     // WHY: every control of the closed "How you play" sheet is still on Home.
-    @Test("All quiz settings holds question count, language and when to show answers")
+    @Test("More settings holds question count, language and when to show answers")
     func allGameSettings() async throws {
         let vm = makeViewModel()
         let closed = HomeSetupSection(viewModel: vm, tilesTouched: .constant(true), openCategories: {})

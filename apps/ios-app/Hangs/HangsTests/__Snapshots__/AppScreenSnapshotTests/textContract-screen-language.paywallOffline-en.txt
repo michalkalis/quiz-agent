@@ -1,6 +1,6 @@
 # texts
-CAN'T REACH
-THE STORE
+Can't reach
+the store
 We couldn't load the upgrade right now. Check your connection and try again.
 Try Again
 # identifiers

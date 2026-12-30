@@ -29,7 +29,9 @@ struct QuizCompleteSummary: Equatable, Sendable {
         if finalScore == finalScore.rounded() {
             return "\(Int(finalScore))"
         }
-        return String(format: "%.1f", finalScore)
+        // The language alone: `.interface` keeps the phone's region, and a US
+        // region would put a point into a Slovak screen.
+        return finalScore.formatted(.number.precision(.fractionLength(1)).locale(Locale(identifier: InterfaceLanguage.code)))
     }
 
     /// Aggregate from the primitive values available on QuizViewModel at .finished state.

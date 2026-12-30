@@ -1,6 +1,6 @@
 # texts
-OBCHOD
-NEDOSTUPNÝ
+Obchod
+nedostupný
 Ponuku sa teraz nepodarilo načítať. Skontroluj pripojenie a skús to znova.
 Skús znova
 # identifiers

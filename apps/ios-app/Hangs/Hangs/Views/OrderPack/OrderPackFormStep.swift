@@ -96,11 +96,6 @@ struct OrderPackFormStep: View {
                     .padding(.leading, Theme.Hangs.Spacing.md)
                     .accessibilityIdentifier("orderPack.topicBlocked")
             }
-            Text("Tell us what the quiz should be about. A few words are enough.")
-                .font(.hangsCaption)
-                .foregroundStyle(Theme.Hangs.Colors.muted)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.leading, Theme.Hangs.Spacing.md)
             if let micHint {
                 Text(micHint)
                     .font(.hangsCaption)
@@ -167,30 +162,23 @@ struct OrderPackFormStep: View {
     }
 
     private var languageGroup: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HangsCard {
-                Menu {
-                    ForEach(viewModel.availableLanguages) { language in
-                        Button(language.nativeName) { viewModel.selectLanguage(language.id) }
-                            .accessibilityIdentifier("orderPack.language.\(language.id)")
-                    }
-                } label: {
-                    HangsConfigRow(
-                        label: "Quiz language",
-                        value: Language.forCode(viewModel.language)?.nativeName
-                            ?? Language.default.nativeName,
-                        action: {}
-                    )
-                    .allowsHitTesting(false)
+        HangsCard {
+            Menu {
+                ForEach(viewModel.availableLanguages) { language in
+                    Button(language.nativeName) { viewModel.selectLanguage(language.id) }
+                        .accessibilityIdentifier("orderPack.language.\(language.id)")
                 }
-                .accessibilityIdentifier("orderPack.language")
-                .disabled(viewModel.isCheckingTopic)
+            } label: {
+                HangsConfigRow(
+                    label: "Quiz language",
+                    value: Language.forCode(viewModel.language)?.nativeName
+                        ?? Language.default.nativeName,
+                    action: {}
+                )
+                .allowsHitTesting(false)
             }
-            Text("Preselected from your quiz language in Settings.")
-                .font(.hangsCaption)
-                .foregroundStyle(Theme.Hangs.Colors.muted)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.leading, Theme.Hangs.Spacing.md)
+            .accessibilityIdentifier("orderPack.language")
+            .disabled(viewModel.isCheckingTopic)
         }
     }
 }

@@ -1,5 +1,5 @@
 # texts
-SETTINGS
+Settings
 voice
 Voice commands
 Control the quiz by voice, without tapping

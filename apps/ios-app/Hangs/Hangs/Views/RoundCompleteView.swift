@@ -259,7 +259,7 @@ struct RoundCompleteView: View {
                 top: Theme.Hangs.Spacing.sm, leading: Theme.Hangs.Spacing.md,
                 bottom: Theme.Hangs.Spacing.sm, trailing: Theme.Hangs.Spacing.md
             )) {
-                HStack(spacing: Theme.Hangs.Spacing.sm) {
+                LargeTextStack(spacing: Theme.Hangs.Spacing.sm) {
                     VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs) {
                         Text("Running low on free questions")
                             .font(.hangsLabel)
@@ -268,10 +268,13 @@ struct RoundCompleteView: View {
                             .font(.hangsCaption)
                             .foregroundStyle(Theme.Hangs.Colors.muted)
                     }
-                    Spacer(minLength: Theme.Hangs.Spacing.xs)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     Text("Get Trubbo Plus")
                         .font(.hangsCaption.weight(.semibold))
                         .foregroundStyle(Theme.Hangs.Colors.ink)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .layoutPriority(1)
                         .padding(.horizontal, Theme.Hangs.Spacing.sm)
                         .padding(.vertical, Theme.Hangs.Spacing.xs)
                         .background(Capsule().fill(Theme.Hangs.Colors.bgInset))

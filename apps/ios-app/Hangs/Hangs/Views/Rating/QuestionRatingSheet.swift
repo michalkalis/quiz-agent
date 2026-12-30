@@ -21,7 +21,7 @@ struct QuestionRatingSheet: View {
                 VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.lg) {
                     if let questionText = viewModel.questionText {
                         Text(questionText)
-                            .font(.hangsBody(14))
+                            .font(.hangsBody)
                             .foregroundColor(Theme.Hangs.Colors.muted)
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("rating.question")
@@ -32,7 +32,7 @@ struct QuestionRatingSheet: View {
 
                     if let error = viewModel.errorMessage {
                         Text(error)
-                            .font(.hangsBody(14))
+                            .font(.hangsBody)
                             .foregroundColor(Theme.Hangs.Colors.error)
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("rating.error")
@@ -94,7 +94,7 @@ struct QuestionRatingSheet: View {
                 }
             }
             Text("1 = worst · 10 = best")
-                .font(.hangsBody(12))
+                .font(.hangsCaption)
                 .foregroundColor(Theme.Hangs.Colors.muted)
         }
     }
@@ -105,7 +105,7 @@ struct QuestionRatingSheet: View {
             viewModel.select(score: score)
         } label: {
             Text(verbatim: "\(score)")
-                .font(.hangsMono(16, weight: .semibold))
+                .font(.hangsLabel)
                 .foregroundColor(selected ? Theme.Hangs.Colors.bg : Theme.Hangs.Colors.ink)
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .background(
@@ -129,7 +129,7 @@ struct QuestionRatingSheet: View {
             }
             HangsCard(padding: EdgeInsets(top: 6, leading: 10, bottom: 6, trailing: 10)) {
                 TextEditor(text: $viewModel.justification)
-                    .font(.hangsBody(16))
+                    .font(.hangsBodyLG)
                     .foregroundColor(Theme.Hangs.Colors.ink)
                     .frame(minHeight: 110)
                     .scrollContentBackground(.hidden)
@@ -139,7 +139,7 @@ struct QuestionRatingSheet: View {
                     .overlay(alignment: .topLeading) {
                         if viewModel.justification.isEmpty {
                             Text("Why this score? Say it or type it.")
-                                .font(.hangsBody(16))
+                                .font(.hangsBodyLG)
                                 .foregroundColor(Theme.Hangs.Colors.muted)
                                 .padding(.horizontal, 5)
                                 .padding(.vertical, 10)
@@ -150,7 +150,7 @@ struct QuestionRatingSheet: View {
 
             if viewModel.isTranscribing {
                 Text("Transcribing…")
-                    .font(.hangsBody(14))
+                    .font(.hangsBody)
                     .foregroundColor(Theme.Hangs.Colors.muted)
                     .italic()
                     .accessibilityIdentifier("rating.transcribing")
@@ -158,7 +158,7 @@ struct QuestionRatingSheet: View {
 
             if let hint = micHint {
                 Text(hint)
-                    .font(.hangsBody(12))
+                    .font(.hangsCaption)
                     .foregroundColor(Theme.Hangs.Colors.muted)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("rating.micHint")
@@ -173,11 +173,11 @@ struct QuestionRatingSheet: View {
         } label: {
             if viewModel.isDictating {
                 Label("Stop", systemImage: "stop.circle.fill")
-                    .font(.hangsBody(14, weight: .semibold))
+                    .font(.hangsBody.weight(.semibold))
                     .foregroundColor(Theme.Hangs.Colors.error)
             } else {
                 Label("Dictate", systemImage: "mic.fill")
-                    .font(.hangsBody(14, weight: .semibold))
+                    .font(.hangsBody.weight(.semibold))
                     .foregroundColor(Theme.Hangs.Colors.blue)
             }
         }

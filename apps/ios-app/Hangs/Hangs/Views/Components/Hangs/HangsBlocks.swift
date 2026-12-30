@@ -29,7 +29,7 @@ struct HangsHeroBlock: View {
                 .hangsHeadlineFit()
             if let subtitle {
                 Text(subtitle)
-                    .font(.hangsBody(14))
+                    .font(.hangsBody)
                     .foregroundColor(Theme.Hangs.Colors.muted)
                     .multilineTextAlignment(alignment == .center ? .center : .leading)
             }

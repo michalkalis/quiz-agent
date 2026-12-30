@@ -57,7 +57,7 @@ struct ProfileStatsView: View {
             viewModel.refresh()
         } label: {
             HangsCard(padding: cardPadding) {
-                HStack(spacing: Theme.Hangs.Spacing.xs) {
+                LargeTextStack(spacing: Theme.Hangs.Spacing.xs) {
                     Text("Couldn't load your stats")
                         .font(.hangsBodyLG)
                         .foregroundStyle(Theme.Hangs.Colors.ink)

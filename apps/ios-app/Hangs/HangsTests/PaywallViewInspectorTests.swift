@@ -15,7 +15,7 @@
 //    a wrong billing-period suffix misstates what the user is buying.
 //  - The auto-renew legal line is an App Store review requirement — its
 //    absence can get a release rejected.
-//  - The "CAN'T REACH THE STORE" headline and "Try Again" CTA only appear in
+//  - The "Can't reach the store" headline and "Try Again" CTA only appear in
 //    the offline variant — regression here silently breaks the offline UX.
 //  - isOffline is a pure computed property on PaywallView; it drives which body
 //    renders, so we test it directly without needing a full hosted view.
@@ -634,13 +634,13 @@ struct PaywallPackSelectionTests {
 @MainActor
 @Suite("PaywallView — offline variant structure (PouwN)")
 struct PaywallViewOfflineStructureTests {
-    @Test("'CAN'T REACH THE STORE' headline renders in offline variant")
+    @Test("'Can't reach the store' headline renders in offline variant")
     func offlineHeadlineRenders() async throws {
         let manager = await makeStoreManager(offerings: nil, hasAttemptedLoad: true)
         let view = PaywallView(storeManager: manager, limitError: nil, onDismiss: {})
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            #expect(throws: Never.self) { try tree.find(text: "CAN'T REACH\nTHE STORE") }
+            #expect(throws: Never.self) { try tree.find(text: "Can't reach\nthe store") }
         }
     }
 

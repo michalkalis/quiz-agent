@@ -441,7 +441,7 @@ struct AnswerConfirmationView: View {
                     ToolbarItemGroup(placement: .keyboard) {
                         Spacer()
                         Button("Done") { editFocused = false }
-                            .font(.hangsBody(15, weight: .semibold))
+                            .font(.hangsBody.weight(.semibold))
                             .foregroundColor(Theme.Hangs.Colors.action)
                             .accessibilityIdentifier("confirmation.keyboardDone")
                     }

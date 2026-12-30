@@ -1,5 +1,4 @@
 # texts
-ОЙ
 No internet connection
 Check your Wi-Fi or mobile data and try again.
 Спробуй ще раз

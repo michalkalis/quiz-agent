@@ -92,7 +92,7 @@ struct OrderPackSummaryStep: View {
             }
             noticeBox
 
-            HangsPrimaryButton(title: payTitle, icon: "sparkles") {
+            HangsPrimaryButton(title: payTitle) {
                 Task { await viewModel.submit() }
             }
             .accessibilityIdentifier("orderPack.pay")

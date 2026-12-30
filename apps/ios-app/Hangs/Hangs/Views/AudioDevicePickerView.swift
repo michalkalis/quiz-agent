@@ -40,7 +40,7 @@ struct AudioDevicePickerView: View {
                            viewModel.availableInputDevices.contains(where: \.isBluetooth)
                         {
                             Text("Answers are recorded by the iPhone microphone. The headphones' own microphone works only in Call Mode (in Settings). That lowers sound quality, and the car may show the quiz as a phone call.")
-                                .font(.hangsBody(12))
+                                .font(.hangsCaption)
                                 .foregroundColor(Theme.Hangs.Colors.muted)
                         }
                     }
@@ -53,7 +53,7 @@ struct AudioDevicePickerView: View {
                             Image(systemName: "info.circle")
                                 .foregroundColor(Theme.Hangs.Colors.muted)
                             Text("No external microphones detected. Connect Bluetooth or wired audio devices to see them here.")
-                                .font(.hangsBody(14))
+                                .font(.hangsBody)
                                 .foregroundColor(Theme.Hangs.Colors.muted)
                         }
                     }
@@ -109,16 +109,16 @@ struct AudioDevicePickerView: View {
             // Device name and subtitle
             VStack(alignment: .leading, spacing: 2) {
                 Text(device.name)
-                    .font(.hangsBody(16, weight: .semibold))
+                    .font(.hangsLabel)
                     .foregroundColor(Theme.Hangs.Colors.ink)
 
                 if !device.isAutomatic {
                     Text(device.subtitle)
-                        .font(.hangsBody(12))
+                        .font(.hangsCaption)
                         .foregroundColor(Theme.Hangs.Colors.muted)
                 } else {
                     Text("Let iOS choose the best microphone")
-                        .font(.hangsBody(12))
+                        .font(.hangsCaption)
                         .foregroundColor(Theme.Hangs.Colors.muted)
                 }
             }

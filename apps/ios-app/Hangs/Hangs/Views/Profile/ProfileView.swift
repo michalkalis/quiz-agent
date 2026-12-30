@@ -60,7 +60,7 @@ struct ProfileView<Plan: View>: View {
 
     private var header: some View {
         HStack {
-            Text("PROFILE")
+            Text("Profile")
                 .font(.hangsTitle)
                 .foregroundStyle(Theme.Hangs.Colors.ink)
                 .hangsHeadlineFit()
@@ -70,6 +70,8 @@ struct ProfileView<Plan: View>: View {
                 Image(systemName: "gearshape")
                     .font(.hangsLabel)
                     .foregroundStyle(Theme.Hangs.Colors.ink)
+                    // The circle is fixed, so the gear stops growing before it fills it.
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                     .frame(width: 44, height: 44)
                     // Same glass circle as Home's former gear (`HangsNavChip`).
                     .glassEffect(.regular.interactive(), in: Circle())

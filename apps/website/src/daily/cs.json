@@ -17,7 +17,6 @@
  "failed": "Otázky se nenačetly. Zkontroluj internet.",
  "retry": "Zkus znovu",
  "progress": "Otázka {n} z {total}",
- "done": "Správně {n} z {total}",
  "right": "Správně",
  "yours": "Tvoje odpověď",
  "source": "Zdroj",

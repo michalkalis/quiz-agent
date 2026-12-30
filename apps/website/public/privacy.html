@@ -41,7 +41,7 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;line-height:1.55}
 a{color:var(--link)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 @media (min-width:720px){.wrap{padding:0 32px}}
 
 .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
@@ -51,23 +51,24 @@ header.top{display:flex;align-items:center;gap:12px;padding:18px 0}
 .lang a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;border-radius:20px;color:var(--ink3);text-decoration:none}
 .lang a[aria-current]{color:var(--ink);background:var(--surf)}
 
-/* legal text: one readable column on a surface card */
-.doc{max-width:760px;margin:24px 0 0;padding:28px 20px 32px;border-radius:28px;background:var(--surf);overflow-wrap:break-word}
-@media (min-width:720px){.doc{padding:40px 44px 44px}}
+/* legal text: one readable column, like the article */
+.doc{max-width:720px;padding:16px 0 0;overflow-wrap:break-word}
 .doc h1{font-family:var(--display);font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:500;letter-spacing:-.01em;margin:0;text-wrap:balance}
 .doc h2{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.01em;margin:1.8em 0 .4em}
-.doc h3{font-size:17px;font-weight:700;margin:1.4em 0 .3em}
+.doc h3{font-size:18px;font-weight:700;margin:1.4em 0 .3em}
 .doc p,.doc li{color:var(--ink2);font-size:16px}
-.doc p{margin:.6em 0}
+.doc p{text-wrap:pretty;margin:.6em 0}
 .doc ul{padding-left:1.2em;margin:.6em 0}
 .doc li{margin:.35em 0}
 .doc strong{color:var(--ink)}
-.doc .meta{color:var(--ink3);font-size:14px;margin-top:10px}
-.doc .warn,.doc .card{border-radius:20px;padding:4px 18px;margin:20px 0;background:var(--bg)}
+.doc .meta{color:var(--ink3);font-size:15px;margin-top:10px}
+.doc ul+.meta{margin-top:28px}
+.doc .contact{font-size:22px;font-weight:600}
+.doc .warn{border-radius:20px;padding:4px 18px;margin:20px 0;background:var(--surf)}
 .doc .warn{border-left:5px solid var(--warn)}
 .doc .warn h2{margin-top:.8em}
 
-footer{padding:40px 0 48px;color:var(--ink3);font-size:14px}
+footer{padding:40px 0 48px;color:var(--ink3);font-size:15px}
 footer .row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:24px}
 footer nav{display:flex;flex-wrap:wrap;gap:16px}
 footer a{color:var(--ink2)}
@@ -86,7 +87,7 @@ footer address{font-style:normal;margin-top:12px}
   </header>
 
   <main class="doc">
-<h1>Privacy Policy · Trubbo</h1>
+<h1>Privacy Policy</h1>
 <p class="meta">Effective: December 29, 2026</p>
 
 <h2>Who we are</h2>
@@ -178,7 +179,6 @@ footer address{font-style:normal;margin-top:12px}
 <footer>
   <div class="wrap">
     <div class="row">
-      <span>© missinghue s.r.o.</span>
       <nav aria-label="Legal">
         <a href="/questions/">Quiz questions</a>
         <a href="/how-questions-are-made">How questions are made</a>
@@ -189,7 +189,7 @@ footer address{font-style:normal;margin-top:12px}
       </nav>
     </div>
     <nav class="social" aria-label="Trubbo on social media"><a href="https://www.instagram.com/trubboapp/" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@trubboapp" rel="me noopener">YouTube</a><a href="https://www.tiktok.com/@trubboapp" rel="me noopener">TikTok</a><a href="https://www.facebook.com/1454787731043491" rel="me noopener">Facebook</a></nav>
-    <address>missinghue s.r.o., Kotěrova 1588/2a, Praha 6, IČO 07288093</address>
+    <address>© missinghue s.r.o., Kotěrova 1588/2a, Praha 6, IČO 07288093</address>
   </div>
 </footer><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "329a3f70f8ae476d8e4bc5646eb80e1e"}'></script>
 </body>

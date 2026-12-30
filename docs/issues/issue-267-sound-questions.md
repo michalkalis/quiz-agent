@@ -66,5 +66,6 @@ Práva: [právny prieskum obrázkov a zvukov](../research/image-audio-questions-
   - 2026-12-29, druhé kolo (zvuk veci z názvu hitu, napríklad dážď pre Umbrella): founder zamietol celé, nevidel v otázkach zmysel. Nenavrhovať znova. Z ciest k hitom ostávajú len staré voľné predlohy. Znenia clip-16 až 18 sú skrátené na priamu otázku bez vsuviek a bez tvrdení, ktoré nie sú pravda; founder ich schválil 2026-12-29.
   - 2026-12-29: 12 skorších zvukových otázok má v hre priame znenie aj s prekladmi (schválil founder), ostávajú len v bete. Texty: `docs/testing/runs/direct-apply-2026-12-29/sounds.py`.
 - [ ] 267.4 Beta: founder skúša v telefóne aj v aute cez Bluetooth, kde môže byť zvuk pri zapnutom mikrofóne horší. Až potom App Store.
+- [ ] 267.5 Skúška verných vygenerovaných zvukov (founder schválil 2026-12-30): 6 otázok, pri ktorých zvuk z kódu nestačí. Návrh, zadania a podmienky: [`sound-fidelity-2026-12-30`](../testing/runs/sound-fidelity-2026-12-30/README.md). Len na vypočutie, do hry nejde nič. Pred hrou treba vyriešiť licenciu: podmienky ElevenLabs zakazujú sprístupniť vygenerovaný zvuk ako samostatný súbor, čo naše tlačidlo „Prehraj zvuk“ robí.
 
 **Peniaze:** zatiaľ nič. Hlas otázky ide cez dnešné čítanie, platené zdroje zvukov nie sú potrebné.

@@ -15,7 +15,8 @@ export const HOOK_MS = 1500;
 export const HOOK_SOLO_MS = 1700;
 /** Question shown before the voice starts, so frame 1 already reads. */
 export const LEAD_MS = 250;
-export const COUNTDOWN_MS = 5000;
+/** Every question reel, one question or a round (founder 2026-12-31: three seconds, was 5 and 4). */
+export const COUNTDOWN_MS = 3000;
 /** v1 reveal: answer + first sentence. */
 export const REVEAL_MS = 4000;
 /** The answer alone before the explanation starts. */
@@ -48,8 +49,6 @@ export const eyeOpenAt = (t: number) => {
  * countdown, then its answer right away (founder 2026-10-29: no longer all at
  * the end): the answer read aloud, then its explanation (read too since
  * 2026-11-16). */
-// Founder 2026-10-25: four seconds for three questions; five for five (two felt rushed).
-export const roundCountdownMs = (n: number) => (n >= 5 ? 5000 : 4000);
 /** Answer card on screen before the voice says the answer. */
 export const ANSWER_LEAD_MS = 300;
 /** Reading time for an explanation shown on screen, per character, and its bounds. */
@@ -65,22 +64,21 @@ export const spokenAnswer = (voiceStart: number, answerMs: number) =>
 
 /** `startMs`: when the first question comes up (after a `solo` hook). */
 export const roundTimeline = (questionMs: number[], answers: {answerMs: number; whyChars: number}[], startMs = 0) => {
-	const countdownMs = roundCountdownMs(questionMs.length);
 	let start = startMs;
 	const steps = [];
 	const reveals = [];
 	for (const [k, qMs] of questionMs.entries()) {
 		const voiceStart = start + LEAD_MS;
 		const cdStart = voiceStart + qMs;
-		steps.push({start, voiceStart, cdStart, end: cdStart + countdownMs});
-		start = cdStart + countdownMs;
+		steps.push({start, voiceStart, cdStart, end: cdStart + COUNTDOWN_MS});
+		start = cdStart + COUNTDOWN_MS;
 		const answerStart = start + ANSWER_LEAD_MS;
 		const spoken = spokenAnswer(answerStart, answers[k].answerMs);
 		const whyStart = spoken ? spoken.whyStart : answerStart;
 		reveals.push({start, voiceStart: answerStart, whyStart, end: spoken ? spoken.end : whyStart + whyHoldMs(answers[k].whyChars)});
 		start = reveals[k].end;
 	}
-	return {steps, countdownMs, reveals, endStart: start, totalMs: start + END_MS};
+	return {steps, reveals, endStart: start, totalMs: start + END_MS};
 };
 
 /** Sound reel: a part of the first clip opens the video (`hookMs`); then for each sound the question, the whole

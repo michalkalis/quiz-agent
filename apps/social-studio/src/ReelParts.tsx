@@ -187,7 +187,8 @@ export const QuestionCard: React.FC<{
 	);
 };
 
-export const Countdown: React.FC<{startFrame: number; onBg: string; seconds?: number}> = ({startFrame, onBg, seconds = COUNTDOWN_MS / 1000}) => {
+export const Countdown: React.FC<{startFrame: number; onBg: string}> = ({startFrame, onBg}) => {
+	const seconds = COUNTDOWN_MS / 1000;
 	const frame = useCurrentFrame() - startFrame;
 	const {fps} = useVideoConfig();
 	const total = seconds * fps;

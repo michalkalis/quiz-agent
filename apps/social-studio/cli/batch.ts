@@ -57,7 +57,7 @@ type Candidate = {
 type Account = 'ig_en' | 'ig_skcz';
 type Day = 'Mon' | 'Tue' | 'Wed' | 'Thu' | 'Fri' | 'Sat' | 'Sun';
 /** Seed slots are the weekend before Monday; weekly slots run Mon..Sun. */
-type Slot = {account: Account; day: Day; format: PostFormat; language: Language; time?: string; n?: number; before?: boolean; size?: number};
+type Slot = {account: Account; day: Day; format: PostFormat; language: Language; time?: string; n?: number; before?: boolean; size?: number; opening?: 'solo' | 'plain'};
 
 const CAROUSEL_SIZE = 4;
 // Founder 2026-10-24: a reel question reads in under ~6 s of voice. The first
@@ -70,9 +70,9 @@ const MCQ_MAX_OPTION = 22;
 const CAROUSEL_MAX_CHARS = 120;
 const CAROUSEL_MAX_ANSWER = 30;
 // Fresh entertainment questions in a moderate share (founder 2026-10-25/26):
-// about 30 % per account, and in reels they may be longer (most are 150+ characters).
+// about 30 % per account, and in reels they may be longer, up to 120 characters (founder 2026-12-31: 200 was too much to read).
 const ENT_SHARE = 0.3;
-const ENT_MAX_CHARS = 200;
+const ENT_MAX_CHARS = 120;
 const isEnt = (c: Candidate) => c.category === 'entertainment';
 /** Reel length cap: an entertainment question (not MCQ) may run to ENT_MAX_CHARS. */
 const capFor = (c: Candidate, cap: number) => (isEnt(c) && !c.mcq ? Math.max(cap, ENT_MAX_CHARS) : cap);
@@ -92,6 +92,9 @@ function isoWeek(day: string): {id: string; n: number} {
 	return {id: `${d.getUTCFullYear()}-W${String(n).padStart(2, '0')}`, n};
 }
 const WEEK = isoWeek(MONDAY);
+/** Opening test (founder 2026-12-31): half of the one-question reels start straight with the question. The day swaps
+ * between the accounts and every week, so neither the weekday nor the format decides the result. */
+const openingFor = (s: Slot) => ((s.day === 'Mon') === ((WEEK.n % 2 === 0) === (s.account === 'ig_en')) ? 'plain' : 'solo');
 const DAYS: Day[] = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const dayOffset = (s: {day: Day; before?: boolean}) => DAYS.indexOf(s.day) - (s.before ? 7 : 0);
 const dayDate = (s: {day: Day; before?: boolean}) => {
@@ -329,8 +332,8 @@ function samePicks(): Pick[] {
 	return existing.posts
 		.filter((p) => p.status !== 'published')
 		.map((p) => {
-			const {account, day, format, language, size, n, before, time} = p as unknown as Slot;
-			return {slot: {account, day, format, language, size, n, before, time} as Slot, ids: p.questions.map((q) => q.id), makeVoice: true};
+			const {account, day, format, language, size, n, before, time, opening} = p as unknown as Slot;
+			return {slot: {account, day, format, language, size, n, before, time, opening} as Slot, ids: p.questions.map((q) => q.id), makeVoice: true};
 		});
 }
 
@@ -353,6 +356,7 @@ function main() {
 	const posts = [];
 	let n = 0;
 	for (const {slot, ids, makeVoice, fixed} of picks) {
+		if (!values.rerender && (slot.format === 'five' || slot.format === 'abc')) slot.opening = openingFor(slot);
 		let files: string[];
 		let firstLine: string;
 		if (slot.format === 'carousel') {
@@ -364,7 +368,7 @@ function main() {
 			files =
 				slot.format === 'round'
 					? render(['--round', ids.join(','), '--out', outDir, '--make-voice', ...(fixed?.openLine ? ['--open-line', fixed.openLine] : [])])
-					: render([ids[0], '--format', slot.format, '--out', outDir, ...(makeVoice ? ['--make-voice'] : [])]);
+					: render([ids[0], '--format', slot.format, '--opening', slot.opening ?? 'solo', '--out', outDir, ...(makeVoice ? ['--make-voice'] : [])]);
 			// A round's caption opens with its hook line; a one-question reel's with the question.
 			firstLine = slot.format === 'round' ? COPY[slot.language].roundHook(ids.length) : row(ids[0]).question;
 		}

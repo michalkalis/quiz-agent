@@ -1,6 +1,6 @@
 // "5 Seconds" and "A, B or C" reels (9:16). One timeline, two variants:
 // question read by the app voice (with a hook card before it, a hook line
-// above it, or alone) → 5 s countdown with the monkey thinking → answer +
+// above it, or alone) → 3 s countdown with the monkey thinking → answer +
 // the explanation (one line, read aloud part by part, or, since 2026-10-25,
 // one card: the answer read aloud and the whole explanation shown) → end card.
 import React from 'react';

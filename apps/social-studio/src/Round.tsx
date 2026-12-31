@@ -92,7 +92,7 @@ export const Round: React.FC<RoundProps> = ({items, opening, openLine}) => {
 					markBg={tint.bg}
 					markInk={tint.onBg}
 				/>
-				{now >= step.cdStart ? <Countdown startFrame={f(step.cdStart, fps)} onBg={tint.onBg} seconds={t.countdownMs / 1000} /> : null}
+				{now >= step.cdStart ? <Countdown startFrame={f(step.cdStart, fps)} onBg={tint.onBg} /> : null}
 			</div>
 			) : null}
 		</AbsoluteFill>

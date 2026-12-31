@@ -3,6 +3,7 @@
 	"monday": "2026-12-28",
 	"posts": [
 		{"date": "2027-01-01", "account": "ig_en", "language": "en", "source": "speaker", "sounds": ["modem"]},
+		{"date": "2027-01-01", "account": "ig_skcz", "language": "sk", "source": "speaker", "sounds": ["modem"]},
 		{"date": "2027-01-03", "account": "ig_en", "language": "en", "source": "speaker", "sounds": ["geiger"]},
 		{"date": "2027-01-03", "account": "ig_skcz", "language": "sk", "source": "speaker", "sounds": ["geiger"]},
 		{"date": "2027-01-05", "account": "ig_en", "language": "en", "source": "speaker", "sounds": ["theremin"]},

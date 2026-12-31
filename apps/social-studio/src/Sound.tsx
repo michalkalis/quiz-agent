@@ -76,7 +76,7 @@ export const Sound: React.FC<SoundProps> = ({language, hook, items, source, intr
 			<PhotoLook
 				phase={phase}
 				item={items[k]}
-				opening={hook ?? copy.sound.title}
+				opening={soundFirst && items.length === 1 ? null : (hook ?? copy.sound.title)}
 				copy={copy}
 				source={source ?? 'speaker'}
 				of={items.length > 1 ? `${k + 1}/${items.length}` : null}

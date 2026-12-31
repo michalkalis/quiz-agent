@@ -14,7 +14,7 @@ Dashboard of all `issue-NN-*.md` files. Updated by hand whenever a `**Triage:**`
 
 | # | Title | Triage | TODO | Notes |
 |---|---|---|---|---|
-| 269 | [Emoji hádanky](issue-269-emoji-puzzles.md) | enhancement · in-progress | `[~]` #269 | 2026-12-30: podoba aj ukážky schválené, server hotový, 21 hádaniek pripravených; nasleduje nasadenie a skúška v bete |
+| 269 | [Emoji hádanky](issue-269-emoji-puzzles.md) | enhancement · in-progress | `[~]` #269 | 2026-12-31: 21 slovenských hádaniek zapnutých pre betu; nasleduje skúška na telefóne |
 | 268 | [Hĺbková analytika: cesta hráča od inštalácie po nákup](issue-268-deep-analytics.md) | enhancement · in-progress | `[~]` #268 | 2026-12-28: prehľad hotový a vyhodnotený; čaká na rozhodnutie o prvom kvíze |
 | 267 | [Zvukové otázky: vlastné a voľné zvuky](issue-267-sound-questions.md) | enhancement · in-progress | `[~]` #267 | 2026-12-27: server v produkcii a zapnutý, appka zlúčená, zoznam autorov zvukov v nastaveniach hotový, 15 otázok len pre betu; nasleduje skúška v bete |
 | 266 | [Práca cez Projects: founder riadi projekty, nie jednotlivé session](issue-266-projects-workflow.md) | enhancement · in-progress | `[~]` #266 | 2026-12-25: fáza 1 hotová až na dva kroky foundera; fáza 2 čaká na schválenie princípov |

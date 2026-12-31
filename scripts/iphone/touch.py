@@ -1,7 +1,7 @@
 """Tiny client for control.sh (iPhone X). Touches go by screen position (points, 375x812);
 TikTok's elements are never read, because reading them hangs while a video plays.
-Steps separated by ' ; ': open <bundle> | tap x y | swipe x1 y1 x2 y2 | shot <png> | sleep s | home | url <address>
-Every touch first checks that only an app from ALLOWED is in front, otherwise it stops."""
+Steps separated by ' ; ': open <bundle> | tap x y | swipe x1 y1 x2 y2 | shot <png> | sleep s | home | url <address> | type <text>
+Every touch and typing first checks that only an app from ALLOWED is in front, otherwise it stops."""
 
 import base64
 import json
@@ -55,7 +55,7 @@ ALLOWED = {
 }
 
 
-def touch(pts, ms):
+def check_front():
     U = subprocess.run(
         [
             os.path.join(os.path.dirname(os.path.abspath(__file__)), "control.sh"),
@@ -87,6 +87,10 @@ def touch(pts, ms):
     }
     if not f & ALLOWED or f - ALLOWED:
         sys.exit(f"STOP: {f} in front, not only an allowed app")
+
+
+def touch(pts, ms):
+    check_front()
     a = [
         {"type": "pointerMove", "duration": 0, "x": pts[0], "y": pts[1]},
         {"type": "pointerDown"},
@@ -129,6 +133,16 @@ for step in " ".join(sys.argv[1:]).split(" ; "):
         time.sleep(float(v[0]))
     elif k == "url":
         print(c("POST", f"/session/{S}/url", {"url": v[0]}).get("value"))
+    elif k == "type":  # into the field that has the cursor
+        check_front()
+        typed = c(
+            "POST",
+            f"/session/{S}/wda/keys",
+            {"value": list(" ".join(v)), "frequency": 10},
+            40,
+        )
+        if typed.get("value"):
+            sys.exit(f"typing failed: {str(typed['value'])[:200]}")
     elif k == "home":
         c("POST", "/wda/homescreen", {})
     print(k, round(time.time() - t, 1), "s")

@@ -41,3 +41,16 @@ Xcode 27 drives only iOS 17 and newer, so the phone runs a ready-made WebDriverA
 2. Download `WebDriverAgentRunner-Runner.zip` of release v16.15.3 from `appium/WebDriverAgent`. Set the bundle id to `com.missinghue.wda.runner.xctrunner` (the inner `.xctest`: without `.xctrunner`), add a development profile that lists the phone, sign the `.xctest` first and the app second.
 3. `pymobiledevice3 apps install Runner.app` with `PYMOBILEDEVICE3_UDID` set to the output of `control.sh udid`.
 4. On the phone: Trust this computer, Settings > Privacy & Security > Developer Mode (restarts), Auto-Lock > Never. The passcode is typed only by the founder.
+
+## Publishing on TikTok (done once by hand-driven steps, 2026-12-31)
+
+Publishing needs the founder's own yes for that video. Steps that worked: profile (check the account) → + → pick the video → Next → description → More → Post. It took about 8 minutes, no passcode, no captcha.
+
+- TikTok adds music by itself: remove it on the edit screen.
+- Type the caption with the `type` step, then pick the last hashtag from the suggestions and tap the grey area to close the keyboard.
+- "AI-generated content" is under More; check it again right before Post.
+- The app offers no scheduling on the post screen.
+- Tap Post once. If the result is unclear, look at the profile and drafts, never tap again.
+- A message banner can slide under a tap near the top of the screen and open another app. Turn on Do Not Disturb on the phone before a run.
+- Verify from outside without login: `uvx yt-dlp --flat-playlist --playlist-items 1:1 --print "%(url)s %(duration)s" https://www.tiktok.com/@trubboskcz`. The video appears within about a minute.
+- On tall phones TikTok fills the height and cuts the sides of a 9:16 video, and its buttons cover the right edge: keep text further from the edges.

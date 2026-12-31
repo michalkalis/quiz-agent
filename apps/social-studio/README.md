@@ -66,6 +66,7 @@ npm run sound -- penguin --silent --still=600,-2300     # stills without the voi
 
 - Texts: `sounds/questions.json`, the fact-checked sound questions of the app (#267 — sound questions) plus an opening line per language. Clips and their rights come from `apps/quiz-agent/app/sounds`; a clip without rights there is refused, and a CC BY author is credited on the answer card and in the caption.
 - A new sound needs a cut-out photo `public/looks/<art>-cut.png` (author and licence in `sounds/photos.json`) and its place in `PLACE` in `src/SoundPhoto.tsx`. `hookPart: [from, to]` (ms) picks the part that opens the video when the start of the clip gives the answer away or does not fit the opening line.
+- `--sound-first` (also with `--plan`): the sound and the question are there from the first frame. Before publishing, draw the areas TikTok covers on frames of the finished video: 96 px off each side, from y=850 the right 230 px, from y=1480 the caption. No text may touch them or a photo.
 - Runs in the cloud too, without the voice: `REMOTION_BROWSER=/opt/pw-browsers/chromium_headless_shell npm run sound -- … --silent`.
 
 ## Publishing to Instagram (210.5)

@@ -75,5 +75,33 @@
 		"license": "CC0 1.0",
 		"source_url": "https://commons.wikimedia.org/wiki/File:External_33.6k_serial_dial-up_modem.jpg",
 		"edit": "cut out, background removed"
+	},
+	{
+		"art": "geiger",
+		"author": "TimVickers",
+		"license": "Public domain (released by the author)",
+		"source_url": "https://commons.wikimedia.org/wiki/File:Geiger_counter_2.jpg",
+		"edit": "cut out, background removed, scaled down"
+	},
+	{
+		"art": "theremin",
+		"author": "Wolfgang Stief",
+		"license": "CC0 1.0",
+		"source_url": "https://commons.wikimedia.org/wiki/File:Theremin,_DIY_(30245069286).jpg",
+		"edit": "cut out, background removed, scaled down"
+	},
+	{
+		"art": "whale",
+		"author": "Ed Lyman, NOAA (Hawaiian Islands Humpback Whale National Marine Sanctuary)",
+		"license": "Public domain (U.S. federal government work)",
+		"source_url": "https://commons.wikimedia.org/wiki/File:HIHWNMS_breaching_humpback_whale_(48771145367).jpg",
+		"edit": "cut out, background removed"
+	},
+	{
+		"art": "oboe",
+		"author": "Rijksmuseum",
+		"license": "CC0 1.0",
+		"source_url": "https://commons.wikimedia.org/wiki/File:Hobo,_BK-2018-47.jpg",
+		"edit": "cut out, background removed, tilted"
 	}
 ]

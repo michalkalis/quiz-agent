@@ -89,7 +89,8 @@
 		"source_url": "https://www.nrc.gov/reading-rm/basic-ref/students/science-101/what-is-a-geiger-counter",
 		"clip": "clip-20.mp3",
 		"art": "geiger",
-		"source_link": "https://commons.wikimedia.org/wiki/File:Geiger_counter_sound_KCl.oga",
+		"hookPart": [6200, 8900],
+		"source_link": "https://commons.wikimedia.org/?curid=104886477",
 		"en": {"question": "What does this device measure?", "answer": "Radiation", "explanation": "It is a Geiger counter. It clicks when radiation knocks electrons off the gas inside its tube."},
 		"sk": {"question": "Čo meria prístroj, ktorý takto praská?", "answer": "Žiarenie", "explanation": "Je to Geigerov prístroj. Praská, keď žiarenie vyrazí elektróny z plynu v jeho trubici."}
 	},
@@ -106,6 +107,7 @@
 		"source_url": "https://en.wikipedia.org/wiki/Voyager_Golden_Record",
 		"clip": "clip-03.mp3",
 		"art": "whale",
+		"hookPart": [3700, 6500],
 		"en": {"question": "What animal is this?", "answer": "Whale", "explanation": "This is a humpback whale. Songs of this species are on the golden records of the Voyager probes."},
 		"sk": {"question": "Ktoré zviera počuješ?", "answer": "Veľryba", "explanation": "Takto spieva vráskavec dlhoplutvý. Spev tohto druhu je aj na zlatých platniach sond Voyager."}
 	},

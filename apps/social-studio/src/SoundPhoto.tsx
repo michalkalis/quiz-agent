@@ -8,8 +8,9 @@ import type {SoundItem, SoundSource} from './types';
 type LookProps = {
 	phase: 'hook' | 'question' | 'answer' | 'end';
 	item: SoundItem;
-	/** The first line on screen: the series name, or the opening line of a round. */
-	opening: string;
+	/** The first line on screen: the series name, or the opening line of a round; null: the question stands there from
+	 * the first frame (most viewers left at 0:01, before they saw what is asked). */
+	opening: string | null;
 	copy: (typeof COPY)[keyof typeof COPY];
 	source: SoundSource;
 	/** "2/3" in a round. */
@@ -70,7 +71,7 @@ const Speaker: React.FC<{size: number; color: string; level: number}> = ({size, 
 
 const cache = new Map<string, number>();
 /** One-letter words and numbers never end a line (Slovak and Czech typesetting). */
-const tie = (t: string) => t.replace(/(?<=^|\s)(\p{L}|\d+)\s/gu, '$1\u00a0');
+const tie = (t: string) => t.replace(/(?<=^|\s)(\p{L},?|\d+)\s/gu, '$1\u00a0');
 const measure = (family: string, text: string, wdth: number, wght: number) => {
 	const key = `${family}|${text}|${wdth}|${wght}`;
 	const hit = cache.get(key);
@@ -113,12 +114,16 @@ const PLACE: Record<string, Place> = {
 	tower: {h: 960, left: 225, top: 1030},
 	train: {h: 1060, left: 120, top: 1190, wideText: true},
 	modem: {h: 680, left: 50, top: 1110, wideText: true},
+	geiger: {h: 640, left: 50, top: 1100, wideText: true},
+	theremin: {h: 730, left: 60, top: 985, wideText: true},
+	whale: {h: 1420, left: 580, top: 740},
+	oboe: {h: 1640, left: 500, top: 660},
 };
 
 /** What plays the sound, where it stands and how it moves with the loudness; `cone`: only the middle of it moves. */
 const SOURCE: Record<SoundSource, Place & {pump: number; sway: number; origin: string; cone: number}> = {
-	speaker: {h: 1040, left: 310, top: 1130, pump: 0, sway: 0, origin: '50% 50%', cone: 0.06},
-	gramophone: {h: 1040, left: 300, top: 1130, pump: 0.05, sway: -3, origin: '40% 60%', cone: 0},
+	speaker: {h: 1040, left: 310, top: 1130, pump: 0, sway: 0, origin: '50% 50%', cone: 0.11},
+	gramophone: {h: 1040, left: 310, top: 1215, pump: 0.05, sway: -3, origin: '40% 60%', cone: 0},
 };
 
 export const PhotoLook: React.FC<LookProps> = (c) => {
@@ -160,7 +165,8 @@ export const PhotoLook: React.FC<LookProps> = (c) => {
 	}
 	// Until the answer only the thing the sound comes out of: a photo of the animal would give it away.
 	const hook = c.phase === 'hook';
-	const head = fitHeadline(hook ? c.opening : c.item.question, WIDE, hook ? 640 : 500, hook ? 400 : 300);
+	const opening = hook ? c.opening : null;
+	const head = fitHeadline(opening ?? c.item.question, WIDE, opening ? 640 : 500, opening ? 400 : 300);
 	const src = SOURCE[c.source];
 	const p = out(c.frame + 6, 16);
 	const bars = c.item.clip.bars;
@@ -173,12 +179,12 @@ export const PhotoLook: React.FC<LookProps> = (c) => {
 			{src.cone ? (
 				<Img src={staticFile(`looks/${c.source}-cut.png`)} style={{position: 'absolute', height: src.h, left: src.left, top: src.top + (1 - p) * 500, clipPath: 'circle(36% at 47% 48%)', transform: `scale(${1 + c.level * src.cone})`, transformOrigin: '47% 48%'}} />
 			) : null}
-			{hook ? null : (
+			{opening ? null : (
 				<div style={{...type(92, 760, 75), position: 'absolute', left: SIDE.left, top: 235, lineHeight: 1, color: INK, whiteSpace: 'nowrap'}}>
 					{c.copy.sound.title} {c.of}
 				</div>
 			)}
-			<div style={{...type(head.size), lineHeight: LEADING, position: 'absolute', left: SIDE.left - 4, top: hook ? 250 : 365, whiteSpace: 'nowrap'}}>
+			<div style={{...type(head.size), lineHeight: LEADING, position: 'absolute', left: SIDE.left - 4, top: opening ? 250 : 365, whiteSpace: 'nowrap'}}>
 				{head.lines.map((l) => (
 					<div key={l}>
 						<Big text={l} />
@@ -188,7 +194,7 @@ export const PhotoLook: React.FC<LookProps> = (c) => {
 			{c.count ? (
 				<div style={{...type(520), position: 'absolute', left: SIDE.left - 8, top: 930, lineHeight: 0.8}}>{c.count}</div>
 			) : c.listening || hook ? (
-				<div style={{position: 'absolute', left: SIDE.left, top: hook ? 930 : 1090, display: 'flex', alignItems: 'center', gap: 24}}>
+				<div style={{position: 'absolute', left: SIDE.left, top: opening ? 930 : hook ? 950 : 1090, display: 'flex', alignItems: 'center', gap: 24}}>
 					<Speaker size={62} color={PAPER} level={c.level} />
 					<div style={{...type(76, 760, 75), lineHeight: 1}}>{hook ? c.copy.sound.on : c.heard >= 1 ? c.copy.sound.guess : c.copy.sound.listen}</div>
 				</div>

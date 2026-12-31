@@ -1,0 +1,286 @@
+{
+ "week": "2027-W01-sound-first",
+ "monday": "2026-12-28",
+ "created": "2026-12-31T13:24:52.470Z",
+ "posts": [
+  {
+   "key": "01-01-ig_en",
+   "account": "ig_en",
+   "day": "Fri",
+   "format": "sound",
+   "language": "en",
+   "size": 1,
+   "date": "2027-01-01",
+   "files": [
+    "sound-modem-en-sound-first.mp4",
+    "sound-modem-en-sound-first.jpg"
+   ],
+   "caption": "What device is this?\n\nDid the sound give it away?\n\nTrubbo, trivia you answer out loud. Free on the App Store, link in bio.\n\n#guessthesound #trivia #quiz #funfacts",
+   "youtube": {
+    "title": "What device is this?",
+    "description": "What device is this?\n\nDid the sound give it away?\n\nTrubbo, trivia you answer out loud. Free on the App Store, link in bio.\n\n#guessthesound #trivia #quiz #funfacts"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "de73fc92-7107-55c5-b05b-3b425d370460",
+     "category": "general",
+     "question": "What device is this?",
+     "answer": "Modem",
+     "options": [],
+     "explanation": "This is how computers used to connect to the internet. With these tones, two modems agreed on a speed.",
+     "source_url": "https://www.windytan.com/2012/11/the-sound-of-dialup-pictured.html"
+    }
+   ],
+   "note": "zvuková otázka, úvod reproduktor"
+  },
+  {
+   "key": "01-03-ig_en",
+   "account": "ig_en",
+   "day": "Sun",
+   "format": "sound",
+   "language": "en",
+   "size": 1,
+   "date": "2027-01-03",
+   "files": [
+    "sound-geiger-en-sound-first.mp4",
+    "sound-geiger-en-sound-first.jpg"
+   ],
+   "caption": "What does this device measure?\n\nDid the sound give it away?\n\n#guessthesound #trivia #quiz #funfacts\n\nSound: uyt384, CC BY 3.0, edited\nhttps://commons.wikimedia.org/?curid=104886477\nhttps://creativecommons.org/licenses/by/3.0/",
+   "youtube": {
+    "title": "What does this device measure?",
+    "description": "What does this device measure?\n\nDid the sound give it away?\n\n#guessthesound #trivia #quiz #funfacts\n\nSound: uyt384, CC BY 3.0, edited\nhttps://commons.wikimedia.org/?curid=104886477\nhttps://creativecommons.org/licenses/by/3.0/"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "ae10dd86-49db-551e-a9be-f170fb61e128",
+     "category": "general",
+     "question": "What does this device measure?",
+     "answer": "Radiation",
+     "options": [],
+     "explanation": "It is a Geiger counter. It clicks when radiation knocks electrons off the gas inside its tube.",
+     "source_url": "https://www.nrc.gov/reading-rm/basic-ref/students/science-101/what-is-a-geiger-counter"
+    }
+   ],
+   "note": "zvuková otázka, úvod reproduktor"
+  },
+  {
+   "key": "01-03-ig_skcz",
+   "account": "ig_skcz",
+   "day": "Sun",
+   "format": "sound",
+   "language": "sk",
+   "size": 1,
+   "date": "2027-01-03",
+   "files": [
+    "sound-geiger-sk-sound-first.mp4",
+    "sound-geiger-sk-sound-first.jpg"
+   ],
+   "caption": "Čo meria prístroj, ktorý takto praská?\n\nPrezradil ti to zvuk?\n\nTrubbo, kvíz, ktorý hráš hlasom. Zadarmo v App Store, odkaz v profile.\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti\n\nZvuk: uyt384, CC BY 3.0, upravené\nhttps://commons.wikimedia.org/?curid=104886477\nhttps://creativecommons.org/licenses/by/3.0/",
+   "youtube": {
+    "title": "Čo meria prístroj, ktorý takto praská?",
+    "description": "Čo meria prístroj, ktorý takto praská?\n\nPrezradil ti to zvuk?\n\nTrubbo, kvíz, ktorý hráš hlasom. Zadarmo v App Store, odkaz v profile.\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti\n\nZvuk: uyt384, CC BY 3.0, upravené\nhttps://commons.wikimedia.org/?curid=104886477\nhttps://creativecommons.org/licenses/by/3.0/"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "ae10dd86-49db-551e-a9be-f170fb61e128",
+     "category": "general",
+     "question": "Čo meria prístroj, ktorý takto praská?",
+     "answer": "Žiarenie",
+     "options": [],
+     "explanation": "Je to Geigerov prístroj. Praská, keď žiarenie vyrazí elektróny z plynu v jeho trubici.",
+     "source_url": "https://www.nrc.gov/reading-rm/basic-ref/students/science-101/what-is-a-geiger-counter"
+    }
+   ],
+   "note": "zvuková otázka, úvod reproduktor"
+  },
+  {
+   "key": "01-05-ig_en",
+   "account": "ig_en",
+   "day": "Tue",
+   "format": "sound",
+   "language": "en",
+   "size": 1,
+   "date": "2027-01-05",
+   "files": [
+    "sound-theremin-en-sound-first.mp4",
+    "sound-theremin-en-sound-first.jpg"
+   ],
+   "caption": "What does the musician never touch while playing?\n\nDid the sound give it away?\n\n#guessthesound #trivia #quiz #funfacts",
+   "youtube": {
+    "title": "What does the musician never touch while playing?",
+    "description": "What does the musician never touch while playing?\n\nDid the sound give it away?\n\n#guessthesound #trivia #quiz #funfacts"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "ea73f709-1bcc-55fb-ab1f-6cdecad268a4",
+     "category": "general",
+     "question": "What does the musician never touch while playing?",
+     "answer": "The instrument",
+     "options": [],
+     "explanation": "It is a theremin. You play it by moving your hands in the air near its antennas.",
+     "source_url": "https://airandspace.si.edu/stories/editorial/apollo-playlist-part-2-music-inside-apollo-musical-critique-outside-apollo"
+    }
+   ],
+   "note": "zvuková otázka, úvod reproduktor"
+  },
+  {
+   "key": "01-05-ig_skcz",
+   "account": "ig_skcz",
+   "day": "Tue",
+   "format": "sound",
+   "language": "sk",
+   "size": 1,
+   "date": "2027-01-05",
+   "files": [
+    "sound-theremin-sk-sound-first.mp4",
+    "sound-theremin-sk-sound-first.jpg"
+   ],
+   "caption": "Čoho sa hudobník pri hraní nedotýka?\n\nPrezradil ti to zvuk?\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti",
+   "youtube": {
+    "title": "Čoho sa hudobník pri hraní nedotýka?",
+    "description": "Čoho sa hudobník pri hraní nedotýka?\n\nPrezradil ti to zvuk?\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "ea73f709-1bcc-55fb-ab1f-6cdecad268a4",
+     "category": "general",
+     "question": "Čoho sa hudobník pri hraní nedotýka?",
+     "answer": "Nástroja",
+     "options": [],
+     "explanation": "Volá sa teremin. Hrá sa naň pohybom rúk vo vzduchu pri jeho anténach.",
+     "source_url": "https://airandspace.si.edu/stories/editorial/apollo-playlist-part-2-music-inside-apollo-musical-critique-outside-apollo"
+    }
+   ],
+   "note": "zvuková otázka, úvod reproduktor"
+  },
+  {
+   "key": "01-07-ig_en",
+   "account": "ig_en",
+   "day": "Thu",
+   "format": "sound",
+   "language": "en",
+   "size": 1,
+   "date": "2027-01-07",
+   "files": [
+    "sound-whale-en-sound-first.mp4",
+    "sound-whale-en-sound-first.jpg"
+   ],
+   "caption": "What animal is this?\n\nDid the sound give it away?\n\nTrubbo, trivia you answer out loud. Free on the App Store, link in bio.\n\n#guessthesound #trivia #quiz #funfacts",
+   "youtube": {
+    "title": "What animal is this?",
+    "description": "What animal is this?\n\nDid the sound give it away?\n\nTrubbo, trivia you answer out loud. Free on the App Store, link in bio.\n\n#guessthesound #trivia #quiz #funfacts"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "7da86a85-d830-552b-a467-08194c60e94c",
+     "category": "general",
+     "question": "What animal is this?",
+     "answer": "Whale",
+     "options": [],
+     "explanation": "This is a humpback whale. Songs of this species are on the golden records of the Voyager probes.",
+     "source_url": "https://en.wikipedia.org/wiki/Voyager_Golden_Record"
+    }
+   ],
+   "note": "zvuková otázka, úvod reproduktor"
+  },
+  {
+   "key": "01-07-ig_skcz",
+   "account": "ig_skcz",
+   "day": "Thu",
+   "format": "sound",
+   "language": "sk",
+   "size": 1,
+   "date": "2027-01-07",
+   "files": [
+    "sound-whale-sk-sound-first.mp4",
+    "sound-whale-sk-sound-first.jpg"
+   ],
+   "caption": "Ktoré zviera počuješ?\n\nPrezradil ti to zvuk?\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti",
+   "youtube": {
+    "title": "Ktoré zviera počuješ?",
+    "description": "Ktoré zviera počuješ?\n\nPrezradil ti to zvuk?\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "7da86a85-d830-552b-a467-08194c60e94c",
+     "category": "general",
+     "question": "Ktoré zviera počuješ?",
+     "answer": "Veľryba",
+     "options": [],
+     "explanation": "Takto spieva vráskavec dlhoplutvý. Spev tohto druhu je aj na zlatých platniach sond Voyager.",
+     "source_url": "https://en.wikipedia.org/wiki/Voyager_Golden_Record"
+    }
+   ],
+   "note": "zvuková otázka, úvod reproduktor"
+  },
+  {
+   "key": "01-09-ig_en",
+   "account": "ig_en",
+   "day": "Sat",
+   "format": "sound",
+   "language": "en",
+   "size": 1,
+   "date": "2027-01-09",
+   "files": [
+    "sound-oboe-en-sound-first.mp4",
+    "sound-oboe-en-sound-first.jpg"
+   ],
+   "caption": "Which instrument does the orchestra tune to?\n\nDid the sound give it away?\n\n#guessthesound #trivia #quiz #funfacts",
+   "youtube": {
+    "title": "Which instrument does the orchestra tune to?",
+    "description": "Which instrument does the orchestra tune to?\n\nDid the sound give it away?\n\n#guessthesound #trivia #quiz #funfacts"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "45789377-7b7c-5a68-95a0-459a7ac03e6f",
+     "category": "general",
+     "question": "Which instrument does the orchestra tune to?",
+     "answer": "Oboe",
+     "options": [],
+     "explanation": "The oboe has a clear, penetrating tone that every player can hear.",
+     "source_url": "https://www.rockfordsymphony.com/faqs/why-does-the-orchestra-tune-to-the-oboe"
+    }
+   ],
+   "note": "zvuková otázka, úvod reproduktor"
+  },
+  {
+   "key": "01-09-ig_skcz",
+   "account": "ig_skcz",
+   "day": "Sat",
+   "format": "sound",
+   "language": "sk",
+   "size": 1,
+   "date": "2027-01-09",
+   "files": [
+    "sound-oboe-sk-sound-first.mp4",
+    "sound-oboe-sk-sound-first.jpg"
+   ],
+   "caption": "Podľa ktorého nástroja sa ladí orchester?\n\nPrezradil ti to zvuk?\n\nTrubbo, kvíz, ktorý hráš hlasom. Zadarmo v App Store, odkaz v profile.\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti",
+   "youtube": {
+    "title": "Podľa ktorého nástroja sa ladí orchester?",
+    "description": "Podľa ktorého nástroja sa ladí orchester?\n\nPrezradil ti to zvuk?\n\nTrubbo, kvíz, ktorý hráš hlasom. Zadarmo v App Store, odkaz v profile.\n\n#uhádnizvuk #kvíz #kviz #zaujímavosti"
+   },
+   "voice": "social voice: questions + answers",
+   "questions": [
+    {
+     "id": "45789377-7b7c-5a68-95a0-459a7ac03e6f",
+     "category": "general",
+     "question": "Podľa ktorého nástroja sa ladí orchester?",
+     "answer": "Podľa hoboja",
+     "options": [],
+     "explanation": "Hoboj má jasný, prenikavý tón, ktorý počujú všetci hráči.",
+     "source_url": "https://www.rockfordsymphony.com/faqs/why-does-the-orchestra-tune-to-the-oboe"
+    }
+   ],
+   "note": "zvuková otázka, úvod reproduktor"
+  }
+ ]
+}

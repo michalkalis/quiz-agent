@@ -33,6 +33,18 @@ const commaClauses = (sentence: string): string[] =>
 		.filter(Boolean)
 		.reverse();
 
+/** The largest size at which the whole text stays within `maxHeight`; never cuts it (`minSize` if nothing fits). */
+export const fitSize = (text: string, {width, maxHeight, size, minSize, weight, lineHeight}: {width: number; maxHeight: number; size: number; minSize: number; weight: number; lineHeight: number}): number => {
+	if (typeof document === 'undefined') return minSize;
+	// lineCount never breaks inside a word, so a word wider than the column is checked on its own.
+	const words = text.split(' ');
+	const wordFits = (s: number) => words.every((w) => lineCount(`${w} .`, s, width, weight) === 1 || w.length < 8);
+	for (let s = size; s > minSize; s -= 2) {
+		if (lineCount(text, s, width * 0.97, weight) * s * lineHeight <= maxHeight && wordFits(s)) return s;
+	}
+	return minSize;
+};
+
 export const fitWhy = (sentence: string, {width, maxLines, size, minSize, weight = 500}: Box): Fit => {
 	if (!sentence || typeof document === 'undefined') return {text: sentence, size};
 	const usable = width * 0.97; // canvas vs layout rounding

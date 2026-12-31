@@ -5,39 +5,39 @@
 // first sentence: the screen says what the voice says (founder 2026-11-18).
 import React from 'react';
 import {COPY} from './copy';
-import {fitWhy} from './fitWhy';
-import {Monkey} from './Monkey';
+import {fitSize} from './fitWhy';
+import {typeset} from './text';
 import {INK2, OK, SURF} from './theme';
-import type {ReelQuestion} from './types';
+import type {Language, ReelQuestion} from './types';
 
-const LABEL = {fontSize: 32, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 2} as const;
+/** The one answer card, in reels and carousels: a quiet label, the answer in green, why. */
+export const AnswerCard: React.FC<{language: Language; answer: string; why: string; width: number; whyIn?: number}> = ({language, answer, why, width, whyIn = 1}) => {
+	const inner = width - 112;
+	const text = typeset(why);
+	const word = typeset(answer);
+	const size = fitSize(word, {width: inner, maxHeight: 210, size: 120, minSize: 60, weight: 800, lineHeight: 1.05});
+	const whySize = fitSize(text, {width: inner, maxHeight: 540, size: 54, minSize: 34, weight: 500, lineHeight: 1.3});
+	return (
+		<div style={{background: SURF, borderRadius: 44, padding: '48px 56px 56px'}}>
+			<div style={{fontSize: 44, fontWeight: 600, color: INK2}}>{COPY[language].answer}</div>
+			<div style={{fontSize: size, fontWeight: 800, lineHeight: 1.05, marginTop: 8, letterSpacing: -1, color: OK}}>{word}</div>
+			{/* The card grows with the explanation, so it never stands there half empty. */}
+			{text ? (
+				<div style={{display: 'grid', gridTemplateRows: `${Math.min(1, whyIn)}fr`, overflow: 'hidden'}}>
+					<div style={{minHeight: 0, fontSize: whySize, lineHeight: 1.3, textWrap: 'pretty', color: INK2, fontWeight: 500, paddingTop: 28, boxSizing: 'border-box', opacity: whyIn}}>{text}</div>
+				</div>
+			) : null}
+		</div>
+	);
+};
 
 export const AnswerReveal: React.FC<{
 	q: ReelQuestion;
 	appear: number;
 	/** 0 → 1 as the explanation comes in, after the answer is said. */
 	why: number;
-	startFrame: number;
-}> = ({q, appear, why, startFrame}) => {
-	const copy = COPY[q.language];
-	// Text column = reel width (920) − card padding (104).
-	const fit = fitWhy(q.explanation, {width: 920 - 104, maxLines: 9, size: 42, minSize: 32});
-	const label = q.correctIndex !== null ? ` ${q.labels[q.correctIndex]}` : '';
-	return (
-		<div style={{background: SURF, borderRadius: 44, padding: '44px 52px 48px', boxShadow: '0 22px 44px rgba(17,18,22,.18)', opacity: appear, transform: `scale(${0.94 + 0.06 * appear})`}}>
-			<div style={{display: 'flex', gap: 24, alignItems: 'center'}}>
-				<div style={{flex: 1, minWidth: 0}}>
-					<div style={{...LABEL, color: OK}}>
-						{copy.answer}
-						{label}
-					</div>
-					<div style={{fontSize: 76, fontWeight: 800, lineHeight: 1.05, marginTop: 8, letterSpacing: -1}}>{q.answer}</div>
-				</div>
-				<Monkey size={130} mood="happy" delay={startFrame} />
-			</div>
-			{fit.text ? (
-				<div style={{fontSize: fit.size, lineHeight: 1.3, color: INK2, fontWeight: 500, marginTop: 28, opacity: why, transform: `translateY(${(1 - why) * 16}px)`}}>{fit.text}</div>
-			) : null}
-		</div>
-	);
-};
+}> = ({q, appear, why}) => (
+	<div style={{opacity: appear, transform: `scale(${0.94 + 0.06 * appear})`}}>
+		<AnswerCard language={q.language} answer={q.answer} why={q.explanation} width={920} whyIn={why} />
+	</div>
+);

@@ -11,10 +11,9 @@ type Copy = {
 	soon: string;
 	/** Pinned launch reel, opening line (founder 2026-11-02: one pinned reel per account once 1.1 is live). */
 	live: string;
-	roundSub: string;
 	/** Cover line before the arrow (founder 2026-11-04: sk/cs name the next slide, "Listuj" was not right either). */
 	swipe: string;
-	/** Answer slide, quiet hint that another question follows. */
+	/** Answer slide: another question follows. */
 	next: string;
 	/** Last answer slide, instead of the hint. */
 	score: string;
@@ -34,8 +33,7 @@ export const COPY: Record<Language, Copy> = {
 		tagline: 'Trivia you answer out loud',
 		soon: 'Free on the App Store',
 		live: 'Trubbo is now on the App Store.',
-		roundSub: 'Each answer on the next slide.',
-		swipe: 'Swipe',
+		swipe: 'First question',
 		next: 'Next question',
 		score: 'How many did you get?',
 		roundHook: (n) => `Can you get ${n} out of ${n}?`,
@@ -48,7 +46,6 @@ export const COPY: Record<Language, Copy> = {
 		tagline: 'Kvíz, ktorý hráš hlasom',
 		soon: 'Zadarmo v App Store',
 		live: 'Trubbo je už v App Store.',
-		roundSub: 'Odpoveď hneď na ďalšej strane.',
 		swipe: 'Prvá otázka',
 		next: 'Ďalšia otázka',
 		score: 'Koľko máš správne?',
@@ -62,7 +59,6 @@ export const COPY: Record<Language, Copy> = {
 		tagline: 'Kvíz, který hraješ hlasem',
 		soon: 'Zdarma v App Store',
 		live: 'Trubbo je už v App Store.',
-		roundSub: 'Odpověď hned na další straně.',
 		swipe: 'První otázka',
 		next: 'Další otázka',
 		score: 'Kolik máš správně?',

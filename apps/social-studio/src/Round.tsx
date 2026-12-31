@@ -7,18 +7,13 @@ import {AbsoluteFill, Audio, Sequence, spring, staticFile, useCurrentFrame, useV
 import {COPY} from './copy';
 import {AnswerReveal} from './AnswerReveal';
 import {Countdown, EndCard, HOOK_HOLD_MS, HookLine, HookSolo, QuestionCard, SAFE, SMALL_Q, f, ms} from './ReelParts';
-import {FONT, INK, INK2, OK, SURF, tintFor} from './theme';
+import {FONT, INK, tintFor} from './theme';
 import {HOOK_SOLO_MS, VOICE_RATE, roundTimeline} from './timing';
 import type {RoundItem, RoundProps} from './types';
 
 const Tally: React.FC<{n: number; of: number; color: string}> = ({n, of, color}) => (
-	<div style={{position: 'absolute', top: SAFE.top, left: SAFE.left, display: 'flex', gap: 10, alignItems: 'center'}}>
-		{Array.from({length: of}, (_, i) => (
-			<div key={i} style={{width: i === n ? 46 : 18, height: 18, borderRadius: 9, background: color, opacity: i <= n ? 1 : 0.35}} />
-		))}
-		<div style={{fontSize: 40, fontWeight: 800, color, marginLeft: 6}}>
-			{n + 1}/{of}
-		</div>
+	<div style={{position: 'absolute', top: SAFE.top, left: SAFE.left, fontSize: 52, fontWeight: 800, lineHeight: 1.2, color}}>
+		{n + 1}/{of}
 	</div>
 );
 
@@ -64,7 +59,7 @@ export const Round: React.FC<RoundProps> = ({items, opening, openLine}) => {
 				{audio}
 				<Tally n={k} of={items.length} color={tint.onBg} />
 				<div style={{position: 'absolute', top: SAFE.top + 90, left: SAFE.left, right: SAFE.right - 50, bottom: SAFE.bottom}}>
-					<AnswerReveal key={k} q={it.q} appear={enter(r.start, 16)} why={enter(r.whyStart, 20)} startFrame={f(r.start, fps)} />
+					<AnswerReveal key={k} q={it.q} appear={enter(r.start, 16)} why={enter(r.whyStart, 20)} />
 				</div>
 			</AbsoluteFill>
 		);
@@ -97,7 +92,7 @@ export const Round: React.FC<RoundProps> = ({items, opening, openLine}) => {
 					markBg={tint.bg}
 					markInk={tint.onBg}
 				/>
-				{now >= step.cdStart ? <Countdown startFrame={f(step.cdStart, fps)} onBg={tint.onBg} seconds={t.countdownMs / 1000} /> : null}
+				{now >= step.cdStart ? <Countdown startFrame={f(step.cdStart, fps)} onBg={tint.onBg} /> : null}
 			</div>
 			) : null}
 		</AbsoluteFill>

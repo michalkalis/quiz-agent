@@ -10,6 +10,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {Reel} from '../src/Reel';
 import {Round} from '../src/Round';
 import {HOOK_SOLO_MS, LEAD_MS, reelTimeline, roundTimeline} from '../src/timing';
+import {typeset} from '../src/text';
 import type {ReelProps, ReelQuestion, RoundProps} from '../src/types';
 
 const FPS = 30;
@@ -48,8 +49,8 @@ test('a round shows the whole explanation the voice reads, not just its first se
 	const props: RoundProps = {items: [{q, audio: null, words, questionMs: 4000, answerAudio: null, answerMs: ANSWER_MS}], hookIndex: 0, opening: 'solo'};
 	const r = roundTimeline([4000], [{answerMs: ANSWER_MS, whyChars: q.explanation.length}], HOOK_SOLO_MS).reveals[0];
 	const html = frameAt(Round, props, r.end - 100);
-	assert.ok(html.includes(FIRST), 'first sentence on the card');
-	assert.ok(html.includes(SECOND), 'the sentence the voice reads after it is on the card too');
+	assert.ok(html.includes(typeset(FIRST)), 'first sentence on the card');
+	assert.ok(html.includes(typeset(SECOND)), 'the sentence the voice reads after it is on the card too');
 });
 
 test('a one-question reel shows the whole explanation the voice reads', () => {
@@ -67,5 +68,9 @@ test('a one-question reel shows the whole explanation the voice reads', () => {
 	};
 	const t = reelTimeline(props.style, props.questionMs + LEAD_MS, 0, ANSWER_MS, q.explanation.length);
 	const html = frameAt(Reel, props, t.endStart - 100);
-	assert.ok(html.includes(FIRST) && html.includes(SECOND), 'whole explanation on the card');
+	assert.ok(html.includes(typeset(FIRST)) && html.includes(typeset(SECOND)), 'whole explanation on the card');
+});
+
+test('a one-letter word stays with the next one and ď keeps a visible space', () => {
+	assert.equal(typeset('v lete, keď Turci'), 'v\u00a0lete, keď\u200a Turci');
 });

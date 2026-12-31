@@ -4,11 +4,12 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {COPY} from './copy';
-import {fitWhy} from './fitWhy';
+import {fitSize, fitWhy} from './fitWhy';
 import {Monkey} from './Monkey';
 import {FONT, INK, INK2, OK, OK_BG, SURF, tintFor} from './theme';
+import {gapAfter, typeset} from './text';
 import {COUNTDOWN_MS} from './timing';
-import type {ReelProps} from './types';
+import type {Language, ReelProps} from './types';
 
 export const ms = (frame: number, fps: number) => (frame / fps) * 1000;
 export const f = (millis: number, fps: number) => Math.round((millis / 1000) * fps);
@@ -72,7 +73,7 @@ export const HookSolo: React.FC<{line: string; color: string; endMs: number}> = 
 			<div style={{fontSize: size, fontWeight: 800, lineHeight: 1.04, letterSpacing: -2.5, textAlign: 'center'}}>
 				{sentences.map((part) => (
 					<div key={part} style={{textWrap: 'balance'}}>
-						{part}
+						{typeset(part)}
 					</div>
 				))}
 			</div>
@@ -97,21 +98,21 @@ export const QuestionCard: React.FC<{
 	markBg: string;
 	markInk: string;
 }> = ({q, words, tMs, optionsAtMs, optionAtMs = [], revealed, appear, readable, scale = 1, markBg, markInk}) => {
-	const long = q.question.length > 110;
 	const mcq = q.options.length > 0;
+	// As large as the space above the countdown allows (four options need more of it).
+	const size = fitSize(typeset(q.question), {width: 920 - (mcq ? 96 : 112), maxHeight: mcq ? (q.options.length > 3 ? 270 : 370) : 540, size: mcq ? 76 : 92, minSize: mcq ? 50 : 54, weight: 700, lineHeight: 1.18});
 	return (
 		<div
 			style={{
 				background: SURF,
 				borderRadius: 44,
 				padding: mcq ? '48px 48px 44px' : '56px 56px 60px',
-				boxShadow: '0 22px 44px rgba(17,18,22,.18)',
 				opacity: appear,
 				transform: `translateY(${(1 - appear) * 60}px) scale(${scale})`,
 				transformOrigin: 'top left',
 			}}
 		>
-			<div style={{fontSize: long || mcq ? 56 : 66, fontWeight: 700, lineHeight: 1.18, letterSpacing: -0.6}}>
+			<div style={{fontSize: size, fontWeight: 700, lineHeight: 1.18, letterSpacing: -0.6, textWrap: 'pretty'}}>
 				{words.map((w, i) => {
 					const saying = readable && tMs >= w.startMs && (i === words.length - 1 ? tMs < optionsAtMs : tMs < words[i + 1].startMs);
 					return (
@@ -125,13 +126,13 @@ export const QuestionCard: React.FC<{
 							>
 								{w.text}
 							</span>
-							{i < words.length - 1 ? ' ' : ''}
+							{i < words.length - 1 ? gapAfter(w.text) : ''}
 						</React.Fragment>
 					);
 				})}
 			</div>
 			{q.options.length > 0 ? (
-				<div style={{display: 'flex', flexDirection: 'column', gap: 14, marginTop: 32}}>
+				<div style={{display: 'flex', flexDirection: 'column', gap: 8, marginTop: 28}}>
 					{q.options.map((opt, i) => {
 						// Each option comes up when the voice starts reading it (founder 2026-10-25), not all at once.
 						const at = optionAtMs[i] ?? optionsAtMs + i * 350;
@@ -141,7 +142,7 @@ export const QuestionCard: React.FC<{
 						});
 						const reading = readable && optionAtMs.length > i + 1 && tMs >= at && tMs < optionAtMs[i + 1] && !revealed;
 						// Readable reels show the options faintly from frame 1 (no empty card); v1 slides them in.
-						const shown = readable ? 0.35 + 0.65 * reached : reached;
+						const shown = readable ? 0.6 + 0.4 * reached : reached;
 						const right = i === q.correctIndex;
 						const dim = revealed && !right;
 						return (
@@ -151,11 +152,12 @@ export const QuestionCard: React.FC<{
 									display: 'flex',
 									alignItems: 'center',
 									gap: 24,
-									padding: '16px 24px',
+									padding: '12px 16px',
+									margin: '0 -16px',
 									borderRadius: 28,
-									background: revealed && right ? OK_BG : reading ? READING_BG : '#F1F2F5',
+									background: revealed && right ? OK_BG : reading ? READING_BG : 'transparent',
 									opacity: shown * (dim ? 0.38 : 1),
-									transform: `translateX(${(1 - reached) * 30}px)`,
+									transform: readable ? undefined : `translateX(${(1 - reached) * 30}px)`,
 								}}
 							>
 								<div
@@ -175,7 +177,7 @@ export const QuestionCard: React.FC<{
 								>
 									{q.labels[i]}
 								</div>
-								<div style={{fontSize: 44, fontWeight: 600}}>{opt}</div>
+								<div style={{fontSize: 52, fontWeight: 600}}>{typeset(opt)}</div>
 							</div>
 						);
 					})}
@@ -185,7 +187,8 @@ export const QuestionCard: React.FC<{
 	);
 };
 
-export const Countdown: React.FC<{startFrame: number; onBg: string; seconds?: number}> = ({startFrame, onBg, seconds = COUNTDOWN_MS / 1000}) => {
+export const Countdown: React.FC<{startFrame: number; onBg: string}> = ({startFrame, onBg}) => {
+	const seconds = COUNTDOWN_MS / 1000;
 	const frame = useCurrentFrame() - startFrame;
 	const {fps} = useVideoConfig();
 	const total = seconds * fps;
@@ -197,7 +200,7 @@ export const Countdown: React.FC<{startFrame: number; onBg: string; seconds?: nu
 	return (
 		<div style={{flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 36}}>
 			<div style={{display: 'flex', alignItems: 'center', gap: 56}}>
-				<Monkey size={310} mood="thinking" delay={startFrame} />
+				<Monkey size={220} mood="thinking" delay={startFrame} />
 				<svg width={2 * R + 30} height={2 * R + 30} viewBox={`${-R - 15} ${-R - 15} ${2 * R + 30} ${2 * R + 30}`}>
 					<circle r={R} fill="none" stroke={onBg} strokeOpacity={0.22} strokeWidth={16} />
 					<circle
@@ -237,7 +240,6 @@ export const Reveal: React.FC<{q: ReelProps['q']; appear: number; variant: 'five
 				background: SURF,
 				borderRadius: 44,
 				padding: abc ? '36px 48px 40px' : '48px 56px 52px',
-				boxShadow: '0 22px 44px rgba(17,18,22,.18)',
 				opacity: appear,
 				transform: `scale(${0.94 + 0.06 * appear})`,
 				display: 'flex',
@@ -260,28 +262,26 @@ export const Reveal: React.FC<{q: ReelProps['q']; appear: number; variant: 'five
 	);
 };
 
-export const EndCard: React.FC<{q: ReelProps['q']; appear: number; startFrame: number}> = ({q, appear, startFrame}) => {
-	const tint = tintFor(q.category);
-	const copy = COPY[q.language];
+/** What every video ends with: the mascot, the name, what it is, where to get it. Centred on the frame, not on the asymmetric safe area. */
+export const EndCardBody: React.FC<{language: Language; color: string; startFrame?: number; children?: React.ReactNode}> = ({language, color, startFrame = 0, children}) => {
+	const copy = COPY[language];
 	return (
-		<AbsoluteFill
-			style={{
-				justifyContent: 'center',
-				alignItems: 'center',
-				flexDirection: 'column',
-				gap: 56,
-				padding: `${SAFE.top}px ${SAFE.right}px ${SAFE.bottom - 120}px ${SAFE.left}px`,
-				opacity: appear,
-			}}
-		>
+		<AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', flexDirection: 'column', gap: children ? 40 : 56, padding: `${SAFE.top}px ${SAFE.right}px ${SAFE.bottom - 120}px`, color}}>
+			{children}
 			<div style={{width: 340, height: 340, borderRadius: 170, background: SURF, display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
 				<Monkey size={260} mood="happy" delay={startFrame} />
 			</div>
-			<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20}}>
-				<div style={{fontSize: 120, fontWeight: 800, color: tint.onBg, letterSpacing: -2}}>Trubbo</div>
-				<div style={{fontSize: 60, fontWeight: 700, lineHeight: 1.1, textAlign: 'center', color: tint.onBg}}>{copy.tagline}</div>
-				<div style={{fontSize: 38, fontWeight: 600, color: tint.onBg, opacity: 0.85, marginTop: 24}}>{copy.soon}</div>
+			<div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20, textAlign: 'center'}}>
+				<div style={{fontSize: 120, fontWeight: 800, letterSpacing: -2}}>Trubbo</div>
+				<div style={{fontSize: 60, fontWeight: 700, lineHeight: 1.1}}>{copy.tagline}</div>
+				<div style={{fontSize: 52, fontWeight: 600, marginTop: 24}}>{typeset(copy.soon)}</div>
 			</div>
 		</AbsoluteFill>
 	);
 };
+
+export const EndCard: React.FC<{q: ReelProps['q']; appear: number; startFrame: number}> = ({q, appear, startFrame}) => (
+	<AbsoluteFill style={{opacity: appear}}>
+		<EndCardBody language={q.language} color={tintFor(q.category).onBg} startFrame={startFrame} />
+	</AbsoluteFill>
+);

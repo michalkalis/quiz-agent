@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Save video</title>
+<body style="margin:0;background:#111"><button id="b" disabled style="width:100vw;height:60vh;font:700 40px system-ui">Loading</button>
+<script>
+const b=document.getElementById('b'),name=(new URLSearchParams(location.search).get('v')||'').replace(/[^\w.-]/g,'');
+fetch(name).then(r=>{if(!r.ok)throw r.status;return r.blob()}).then(x=>{const f=new File([x],name,{type:'video/mp4'});b.disabled=false;b.textContent='Save '+x.size;b.onclick=()=>navigator.share({files:[f]}).then(()=>b.textContent='Done',e=>b.textContent=String(e))}).catch(e=>b.textContent='Error '+e);
+</script>

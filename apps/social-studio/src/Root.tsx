@@ -166,7 +166,7 @@ export const RemotionRoot: React.FC = () => (
 			fps={FPS}
 			durationInFrames={600}
 			defaultProps={SOUND_SAMPLE}
-			calculateMetadata={({props}) => ({durationInFrames: Math.ceil((soundTimeline(props.items.map(soundLengths)).totalMs / 1000) * FPS)})}
+			calculateMetadata={({props}) => ({durationInFrames: Math.ceil((soundTimeline(props.items.map(soundLengths), 0, props.soundFirst).totalMs / 1000) * FPS)})}
 		/>
 		<Composition
 			id="Pinned"

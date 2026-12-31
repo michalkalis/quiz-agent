@@ -1,10 +1,11 @@
-// npm run sound -- [art[+art+art],…] [--lang en|sk|cs] [--silent] [--source speaker|gramophone] [--out DIR] [--still MS,MS] (stills only; negative = from the end)
+// npm run sound -- [art[+art+art],…] [--lang en|sk|cs] [--silent] [--source speaker|gramophone] [--out DIR] [--sound-first] [--still MS,MS] (stills only; negative = from the end)
 //   npm run sound -- penguin,hen --lang sk            two reels, one sound each
 //   npm run sound -- jaguar+hen+penguin --lang en     one reel, a round of three
 //   npm run sound -- --plan sounds/plan-2026-W53.json   all posts of the plan + batches/<week>.json for the approval page
 //
 // "Guess the sound" reels from sounds/questions.json: the clips and their rights are the app's own
 // (apps/quiz-agent/app/sounds). The app voice reads the question and the answer (cli/voice.ts);
+// --sound-first starts the sound at 0:00, the series name only written (trial 2026-12-30).
 // --silent renders without it, so a layout can be checked where there is no ElevenLabs key.
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -24,11 +25,11 @@ import {ownClip} from './voice';
 import {audioDurationMs} from './whisper';
 
 type Texts = {question: string; answer: string; explanation: string};
-export type SoundQuestion = {id: string; source_url: string; clip: string; art: string; hookPart?: [number, number]; playMs?: number; noCount?: boolean; source_link?: string} & Partial<Record<Language, Texts>>;
+export type SoundQuestion = {id: string; source_url: string; clip: string; art: string; hookPart?: [number, number]; playMs?: number; noCount?: boolean; /** Only this part of the clip is used (ms); `hookPart` then counts from its start. */ cut?: [number, number]; source_link?: string} & Partial<Record<Language, Texts>>;
 
 const {values, positionals} = parseArgs({
 	allowPositionals: true,
-	options: {lang: {type: 'string', default: 'en'}, silent: {type: 'boolean', default: false}, out: {type: 'string'}, still: {type: 'string'}, plan: {type: 'string'}, source: {type: 'string', default: 'speaker'}},
+	options: {lang: {type: 'string', default: 'en'}, silent: {type: 'boolean', default: false}, out: {type: 'string'}, still: {type: 'string'}, plan: {type: 'string'}, source: {type: 'string', default: 'speaker'}, 'sound-first': {type: 'boolean', default: false}},
 });
 /** Who gets which sound when: `sounds` = one art name, or three for a round. */
 type Plan = {week: string; monday: string; posts: {date: string; account: string; language: Language; sounds: string[]; source?: SoundSource}[]};
@@ -58,9 +59,10 @@ const wanted: {language: Language; sounds: string[]; source?: SoundSource}[] = p
 mkdirSync(PUBLIC_AUDIO_DIR, {recursive: true});
 mkdirSync(out, {recursive: true});
 
+const REMOTION = path.join(APP_DIR, 'node_modules', '.bin', 'remotion');
 /** 16-bit mono samples of a clip. */
 const samples = (file: string) => {
-	const raw = execFileSync(path.join(APP_DIR, 'node_modules', '.bin', 'remotion'), ['ffmpeg', '-loglevel', 'error', '-i', file, '-ac', '1', '-ar', '16000', '-f', 'wav', '-'], {maxBuffer: 64 * 1024 * 1024});
+	const raw = execFileSync(REMOTION, ['ffmpeg', '-loglevel', 'error', '-i', file, '-ac', '1', '-ar', '16000', '-f', 'wav', '-'], {maxBuffer: 64 * 1024 * 1024});
 	const data = raw.indexOf('data') + 8;
 	return new Int16Array(raw.buffer.slice(raw.byteOffset + data, raw.byteOffset + data + Math.floor((raw.length - data) / 2) * 2));
 };
@@ -84,15 +86,18 @@ async function loadItem(art: string, language: Language): Promise<SoundItem> {
 	const texts = q?.[language];
 	if (!q || !texts) throw new Error(`"${art}" has no ${language} text in sounds/questions.json`);
 	if (!rights[q.clip]) throw new Error(`${q.clip} has no rights in app/sounds/manifest.json`);
-	const src = path.join(SOUNDS, 'clips', q.clip);
-	copyFileSync(src, path.join(PUBLIC_AUDIO_DIR, q.clip));
+	const whole = path.join(SOUNDS, 'clips', q.clip);
+	const name = q.cut ? q.clip.replace(/\.mp3$/, `-${q.cut.join('-')}.mp3`) : q.clip;
+	const src = path.join(PUBLIC_AUDIO_DIR, name);
+	if (q.cut) execFileSync(REMOTION, ['ffmpeg', '-loglevel', 'error', '-y', '-ss', `${q.cut[0] / 1000}`, '-t', `${(q.cut[1] - q.cut[0]) / 1000}`, '-i', whole, '-b:a', '192k', src]);
+	else copyFileSync(whole, src);
 	const clipMs = q.playMs ?? audioDurationMs(src);
 	const pcm = samples(src).slice(0, Math.round(clipMs * 16));
 	const [from, to] = q.hookPart ?? [0, Math.min(clipMs, SOUND_HOOK_MAX_MS)];
 	return {
 		...texts,
 		art,
-		clip: {src: `audio/${q.clip}`, ms: clipMs, levels: levelsOf(pcm, 16000 / FPS), bars: barsOf(pcm, WAVE_BARS), hook: {fromMs: from, ms: to - from}, plays: clipMs < 3000 ? 2 : 1},
+		clip: {src: `audio/${name}`, ms: clipMs, levels: levelsOf(pcm, 16000 / FPS), bars: barsOf(pcm, WAVE_BARS), hook: {fromMs: from, ms: to - from}, plays: clipMs < 3000 ? 2 : 1},
 		noCount: q.noCount,
 		questionVoice: await voice(q.id, texts.question, language),
 		answerVoice: await voice(q.id, `${texts.answer}. ${texts.explanation}`, language),
@@ -106,8 +111,8 @@ for (const {language, sounds, source} of wanted) {
 	for (const art of sounds) loaded.push(await loadItem(art, language));
 	const hook = loaded.length > 1 ? ROUND_HOOK[language](loaded.length) : undefined;
 	jobs.push({
-		name: `sound-${sounds.join('-')}-${language}`,
-		props: {language, hook, items: loaded, source: source ?? (values.source as SoundSource), introVoice: await voice('intro', hook ?? COPY[language].sound.title, language)},
+		name: `sound-${sounds.join('-')}-${language}${values['sound-first'] ? '-sound-first' : ''}`,
+		props: {language, hook, items: loaded, source: source ?? (values.source as SoundSource), soundFirst: values['sound-first'], introVoice: values['sound-first'] ? null : await voice('intro', hook ?? COPY[language].sound.title, language)},
 	});
 }
 

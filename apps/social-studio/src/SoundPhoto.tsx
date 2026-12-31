@@ -97,7 +97,7 @@ const fitHeadline = (text: string, width: number, height: number, max: number) =
 };
 
 /** Where the cut-out of each answer stands: its height and top left corner. */
-type Place = {h: number; left: number; top: number};
+type Place = {h: number; left: number; top: number; /** The photo leaves the full width above it free: a wider, larger explanation. */ wideText?: boolean};
 const PLACE: Record<string, Place> = {
 	penguin: {h: 1640, left: 440, top: 640},
 	jaguar: {h: 1330, left: 462, top: 690},
@@ -107,6 +107,7 @@ const PLACE: Record<string, Place> = {
 	cricket: {h: 1230, left: 330, top: 720},
 	tower: {h: 960, left: 225, top: 935},
 	train: {h: 1060, left: 120, top: 1190},
+	modem: {h: 680, left: 50, top: 1110, wideText: true},
 };
 
 /** What plays the sound, where it stands and how it moves with the loudness; `cone`: only the middle of it moves. */
@@ -136,7 +137,7 @@ export const PhotoLook: React.FC<LookProps> = (c) => {
 					src={staticFile(`looks/${c.item.art}-cut.png`)}
 					style={{position: 'absolute', height: photo.h, left: photo.left + (1 - p) * 90, top: photo.top + (1 - p) * 900, transform: `rotate(${(1 - p) * 7}deg) scale(${1 + Math.max(0, c.since.answer) * 0.00025})`, transformOrigin: '50% 0%'}}
 				/>
-				<div style={{position: 'absolute', left: 48, top: 730, width: 420}}>
+				<div style={{position: 'absolute', left: 48, top: 730, width: photo.wideText ? 900 : 420}}>
 					{end ? (
 						<>
 							<div style={{...type(64, 720, 72), lineHeight: 1, textWrap: 'balance'}}>{c.copy.tagline}</div>
@@ -144,7 +145,7 @@ export const PhotoLook: React.FC<LookProps> = (c) => {
 						</>
 					) : (
 						<div style={{opacity: out(c.since.why, 8), transform: `translateY(${(1 - out(c.since.why)) * 24}px)`}}>
-							<div style={{...type(c.item.explanation.length > 100 ? 47 : 54, 560, 78), lineHeight: 1.13, letterSpacing: 0, wordSpacing: 0, textWrap: 'pretty', whiteSpace: 'pre-line'}}>{tie(c.item.explanation)}</div>
+							<div style={{...type(photo.wideText ? 72 : c.item.explanation.length > 100 ? 47 : 54, 560, 78), lineHeight: 1.13, letterSpacing: 0, wordSpacing: 0, textWrap: 'pretty', whiteSpace: 'pre-line'}}>{tie(c.item.explanation)}</div>
 							{c.item.credit ? <div style={{...type(30, 480, 74), lineHeight: 1.2, letterSpacing: 0, wordSpacing: 0, marginTop: 28}}>{c.item.credit}</div> : null}
 						</div>
 					)}

@@ -73,5 +73,14 @@
 		"en": {"question": "What can you tell from how fast a cricket chirps?", "answer": "Temperature", "explanation": "The warmer it is, the faster it chirps. Count the chirps in 8 seconds, add 5, and you get roughly degrees Celsius."},
 		"sk": {"question": "Čo zistíš z rýchlosti cvrlikania?", "answer": "Teplotu", "explanation": "Čím je teplejšie, tým rýchlejšie cvrček cvrliká. Spočítaj cvrliknutia za 8 sekúnd, pridaj 5 a máš približne stupne Celzia."},
 		"cs": {"question": "Co zjistíš z rychlosti cvrkání?", "answer": "Teplotu", "explanation": "Čím je tepleji, tím rychleji cvrček cvrká. Spočítej cvrknutí za 8 sekund, přičti 5 a máš přibližně stupně Celsia."}
+	},
+	{
+		"id": "de73fc92-7107-55c5-b05b-3b425d370460",
+		"source_url": "https://www.windytan.com/2012/11/the-sound-of-dialup-pictured.html",
+		"clip": "clip-19.mp3",
+		"art": "modem",
+		"cut": [4400, 11400],
+		"hookPart": [3100, 5100],
+		"sk": {"question": "Ktorý prístroj počuješ?", "answer": "Modem", "explanation": "Takto sa počítače kedysi pripájali na internet. Modemy sa týmto pískaním dohadovali na rýchlosti."}
 	}
 ]

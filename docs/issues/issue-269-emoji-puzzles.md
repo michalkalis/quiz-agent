@@ -1,6 +1,6 @@
 # #269 — Emoji hádanky
 
-**Triage:** enhancement · in-progress (founder schválil ukážky aj podobu 2026-12-30, server hotový, čaká nasadenie a skúška v bete)
+**Triage:** enhancement · in-progress (founder schválil ukážky aj podobu 2026-12-30, od 2026-12-31 zapnuté pre betu, čaká skúška na telefóne)
 
 ## Čo to je
 
@@ -33,7 +33,7 @@ Predpoklady, ktoré founder nemenil: najviac jedna z desiatich, nikdy prvá; nie
 
 - [x] 269.1 Server: výber, prepínač, obrázky, pomenovanie hlasom, testy.
 - [x] 269.2 Prvá várka: 21 slovenských hádaniek, nezávisle overené fakty ([`sk.json`](../testing/runs/emoji-puzzles-2026-12-30/sk.json)).
-- [ ] 269.3 Nasadenie, vloženie ako `pending_review` (len beta) a zapnutie prepínača: potrebný súhlas foundera. Vkladať cez `import_questions_json.py --review-status pending_review`, ktorý dopočíta vektory: hádanka bez vektora zdrží alebo zhodí výber ďalšej otázky (overené na skúšobnom serveri).
-- [ ] 269.4 Skúška v bete: ako vyzerá obrázok na karte vo svetlom a tmavom režime, ako znie pomenovanie, dá sa hrať v aute. V cloude sa to overiť nedá.
+- [x] 269.3 Nasadené 2026-12-30, 21 hádaniek vložených ako `pending_review` (len beta) a prepínač zapnutý 2026-12-31 so súhlasom foundera. Ďalšie várky vkladať cez `import_questions_json.py --review-status pending_review`, ktorý dopočíta vektory: hádanka bez vektora zdrží alebo zhodí výber ďalšej otázky (overené na skúšobnom serveri).
+- [ ] 269.4 Skúška v bete: ako vyzerá obrázok na karte vo svetlom a tmavom režime, ako znie pomenovanie, dá sa hrať v aute. Pozrieť aj dva nižšie obrázky (`sk-13`, `sk-21`). V cloude sa to overiť nedá.
 - [ ] 269.5 Ďalšie hádanky po slovensky, potom české a anglické písané zvlášť.
 - [ ] 269.6 Appka: popis obrázka pre čítačku obrazovky; čo hráč uvidí, keď sa obrázok nenačíta v tichom kvíze.

@@ -6,12 +6,8 @@ P
 Peťo
 SCIENCE & NATURE
 What is the capital of Australia?
-Слухаю…
-Скажи відповідь
 20 s
-Стоп
-Напиши
-Інші побачать твою відповідь лише після питання.
+Слухаю…
 # identifiers
 room.close
 question.mute
@@ -20,9 +16,6 @@ question.counter
 room.question.players
 question.category
 question.text
-room.question.bar
-listen-bar
-listen-bar.note
-listen-bar.seconds
+question.countdown
 room.answer.stop
-room.answer.type
+question.stop.label

@@ -171,6 +171,13 @@ struct HangsSecondaryButton: View {
     var height: CGFloat = 56
     /// #208.6: see `HangsPrimaryButton.singleLineTitle`.
     var singleLineTitle: Bool = false
+    /// See `HangsPrimaryButton.fillsWidth`.
+    var fillsWidth: Bool = true
+    /// A spinner takes the icon's place and the button stops taking taps.
+    var isLoading: Bool = false
+    /// On a white card glass has nothing to refract, so the capsule is a plain
+    /// inset fill there.
+    var onCard: Bool = false
     let action: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -179,7 +186,9 @@ struct HangsSecondaryButton: View {
         // a11y-id: call-site — the identifier belongs to the screen that places this component
         Button(action: action) {
             HStack(spacing: 10) {
-                if let icon {
+                if isLoading {
+                    ProgressView().tint(Theme.Hangs.Colors.ink)
+                } else if let icon {
                     Image(systemName: icon)
                         .font(.system(size: 16, weight: .semibold))
                 }
@@ -190,11 +199,26 @@ struct HangsSecondaryButton: View {
             .foregroundColor(Theme.Hangs.Colors.ink)
             .padding(.horizontal, Theme.Hangs.Spacing.md)
             .padding(.vertical, Theme.Hangs.Spacing.xs)
-            .frame(maxWidth: .infinity, minHeight: height)
-            .glassEffect(.regular.interactive(), in: Capsule())
+            .frame(maxWidth: fillsWidth ? .infinity : nil, minHeight: height)
+            .modifier(SecondaryCapsule(onCard: onCard))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(title)
+        .accessibilityLabel(isLoading ? Text("Loading", comment: "Accessibility label for a button while in its loading state") : Text(title))
+        .disabled(isLoading)
+    }
+}
+
+private struct SecondaryCapsule: ViewModifier {
+    let onCard: Bool
+
+    func body(content: Content) -> some View {
+        if onCard {
+            content
+                .background(Capsule().fill(Theme.Hangs.Colors.bgInset))
+                .contentShape(Capsule())
+        } else {
+            content.glassEffect(.regular.interactive(), in: Capsule())
+        }
     }
 }
 

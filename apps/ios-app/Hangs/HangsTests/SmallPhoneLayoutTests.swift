@@ -190,7 +190,56 @@ struct SmallPhoneLayoutTests {
         #expect(cut.isEmpty, "\(language): cut in the bar: \(cut.compactMap(\.text))")
     }
 
+    // WHY: on the smallest iPhone the button that buys was cut off by the bottom
+    // edge, so the screen asked for money with no visible way to pay.
+    @Test("Trubbo Plus: the buy button is whole on the phone, at every text size", arguments: [DynamicTypeSize.large, .accessibility3])
+    func paywallButtonIsVisible(size: DynamicTypeSize) async throws {
+        let purchases = MockPurchaseService()
+        purchases.stubbedOfferings = PurchasableOfferings(
+            monthly: PurchasableProduct(id: StoreProduct.monthlySubId, displayPrice: "€4.99", displayName: "Trubbo Plus"),
+            pack: PurchasableProduct(id: StoreProduct.packId, displayPrice: "€2.99", displayName: "100 Question Pack")
+        )
+        let store = StoreManager(purchaseService: purchases)
+        await store.loadOfferings()
+        let view = PaywallView(storeManager: store, limitError: nil, voiceOnly: true, onDismiss: {})
+        #expect(try await inkButtonHeight(in: view, size: size) >= 50)
+    }
+
+    @Test("Custom pack: the pay button is whole on the phone, at every text size", arguments: [DynamicTypeSize.large, .accessibility3])
+    func packPayButtonIsVisible(size: DynamicTypeSize) async throws {
+        let model = OrderPackViewModel(service: MockPackOrderService())
+        model.prompt = "Slovak mountains, castles and the stories people tell about them on long winter evenings"
+        model.selectDifficulty(.hard)
+        model.advanceToSummary()
+        try #require(model.state == .confirming)
+        let view = OrderPackFlowView(viewModel: model, onPlayPack: { _ in }, onClose: {})
+        #expect(try await inkButtonHeight(in: view, size: size) >= 50)
+    }
+
     // MARK: - Helpers
+
+    /// The tallest run of rows filled with the ink of a main button, i.e.
+    /// how much of the button the player really sees.
+    private func inkButtonHeight(in view: some View, size: DynamicTypeSize) async throws -> Int {
+        let window = try window(view.dynamicTypeSize(size).environment(\.colorScheme, .light))
+        defer { window.isHidden = true }
+        try await Task.sleep(for: .milliseconds(400))
+        let bytes = pixels(of: window, in: window.bounds)
+        let height = Int(window.bounds.height)
+        let rowBytes = bytes.count / height
+        try #require(rowBytes >= Int(Self.width) * 4)
+        var run = 0, best = 0
+        for row in 0 ..< height {
+            // Between the capsule's round ends.
+            let dark = (50 ..< Int(Self.width) - 50).count { x in
+                bytes[(row * rowBytes + x * 4) ..< (row * rowBytes + x * 4 + 3)].allSatisfy { $0 < 70 }
+            }
+            // A third is enough: the white title covers the rest of its rows.
+            run = dark > (Int(Self.width) - 100) / 3 ? run + 1 : 0
+            best = max(best, run)
+        }
+        return best
+    }
 
     private func window(_ view: some View) throws -> UIWindow {
         let scene = try #require(UIApplication.shared.connectedScenes.first as? UIWindowScene)
@@ -210,6 +259,7 @@ struct SmallPhoneLayoutTests {
     private func pixels(of window: UIWindow, in rect: CGRect) -> [UInt8] {
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
+        format.preferredRange = .standard
         let image = UIGraphicsImageRenderer(bounds: rect, format: format).image { _ in
             window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
         }

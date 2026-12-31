@@ -205,6 +205,7 @@ class RoomService:
             session.include_images = False
             # Nor is a sound: a guest's build may not be able to play it (#267).
             session.include_sounds = False
+            session.include_emoji = False
             await self.sessions.update_session(session)
             # A moved room was counted when it was made (#240.9).
             if not room_id:

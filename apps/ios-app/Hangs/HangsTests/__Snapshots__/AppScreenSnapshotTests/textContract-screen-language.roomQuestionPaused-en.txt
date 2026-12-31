@@ -7,7 +7,6 @@ Peťo
 Paused by the host Michal
 SCIENCE & NATURE
 Which planet has the most known moons?
-Think
 20 s
 A
 Jupiter
@@ -17,7 +16,6 @@ C
 Uranus
 D
 Neptune
-The others see your answer after the question.
 # identifiers
 room.close
 question.mute
@@ -27,9 +25,7 @@ room.question.players
 room.question.paused
 question.category
 question.text
-room.question.bar
-listen-bar
-listen-bar.seconds
+question.countdown
 room.question.options
 mcq.option.a
 mcq.option.b

@@ -47,7 +47,7 @@ STORE = {
 # Cloudflare Web Analytics site token (#220 — App Store marketing (ASO)): cookieless visit counter. Public (it sits in every page's source), not a secret.
 # While it is empty no script is emitted and the privacy policy keeps saying "no analytics". Setup: docs/setup/web-analytics.md
 CF_ANALYTICS_TOKEN = "329a3f70f8ae476d8e4bc5646eb80e1e"
-FAQ_COUNT = 6  # question/answer pairs per language in src/strings (faq.q1..faq.a6)
+FAQ_COUNT = 5  # question/answer pairs per language in src/strings (faq.q1..faq.a6)
 BETA = "https://testflight.apple.com/join/qvbqMh1k"
 FONT_FILES = ["calistoga-latin.woff2", "calistoga-latin-ext.woff2", "funnel-sans-latin.woff2", "funnel-sans-latin-ext.woff2", "rethink-sans-latin.woff2"]
 STATIC = [*FONT_FILES, "funnel-OFL.txt", "calistoga-OFL.txt", "rethink-sans-OFL.txt", "app-store-badge.svg", "favicon.svg", "favicon.png", "apple-touch-icon.png", "mascot.svg", "mail-logo.png", "og.png", "og-play.png", "og-join.png", "robots.txt", "CNAME", "clip-test.html", "googlee2ff1698bc168aef.html", ".well-known/apple-app-site-association",
@@ -289,7 +289,7 @@ def render_legal(template: str, page: str, lang: str, strings: dict) -> str:
     generated = {
         "gen.lang": lang,
         "gen.page": page,
-        "gen.title": TAG.sub("", title.group(1)),
+        "gen.title": TAG.sub("", title.group(1)) + " · Trubbo",
         "gen.home": LANGS[lang],
         "gen.canonical": SITE + LANGS[lang] + page,
         "gen.alternates": alternates(page),

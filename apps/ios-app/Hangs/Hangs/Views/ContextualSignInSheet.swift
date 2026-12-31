@@ -97,7 +97,6 @@ struct ContextualSignInSheet: View {
         VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xs) {
             Text(title)
                 .font(.hangsTitle)
-                .textCase(.uppercase)
                 .foregroundStyle(Theme.Hangs.Colors.ink)
                 .hangsHeadlineFit()
                 .accessibilityAddTraits(.isHeader)

@@ -8,11 +8,11 @@
 //  routes stay (the view model still picks one), and both now draw this.
 //
 //  #224 (founder, TF 2026-11-02, canvas B4a): calmer. The score is one big
-//  figure ("7 of 10") with a one-line breakdown, the round a single-colour row
+//  figure ("7 of 10"), the round a single-colour row
 //  of cells, the list plain rows: green stays on the right answers only.
 //
 //  Critical spots kept: the hero is one line with no sentence under it, the
-//  breakdown counts the whole round, the list groups each answer under its
+//  cards show every question of the round, the list groups each answer under its
 //  question and a row expands to the full question + source. The voice
 //  commands that work here ("ďalší", "domov") are named in the listen bar.
 //
@@ -192,7 +192,7 @@ struct RoundCompleteView: View {
     // MARK: - Score
 
     /// Canvas B4a: the category as a quiet label, the score as one big figure
-    /// with "out of N" beside it, and the breakdown as a single line.
+    /// with "out of N" beside it. The round's cards under it show the rest.
     private var scoreBlock: some View {
         VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs) {
             if isFriendsRound {
@@ -225,12 +225,6 @@ struct RoundCompleteView: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(String(localized: "Final score: \(summary.displayScore) out of \(summary.totalQuestions)", bundle: .interface, locale: .interface, comment: "Accessibility label for the final-score card"))
             .accessibilityIdentifier(route == .score ? "completion.score" : "recap.hero")
-
-            Text("Correct \(correctCount) · Wrong \(incorrectCount) · Skipped \(skippedCount)")
-                .font(.hangsBody)
-                .foregroundStyle(Theme.Hangs.Colors.muted)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("completion.breakdown")
         }
     }
 
@@ -243,12 +237,6 @@ struct RoundCompleteView: View {
         }
     }
 
-    private var correctCount: Int { viewModel.recapEntries.count(where: \.isCorrect) }
-    private var skippedCount: Int { viewModel.recapEntries.count(where: \.wasSkipped) }
-    /// Every question that is neither right nor skipped, a partly right answer
-    /// included: the beta's recap counted it the same way.
-    private var incorrectCount: Int { viewModel.recapEntries.count - correctCount - skippedCount }
-
     // MARK: - Upsell (score route, free plan running low)
 
     private func upsellCard(remaining: Int) -> some View {
@@ -259,7 +247,7 @@ struct RoundCompleteView: View {
                 top: Theme.Hangs.Spacing.sm, leading: Theme.Hangs.Spacing.md,
                 bottom: Theme.Hangs.Spacing.sm, trailing: Theme.Hangs.Spacing.md
             )) {
-                HStack(spacing: Theme.Hangs.Spacing.sm) {
+                LargeTextStack(spacing: Theme.Hangs.Spacing.sm) {
                     VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs) {
                         Text("Running low on free questions")
                             .font(.hangsLabel)
@@ -268,10 +256,13 @@ struct RoundCompleteView: View {
                             .font(.hangsCaption)
                             .foregroundStyle(Theme.Hangs.Colors.muted)
                     }
-                    Spacer(minLength: Theme.Hangs.Spacing.xs)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     Text("Get Trubbo Plus")
                         .font(.hangsCaption.weight(.semibold))
                         .foregroundStyle(Theme.Hangs.Colors.ink)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .layoutPriority(1)
                         .padding(.horizontal, Theme.Hangs.Spacing.sm)
                         .padding(.vertical, Theme.Hangs.Spacing.xs)
                         .background(Capsule().fill(Theme.Hangs.Colors.bgInset))

@@ -91,21 +91,8 @@ struct OrderPackSummaryStep: View {
                 softenedNotice
             }
             noticeBox
-
-            HangsPrimaryButton(title: payTitle, icon: "sparkles") {
-                Task { await viewModel.submit() }
-            }
-            .accessibilityIdentifier("orderPack.pay")
         }
         .task { await viewModel.loadPrice() }
-    }
-
-    private var payTitle: LocalizedStringKey {
-        if let price = viewModel.packPrice {
-            "Pay \(price) & create pack"
-        } else {
-            "Pay & create pack"
-        }
     }
 
     private var sizeRow: some View {
@@ -163,6 +150,29 @@ struct OrderPackSummaryStep: View {
                 .fill(Theme.Hangs.Colors.warning.opacity(0.12))
         )
         .accessibilityIdentifier("orderPack.noCancelNotice")
+    }
+}
+
+/// The summary's one action, pinned under the scrolling content so it is on
+/// screen on every phone and at every text size.
+struct OrderPackPayButton: View {
+    @ObservedObject var viewModel: OrderPackViewModel
+
+    var body: some View {
+        HangsPrimaryButton(title: title) {
+            Task { await viewModel.submit() }
+        }
+        .accessibilityIdentifier("orderPack.pay")
+        .padding(.horizontal, Theme.Hangs.Spacing.md)
+        .padding(.vertical, Theme.Hangs.Spacing.sm)
+    }
+
+    private var title: LocalizedStringKey {
+        if let price = viewModel.packPrice {
+            "Pay \(price) & create pack"
+        } else {
+            "Pay & create pack"
+        }
     }
 }
 

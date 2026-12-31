@@ -24,7 +24,6 @@ struct ProfileRecapCard: View {
         VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.md) {
             RecapCopy.title(recap, locale: locale)
                 .font(.hangsHeading)
-                .textCase(.uppercase)
                 .hangsHeadlineFit()
                 .accessibilityAddTraits(.isHeader)
             VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.sm) {

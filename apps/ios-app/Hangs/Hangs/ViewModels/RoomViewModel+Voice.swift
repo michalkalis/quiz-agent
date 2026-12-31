@@ -53,9 +53,9 @@ extension RoomViewModel {
     /// The mic is refused (this game or in iOS Settings): Answer opens typing.
     var micDenied: Bool { micRefused || audio.microphonePermissionStatus == .denied }
 
-    /// The bar under the question, in solo's states (`QuestionListenBar`):
-    /// reading, the answer time draining, the open mic, the answer on its way.
-    /// None once this player's answer is in or the time is up (the footer says so).
+    /// What this player's question is doing, in solo's states: being read, the
+    /// answer time draining, the open mic, the answer on its way. None once
+    /// this player's answer is in or the time is up (the footer says so).
     var listenPhase: QuestionListenPhase? {
         guard let round, round.yourAnswer == nil, !isGrading else { return nil }
         switch voicePhase {
@@ -65,8 +65,16 @@ extension RoomViewModel {
         }
         if submittingAnswer != nil { return .evaluating }
         if round.phase == .reading { return .readingQuestion }
-        guard round.phase == .answering, let left = secondsLeft(), left > 0 else { return nil }
-        return .thinking(remaining: left, total: max(left, answerWindowSeconds ?? left))
+        return answerTime.map { .thinking(remaining: $0.seconds, total: $0.total) }
+    }
+
+    /// The answer time for the line on the question card; nil while there is
+    /// none to show: the question is read, this player answered, or time is up.
+    var answerTime: (seconds: Int, total: Int)? {
+        guard let round, round.phase == .answering, round.yourAnswer == nil,
+              let left = secondsLeft(), left > 0
+        else { return nil }
+        return (left, max(left, answerWindowSeconds ?? left))
     }
 
     /// Solo's Answer / Stop.
@@ -172,6 +180,14 @@ extension RoomViewModel {
                 }
             }
         })
+        let levels = engine.makeInputLevelStream()
+        let meter = inputLevel
+        voiceTasks.append(Task { [weak self] in
+            for await level in levels {
+                guard !Task.isCancelled, self?.isRecording(questionId) == true else { return }
+                meter.ingest(Double(level.normalized))
+            }
+        })
         voiceTasks.append(Task { [weak self] in
             guard let clock = self?.clock else { return }
             do { try await clock.sleep(for: .seconds(Config.speechStartWindow)) } catch { return }
@@ -230,6 +246,7 @@ extension RoomViewModel {
     private func takeRecording() -> Data {
         voiceTasks.forEach { $0.cancel() }
         voiceTasks = []
+        inputLevel.reset()
         if voiceUsesEngine, let silence {
             silence.setAnswerAudioSink(nil)
             _ = silence.endAnswerDetection()

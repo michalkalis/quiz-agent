@@ -2,7 +2,6 @@
 Geography
 0
 з 10
-Правильно 1 · Неправильно 1 · Пропущено 1
 Найважче вгадане: Paris
 Питання
 Прослухай підсумок
@@ -17,7 +16,6 @@ Four
 # identifiers
 recap.close
 recap.hero
-completion.breakdown
 recap.highlight
 recap.cards
 recap.playSummary

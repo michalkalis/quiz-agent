@@ -42,6 +42,9 @@ struct MCQOptionPicker: View {
     /// Set = read-only reveal (the result's question sheet); nothing is tappable.
     var reveal: Reveal?
 
+    /// The gap to the screen's edge; 0 where the screen around it already has one.
+    var sideInset: CGFloat
+
     init(
         options: [(key: String, value: String)],
         labels: [String: String]? = nil,
@@ -49,7 +52,8 @@ struct MCQOptionPicker: View {
         externalSelectedKey: Binding<String?> = .constant(nil),
         compact: Bool = false,
         isSubmitting: Bool = false,
-        reveal: Reveal? = nil
+        reveal: Reveal? = nil,
+        sideInset: CGFloat = Theme.Hangs.Spacing.md
     ) {
         self.options = options
         self.labels = labels ?? [:]
@@ -58,6 +62,7 @@ struct MCQOptionPicker: View {
         self.compact = compact
         self.isSubmitting = isSubmitting
         self.reveal = reveal
+        self.sideInset = sideInset
     }
 
     /// 80pt for the 2-option T/F variant; 64pt for all other MCQ rows. (The 4-up
@@ -122,7 +127,7 @@ struct MCQOptionPicker: View {
                 )
             }
         }
-        .padding(.horizontal, Theme.Hangs.Spacing.md)
+        .padding(.horizontal, sideInset)
     }
 
     private var gridGap: CGFloat { Theme.Hangs.Spacing.xs }
@@ -153,7 +158,7 @@ struct MCQOptionPicker: View {
                 )
             }
         }
-        .padding(.horizontal, Theme.Hangs.Spacing.md)
+        .padding(.horizontal, sideInset)
     }
 
     private func state(for key: String) -> AnswerOption.State {

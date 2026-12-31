@@ -43,8 +43,15 @@ struct SettingsViewSessionGroupTests {
         let view = makeView()
         try await ViewHosting.host(view) {
             let tree = try view.inspect()
-            for label in ["Thinking time", "Questions per quiz", "Auto-advance delay"] {
+            for label in ["Thinking time", "Auto-advance delay"] {
                 #expect(throws: Never.self, "session row '\(label)' must render") {
+                    try tree.find(text: label)
+                }
+            }
+            // On Home only: the same setting in two places made players look
+            // for a difference (UI audit, 2026-12-30).
+            for label in ["Questions per quiz", "Quiz language", "When to show answers"] {
+                #expect(throws: (any Error).self, "'\(label)' is in Settings and on Home again") {
                     try tree.find(text: label)
                 }
             }

@@ -8,12 +8,12 @@ nebo si dokup otázky bez předplatného
 Balíček 100 otázek
 Jednorázový nákup · nikdy nevyprší
 €2.99
-Získej Trubbo Plus za €4.99 / měsíc
 Obnov nákupy
 Obnovuje se automaticky, dokud ho nezrušíš. Zrušit můžeš kdykoli v Nastavení.
 Zásady ochrany soukromí
 ·
 Podmínky používání
+Získej Trubbo Plus za €4.99 / měsíc
 # identifiers
 paywall-close-x-button
 paywall.icon
@@ -22,8 +22,8 @@ paywall.subtitle
 paywall.countdownPill
 paywall-plan-monthly
 paywall-plan-pack
-paywall-purchase-button
 paywall-restore-button
 paywall.legal
 paywall.privacyPolicy
 paywall.termsOfUse
+paywall-purchase-button

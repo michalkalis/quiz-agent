@@ -22,25 +22,33 @@ struct PackStartVoice {
 struct PackStartButton: View {
     let packId: String
     var height: CGFloat = 56
+    /// True in a list of packs: many equal buttons, so none is the ink one.
+    var inList = false
     let voice: PackStartVoice?
     let action: @MainActor () -> Void
 
     var body: some View {
         if let voice {
-            SpokenPackStartButton(viewModel: voice.viewModel, voice: voice, packId: packId, height: height, action: action)
+            SpokenPackStartButton(viewModel: voice.viewModel, voice: voice, packId: packId, height: height, inList: inList, action: action)
         } else {
-            PlainPackStartButton(height: height, action: action)
+            PlainPackStartButton(height: height, inList: inList, action: action)
         }
     }
 }
 
 private struct PlainPackStartButton: View {
     let height: CGFloat
+    let inList: Bool
     let action: @MainActor () -> Void
 
     var body: some View {
-        // a11y-id: call-site
-        HangsPrimaryButton(title: "Start quiz", icon: "play.fill", height: height) { action() }
+        if inList {
+            // a11y-id: call-site
+            HangsSecondaryButton(title: "Start quiz", icon: "play.fill", height: height, onCard: true) { action() }
+        } else {
+            // a11y-id: call-site
+            HangsPrimaryButton(title: "Start quiz", icon: "play.fill", height: height) { action() }
+        }
     }
 }
 
@@ -49,6 +57,7 @@ private struct SpokenPackStartButton: View {
     let voice: PackStartVoice
     let packId: String
     let height: CGFloat
+    let inList: Bool
     let action: @MainActor () -> Void
     @State private var isOnScreen = false
 
@@ -56,12 +65,13 @@ private struct SpokenPackStartButton: View {
         let state = viewModel.packStartLivingState(on: voice.screen)
         ZStack {
             if state == .idle {
-                PlainPackStartButton(height: height, action: action)
+                PlainPackStartButton(height: height, inList: inList, action: action)
             } else {
                 CommandOrbLevel(meter: viewModel.commandInputLevel, rest: 0) { level in
                     // a11y-id: call-site
                     LivingVoiceButton(
-                        title: "Start quiz", spokenTitle: "Start", state: state, level: level, height: height
+                        title: "Start quiz", spokenTitle: "Start",
+                        role: inList ? .secondary : .primary, state: state, level: level, onCard: inList, height: height
                     ) { action() }
                 }
             }

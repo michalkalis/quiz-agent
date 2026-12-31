@@ -66,7 +66,7 @@ struct SettingsView: View {
         ScrollView {
             VStack(spacing: 0) {
                 // #194 C8 (canvas Bg-Settings): a plain large title, no accent rule.
-                Text("SETTINGS")
+                Text("Settings")
                     .font(.hangsTitle)
                     .foregroundStyle(Theme.Hangs.Colors.ink)
                     .hangsHeadlineFit()
@@ -78,7 +78,6 @@ struct SettingsView: View {
 
                 VStack(spacing: Theme.Hangs.Spacing.lg) {
                     voiceGroup
-                    languageGroup
                     sessionGroup
                     audioFeedbackGroup
                     accountGroup
@@ -109,9 +108,8 @@ struct SettingsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
-                Text("SETTINGS")
-                    .font(.hangsMono(13, weight: .semibold))
-                    .tracking(2)
+                Text("Settings")
+                    .font(.hangsLabel)
                     .foregroundColor(Theme.Hangs.Colors.ink)
                     .opacity(isHeroCollapsed ? 1 : 0)
                     .accessibilityHidden(!isHeroCollapsed)
@@ -183,7 +181,6 @@ struct SettingsView: View {
             // immediately so flipping it off tears the listener down at once.
             HangsToggleRow(
                 label: "Voice commands",
-                subtitle: "Control the quiz by voice, without tapping",
                 isOn: $viewModel.settings.voiceCommandsEnabled
             )
             .accessibilityIdentifier("settings.voiceCommands")
@@ -247,32 +244,10 @@ struct SettingsView: View {
         }
     }
 
-    private var languageGroup: some View {
-        groupSection(label: "language") {
-            Menu {
-                ForEach(Language.selectableLanguages) { language in
-                    Button(language.nativeName) { viewModel.chooseLanguage(language.id) }
-                        .accessibilityIdentifier("settings.language.\(language.id)")
-                }
-            } label: {
-                // #240.3: the row look without a button of its own, so VoiceOver
-                // reads the menu as one named control (was a nameless button).
-                HangsConfigRowLabel(
-                    // Founder 2026-10-30: one language for everything — the
-                    // interface follows it too (`InterfaceLanguage`).
-                    label: "Quiz language",
-                    value: Language.selectable(viewModel.settings.language).nativeName,
-                    subtitle: "Questions, voice and the whole app"
-                )
-            }
-            .accessibilityIdentifier("settings-language-menu")
-        }
-    }
-
     // MARK: - Session group (#68, founder decision 6 Variant A)
 
-    // Four menu rows exposing the driving-critical session fields that were
-    // previously code-only. Design reference: Pencil NEW_Screen/Settings (Jjcs5).
+    // The pace of a quiz. Number of questions, language and when to show the
+    // answers live on Home only ("More settings"), so no setting is in two places.
 
     private var sessionGroup: some View {
         groupSection(label: "session") {
@@ -290,17 +265,6 @@ struct SettingsView: View {
             hairline
 
             sessionMenuRow(
-                label: "Questions per session",
-                idPrefix: "settings.questionCount",
-                options: QuizSettings.questionCountOptions,
-                selection: $viewModel.settings.numberOfQuestions,
-                display: Self.questionCountDisplay
-            )
-            .accessibilityIdentifier("settings-question-count-menu")
-
-            hairline
-
-            sessionMenuRow(
                 label: "Auto-advance delay",
                 subtitle: "Pause on the result before the next question",
                 idPrefix: "settings.autoAdvance",
@@ -310,25 +274,6 @@ struct SettingsView: View {
                 optionId: { $0 == QuizSettings.waitForNextAutoAdvance ? "waitForNext" : "\($0)" }
             )
             .accessibilityIdentifier("settings-auto-advance-menu")
-
-            hairline
-
-            // #132 E (founder pick 2026-07-29): when answers are revealed —
-            // per question (today's default) or all at once after the set.
-            Menu {
-                ForEach(AnswerRevealMode.allCases) { mode in
-                    Button(mode.displayName) {
-                        viewModel.settings.answerRevealMode = mode
-                    }
-                    .accessibilityIdentifier("settings.answerReveal.\(mode.rawValue)")
-                }
-            } label: {
-                HangsConfigRowLabel(
-                    label: "When to show answers",
-                    value: viewModel.settings.answerRevealMode.displayName
-                )
-            }
-            .accessibilityIdentifier("settings-answer-reveal-menu")
         }
     }
 
@@ -379,11 +324,6 @@ struct SettingsView: View {
         default:
             secondsDisplay(seconds)
         }
-    }
-
-    /// "10 questions" per the approved frame.
-    private static func questionCountDisplay(_ count: Int) -> String {
-        String(localized: "\(count) questions", bundle: .interface, locale: .interface, comment: "Questions-per-session value in session settings")
     }
 
     private var audioFeedbackGroup: some View {
@@ -632,7 +572,7 @@ struct SettingsView: View {
                 Text("Your spoken answers and the topics you type for packs are processed by AI services from OpenAI, Anthropic, ElevenLabs, Amazon and OpenRouter.")
                     .accessibilityIdentifier("settings.aiServices")
             }
-            .font(.hangsBody(12))
+            .font(.hangsCaption)
             .foregroundColor(Theme.Hangs.Colors.mutedFaint)
             .multilineTextAlignment(.leading)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -948,7 +888,7 @@ struct SettingsView: View {
     private var audioRouteRow: some View {
         VStack(alignment: .leading, spacing: 3) {
             Text("Audio route")
-                .font(.hangsBody(16, weight: .semibold))
+                .font(.hangsLabel)
                 .foregroundColor(Theme.Hangs.Colors.ink)
             Text(verbatim: diagnostics.audioRouteSummary)
                 .font(.hangsMono(12, weight: .medium))

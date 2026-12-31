@@ -105,10 +105,14 @@ struct MyPacksView: View {
                     .opacity(order.isFailure ? 0.4 : 1)
 
                 VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.xxs) {
-                    Text(verbatim: order.statusLabel)
-                        .font(.hangsOverline)
-                        .textCase(.uppercase)
-                        .foregroundStyle(statusColor(order))
+                    // A finished pack says so with its Start button.
+                    if !order.isDelivered {
+                        Text(verbatim: order.statusLabel)
+                            .font(.hangsOverline)
+                            .textCase(.uppercase)
+                            .foregroundStyle(order.isFailure ? Theme.Hangs.Colors.error : Theme.Hangs.Colors.blueText)
+                            .accessibilityIdentifier("myPacks.status")
+                    }
                     Text(verbatim: order.displayTitle)
                         .font(.hangsHeading)
                         .foregroundStyle(Theme.Hangs.Colors.ink)
@@ -150,7 +154,7 @@ struct MyPacksView: View {
     @ViewBuilder
     private func actions(_ order: OrderSnapshot) -> some View {
         if order.isPlayable, let pack = order.packPlay {
-            PackStartButton(packId: pack.packId, height: 48, voice: packVoice) { onPlayPack(pack) }
+            PackStartButton(packId: pack.packId, height: 48, inList: true, voice: packVoice) { onPlayPack(pack) }
                 .accessibilityIdentifier("myPacks.startQuiz")
         } else if order.isRetryable {
             // #146: the ONLY in-app way back for a paid order that failed
@@ -267,12 +271,6 @@ struct MyPacksView: View {
         guard let createPack else { return }
         createPack.orderViewModel.prepareForPresentation(defaultLanguage: createPack.defaultLanguage)
         showingOrderFlow = true
-    }
-
-    private func statusColor(_ order: OrderSnapshot) -> Color {
-        if order.isDelivered { return Theme.Hangs.Colors.live }
-        if order.isFailure { return Theme.Hangs.Colors.error }
-        return Theme.Hangs.Colors.blueText
     }
 }
 

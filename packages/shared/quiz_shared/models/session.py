@@ -158,6 +158,13 @@ class QuizSession(BaseModel):
             "that cannot play a clip would show a question nobody can answer."
         ),
     )
+    include_emoji: bool = Field(
+        False,
+        description=(
+            "Whether emoji puzzles may be served (#269). Every build shows them "
+            "(an ordinary picture question) and the voice names the pictures."
+        ),
+    )
     skip_local_questions: bool = Field(
         False,
         description=(

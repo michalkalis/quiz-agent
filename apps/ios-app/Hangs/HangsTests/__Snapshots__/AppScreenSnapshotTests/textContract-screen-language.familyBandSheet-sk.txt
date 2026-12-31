@@ -1,6 +1,5 @@
 # texts
 Pre aký vek?
-Odpovedáš ty, deti hádajú s tebou.
 4–6
 Jednoduché otázky, rodič pomôže
 7–9
@@ -11,7 +10,6 @@ Vek si zapamätám. Zmeníš ho na Úvode.
 # identifiers
 family.band.sheet
 family.band.close
-family.band.adultAnswers
 family.band.kids_4_6
 family.band.kids_7_9
 family.band.kids_10_12

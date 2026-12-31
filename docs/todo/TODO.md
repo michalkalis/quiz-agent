@@ -9,8 +9,9 @@
 ## Robí sa a je na rade
 
 - [~] **#266 — Práca cez Projects**: fázy 1 a 2 hotové (pravidlá uvoľnené, prísna brána len pre App Store, repozitár upratený, princípy produktu, dizajnu a bezpečnosti schválené a v repozitári, overovacie zručnosti a príprava cloudu). Ostáva založiť projekt „Trubbo“, vyskúšať ho na malej a veľkej úlohe a zaviesť údržbové rutiny. [plán](../issues/issue-266-projects-workflow.md)
+- [~] **#269 — Emoji hádanky**: server a prvých 21 slovenských hádaniek je hotových, nová verzia appky netreba. Ostáva nasadiť, zapnúť pre betu a vyskúšať na telefóne. [plán](../issues/issue-269-emoji-puzzles.md)
 - [~] **#268 — Hĺbková analytika**: prehľad cesty hráča od prvého otvorenia po nákup je hotový. Ostáva rozhodnúť, čo zmeniť v prvom kvíze nového hráča, a pravidelné obnovovanie. [plán](../issues/issue-268-deep-analytics.md)
-- [~] **#267 — Zvukové otázky**: server je v produkcii a zapnutý, tlačidlo v appke zlúčené. V produkcii je len pre betu 18 otázok (z toho 3 pesničkové), aj po slovensky a česky. Zoznam autorov zvukov je v nastaveniach appky. Ostáva nasadiť jeho serverovú časť, asi 5 ďalších zvukov a skúška v bete. [plán](../issues/issue-267-sound-questions.md)
+- [~] **#267 — Zvukové otázky**: server je v produkcii a zapnutý, tlačidlo v appke zlúčené. V produkcii je len pre betu 20 otázok (z toho 3 pesničkové), aj po slovensky a česky. Zoznam autorov zvukov je v nastaveniach appky. Ostáva nasadiť jeho serverovú časť, asi 5 ďalších zvukov a skúška v bete. [plán](../issues/issue-267-sound-questions.md)
 - [~] **#263 — Pripomienky z bety 2026-12-14**: všetko z decembra je v App Store. Ostáva zlúčiť nahrávanie počas čítania (PR #1261), vyhodnotiť z neho povely počas čítania a povely potichu. [plán](../issues/issue-263-beta-feedback-2026-12-14.md)
 - [~] **#265 — Verzia 1.4 do App Store**: 1.4 aj 1.5 sú vonku, príspevky schválené a zverejnené. Do 28. 12. sledovať pády, recenzie a nákupy; opraviť znenie 91 zadržaných detských otázok; prefotiť obrázky vlastných stránok v obchode. [plán](../issues/issue-265-app-store-1-4-release.md)
 - [~] **#241 — Vianoce 2026**: novoročné otázky majú prednosť do 6. 1., potom skončí sama. Po 6. 1. zavrieť. [plán](../issues/issue-241-christmas-2026.md)
@@ -27,11 +28,10 @@
 - [ ] **Jazda v aute s betou** (#263 — pripomienky z bety): zapni „Record during read-out“, zahraj dva kvízy a skús povely aj počas čítania. Sleduj, či nenaskočí hovor, či sa zastaví hudba a či sa nestráca začiatok odpovede. [plán](../issues/issue-263-beta-feedback-2026-12-14.md)
 - [ ] **Telefonát uprostred otázky** (#67 — prerušenie zvuku): počas otázky si nechaj zavolať, zlož a pozri, či kvíz pokračuje a mikrofón počúva. [plán](../issues/issue-67-audio-interruption-and-barge-in.md)
 - [ ] **Skúška nákupov** (#217 — verejné vydanie v App Store): v bete kúp balík otázok a vlastný balík (nič sa neplatí), zmaž appku, nainštaluj ju znova, prihlás sa a over, že všetko ostalo. Kroky sú v 217.10. [plán](../issues/issue-217-app-store-launch.md)
-- [ ] **Limit len na hlas** (#256 — odlíšenie od asistentov): v bete zapnutý. Zahraj pár kôl hlasom aj bez hlasu, skús hru spolu na dvoch telefónoch a povedz, či ho zapnúť všetkým. [plán](../issues/issue-256-differentiation-from-assistants.md)
+- [ ] **Limit len na hlas** (#256 — odlíšenie od asistentov): od 2026-12-30 zapnutý aj v App Store. Zahraj pár kôl hlasom aj bez hlasu a skús hru spolu na dvoch telefónoch. [plán](../issues/issue-256-differentiation-from-assistants.md)
 - [ ] **Hra spolu počas hovoru** (#230 — hra spolu na diaľku): zavolaj niekomu mimo domu cez WhatsApp, pošli mu odkaz a zahrajte si. Povedz, či počul otázku a či nebola ozvena. [plán](../issues/issue-230-together-remote.md)
 - [ ] **Ukrajinčina** (#231): v bete zapnutá, v App Store vypnutá. Daj ju prejsť rodenému hovorcovi v bete a pošli pripomienky; podľa nich pôjde do App Store aj na web (PR #859). [plán](../issues/issue-231-ukrainian.md)
 - [ ] **92 anglických otázok** (#261 — priame otázky): môžem pustiť späť 92 anglických, ktorým kontrola faktov dala istotu pod 90 % bez konkrétnej chyby? [plán](../issues/issue-261-plain-direct-questions.md)
-- [ ] **Web: 150 otázok zadarmo** (#220 — App Store marketing): web stále sľubuje 30 mesačne, v skutočnosti je ich 150. Povedz „áno“ a zlúčim opravu (PR #1308). [plán](../issues/issue-220-app-store-marketing.md)
 - [ ] **Prví testeri mimo rodiny** (#215): schváľ alebo uprav texty na oslovenie organizátorov kvízov a vyber 1 až 2 skupiny na Facebooku. [texty](https://claude.ai/artifact/9TMMNNpifxSEUK12HCu1Bh) · [plán](../issues/issue-215-superfan-testers.md)
 - [ ] **Štítok pri nastaveniach** (#252 — ukrajinčina a nastavenia na Úvode): chceš ho ešte? Úvod sa odvtedy prerobil, odporúčam vynechať. Ostatné z tejto úlohy je v App Store. [plán](../issues/issue-252-uk-feedback-home-labels.md)
 - [ ] **Drobnosti v účtoch**: v Upstash zmaž starú databázu Redis (už ju nič nepoužíva) a v Gmaile si nastav podpis s opičkou. [detail](TODO-details.md)
@@ -75,11 +75,13 @@
 - [ ] **#262 — Samostatné testovanie hlasu z nahrávok bety**: koniec nahrávania sa už skúša na reálnych nahrávkach. Ďalej viac údajov k nahrávke, povely, označovanie a pravidelný beh pred vydaním. [plán](../issues/issue-262-voice-self-testing.md)
 - [ ] **Prerušenie čítania hlasom** (#67, časť B): až podľa skúseností z auta. [plán](../issues/issue-67-audio-interruption-and-barge-in.md)
 - [ ] **#186 — Stabilizácia stavov kvízu**: kroky 1 a 2 v App Store, kroky 3 a 4 neskôr. [plán](../issues/issue-186-quiz-state-robustness.md)
+- [ ] **Chyby rozpoznania hlasu z bety ako trvalé testy**: zle prepísané odpovede zoskupiť a z každej skupiny spraviť test, ktorý beží znova. Zatiaľ nie, hráčov je málo; vrátiť sa, keď pribudnú. Nadväzuje na #262 (testovanie hlasu z nahrávok). [podnet](https://nyc.aitinkerers.org/talks/rsvp_GDk7NRFRJA4)
 - [ ] **#121 — Blikanie lišty povelov po spustení**: hlásené v júli, lišta sa odvtedy prerobila, treba overiť. [plán](../issues/issue-121-voice-hud-flicker-cold-launch.md)
 - [ ] **#124 — Appka na Úvode sama zvýši hlasitosť**: hlásené v júli, zvuk sa odvtedy prerobil, treba overiť. [plán](../issues/issue-124-home-auto-volume-raise.md)
 
 ### Otázky
 
+- [ ] **Vydrží rozhodca námietku?** Najprv posúdiť, či to pre Trubbo dáva zmysel: kde hráč alebo druhý model môže namietať (sporná odpoveď, kontrola faktov) a či správny verdikt po námietke vydrží. Až potom prípadný test. [podnet](https://www.theguardian.com/science/2026/dec/24/doctors-ai-abandon-medical-advice-patients)
 - [ ] **#259 — Krátke možnosti pri otázkach s výberom**: najviac asi 40 znakov, 15 starých otázok prepísať. [plán](../issues/issue-259-short-mcq-options.md)
 - [ ] **#168 — Preklady slovenčiny a češtiny**: korpus preložený a naživo. Ostáva prestať prekladať za behu, keď uložený preklad zastará. [plán](../issues/issue-168-batch-translation-pipeline-sk-cs.md)
 - [ ] **#170 — Riadenie tém proti duplicitám**: pripravené a vypnuté, zapnúť len ak budú duplicity znova problém. [plán](../issues/issue-170-question-dedup-coverage-steering.md)

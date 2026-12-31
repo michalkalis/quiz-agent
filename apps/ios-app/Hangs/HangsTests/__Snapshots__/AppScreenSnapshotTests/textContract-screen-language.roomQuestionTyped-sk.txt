@@ -6,11 +6,8 @@ P
 Peťo
 SCIENCE & NATURE
 What is the capital of Australia?
-Premýšľaj
 20 s
 Odpovedz
-Napíš
-Ostatní uvidia tvoju odpoveď až po otázke.
 # identifiers
 room.close
 question.mute
@@ -19,8 +16,6 @@ question.counter
 room.question.players
 question.category
 question.text
-room.question.bar
-listen-bar
-listen-bar.seconds
+question.countdown
 room.answer.record
 room.answer.type

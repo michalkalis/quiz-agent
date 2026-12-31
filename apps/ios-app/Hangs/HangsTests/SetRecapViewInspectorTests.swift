@@ -97,10 +97,10 @@ private func makeRecapViewModel(
 @MainActor
 struct SetRecapViewInspectorTests {
     /// #194 C5 (founder round 4): the recap and the score screen are ONE end
-    /// of round — the recap route shows the same final-score card with the
-    /// round's breakdown (accuracy of the whole round) above its answer list.
+    /// of round — the recap route shows the same final score above its answer list. The
+    /// result is said once: score and round cards, no line of counts.
     @Test("the recap shows the merged score card above the answer list")
-    func heroScoreAndBreakdown() async throws {
+    func heroScoreOnce() async throws {
         let vm = await makeRecapViewModel()
         let view = SetRecapView(viewModel: vm)
         try await ViewHosting.host(view) {
@@ -108,7 +108,7 @@ struct SetRecapViewInspectorTests {
             #expect(throws: Never.self) {
                 try tree.find(viewWithAccessibilityIdentifier: "recap.hero")
             }
-            #expect(throws: Never.self) {
+            #expect(throws: (any Error).self, "the counts repeat what the round cards already show") {
                 try tree.find(viewWithAccessibilityIdentifier: "completion.breakdown")
             }
             #expect(throws: (any Error).self, "accuracy is no longer on the screen") {
@@ -117,33 +117,18 @@ struct SetRecapViewInspectorTests {
         }
     }
 
-    /// #200 (founder): the end of a round used to show only Correct / Incorrect /
-    /// Accuracy, so a skipped question was counted nowhere and a partly right
-    /// answer in neither bucket. Every question lands in exactly one count, and
-    /// a partly right answer is incorrect, as in the beta's recap.
-    @Test("the breakdown puts every question in one count: partly right is incorrect, skipped is its own")
-    func breakdownCountsEveryQuestionOnce() async throws {
-        let vm = await makeRecapViewModel(
-            results: [.correct, .partiallyCorrect, .partiallyIncorrect, .incorrect, .skipped, .skipped]
-        )
-        let view = SetRecapView(viewModel: vm)
-        try await ViewHosting.host(view) {
-            let breakdown = try view.inspect().find(viewWithAccessibilityIdentifier: "completion.breakdown")
-            let line = try breakdown.text().string()
-            #expect(line == "Correct 1 · Wrong 3 · Skipped 2")
-        }
-    }
-
     /// The small round cards were hidden from VoiceOver. They are the only place
     /// that says WHICH questions went right, so they speak them in order.
+    /// #200 (founder): every question lands in exactly one outcome; a partly
+    /// right answer is incorrect, a skipped one is its own.
     @Test("the round cards are one VoiceOver element naming each question's outcome")
     func roundCardsSpeakEachQuestion() async throws {
-        let vm = await makeRecapViewModel(results: [.correct, .partiallyCorrect, .skipped])
+        let vm = await makeRecapViewModel(results: [.correct, .partiallyCorrect, .partiallyIncorrect, .incorrect, .skipped])
         let view = SetRecapView(viewModel: vm)
         try await ViewHosting.host(view) {
             let cards = try view.inspect().find(viewWithAccessibilityIdentifier: "recap.cards")
             let label = try cards.find(ViewType.LazyVGrid.self).accessibilityLabel().string()
-            #expect(label == "Question 1, correct. Question 2, incorrect. Question 3, skipped")
+            #expect(label == "Question 1, correct. Question 2, incorrect. Question 3, incorrect. Question 4, incorrect. Question 5, skipped")
         }
     }
 

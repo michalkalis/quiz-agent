@@ -22,11 +22,6 @@ struct FamilyBandSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Theme.Hangs.Spacing.sm) {
                 header
-                Text("You answer, the kids guess along with you.")
-                    .font(.hangsBody)
-                    .foregroundStyle(Theme.Hangs.Colors.muted)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("family.band.adultAnswers")
                 ForEach(bands, id: \.self) { band in
                     row(band)
                 }

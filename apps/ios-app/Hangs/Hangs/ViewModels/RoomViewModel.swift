@@ -94,7 +94,9 @@ final class RoomViewModel: ObservableObject, Identifiable {
     /// This recording started the engine, so it stops it again (solo's rule).
     var startedVoiceListener = false
     var voiceSampleRate = 16000
-    /// The silence consumer and the no-speech window of the recording in progress.
+    /// The live mic level the recording button's bars follow (solo's meter).
+    let inputLevel = RecordingInputLevel()
+    /// The silence consumer, the level feed and the no-speech window of the recording in progress.
     var voiceTasks: [Task<Void, Never>] = []
     /// Host without an account name: asked once before the room exists.
     @Published var isAskingHostName = false

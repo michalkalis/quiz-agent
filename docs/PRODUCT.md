@@ -79,7 +79,7 @@ Recipes: [general questions](setup/general-corpus-recipe.md), [fresh entertainme
 ## Money
 
 - **Free is generous and there is never a hard paywall.** Do not tighten limits to force a purchase. Why: people pay for something they already enjoy.
-- **The goal is a limit on voice only** (founder, 2026-12-25): play without voice is not limited, voice has a monthly allowance. Why: voice is what makes Trubbo different and what costs us money to run. The beta already works this way; the App Store still counts all questions, as a step on the way.
+- **The goal is a limit on voice only** (founder, 2026-12-25): play without voice is not limited, voice has a monthly allowance. Why: voice is what makes Trubbo different and what costs us money to run. Works this way for everyone from version 1.4 up since 2026-12-30; older versions keep counting all questions.
 - **A free trial is possible, but not now** (founder, 2026-12-25). Propose it when work on the subscription comes up. Why: it may help people decide, but it is not needed today.
 - **No new things to buy** without the founder; there are already enough. At most three purchase options on one screen.
 - **Never say "unlimited"** about something that has a number behind it.

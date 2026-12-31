@@ -5,14 +5,15 @@
 //  #212: everyone's question screen: tap A–D or type, then the answer locks.
 //  #224.4: faces and time on top, a calm drifting question card.
 //  #249.4: the speaker and the host's pause are in the top bar, as in solo.
-//  #249.5: solo's bar under the question carries the answer time, and a
-//  typed-answer question gets solo's Answer (voice) and Type.
+//  #249.5: a typed-answer question gets solo's Answer (voice) and keyboard
+//  buttons; the answer time is solo's line on the question card.
 //
 
 import SwiftUI
 
 struct RoomQuestionView: View {
     @ObservedObject var viewModel: RoomViewModel
+    @Environment(\.openURL) private var openURL
     @FocusState private var typing: Bool
 
     var body: some View {
@@ -37,16 +38,16 @@ struct RoomQuestionView: View {
                             canReplay: viewModel.settings.readsAloud && !viewModel.isReadingAloud && !viewModel.isPaused,
                             hostIsReading: round.phase == .reading && !round.isPaused && !viewModel.guestReadsAloud,
                             typingHeight: isTyping ? (viewModel.isPaused ? .paused : .playing) : nil,
+                            answerTime: viewModel.answerTime,
+                            isTimeFrozen: viewModel.isPaused,
                             replay: viewModel.readAgain
                         )
                         // While typing the card is laid out last, so what is left
                         // above its minimum decides whether the faces still fit.
                         .layoutPriority(isTyping ? -1 : 0)
-                        RoomListenBar(
-                            phase: viewModel.listenPhase,
-                            secondsLeft: viewModel.secondsLeft(),
-                            showsMicOff: viewModel.micDenied && !question.isMultipleChoice
-                        )
+                        if viewModel.micDenied, !question.isMultipleChoice, round.yourAnswer == nil, !isTyping {
+                            QuestionVoiceNoteLine(note: .micOff, onOpenSettings: openSystemSettings)
+                        }
                         answerArea(question, round: round)
                     }
                     footer(round)
@@ -65,8 +66,8 @@ struct RoomQuestionView: View {
     // MARK: - Sections
 
     /// #240.3: with the keyboard up a small phone has no room for everything.
-    /// The top bar, the question and the field stay; the faces give way first,
-    /// then the plain note. A phone with enough room shows both as before.
+    /// The top bar, the question and the field stay; the faces give way. A
+    /// phone with enough room shows them as before.
     private func collapsibleWhileTyping(@ViewBuilder _ content: () -> some View) -> some View {
         ViewThatFits(in: .vertical) {
             content()
@@ -85,7 +86,8 @@ struct RoomQuestionView: View {
                     labels: question.optionLabels,
                     onSelect: { key, _ in Task { await viewModel.submitOption(key: key) } },
                     externalSelectedKey: .constant(viewModel.submittingAnswer),
-                    isSubmitting: viewModel.submittingAnswer != nil
+                    isSubmitting: viewModel.submittingAnswer != nil,
+                    sideInset: 0
                 )
                 .disabled(!viewModel.canAnswer)
             }
@@ -126,7 +128,7 @@ struct RoomQuestionView: View {
     }
 
     /// #249.4: the host paused the question; its time stands still for
-    /// everyone (the seconds in the bar under the question stop), answers still count.
+    /// everyone (the line on the question card stops), answers still count.
     private var pausedLine: some View {
         Group {
             if viewModel.isHost {
@@ -164,13 +166,11 @@ struct RoomQuestionView: View {
                 .accessibilityIdentifier("room.question.timeUp")
         } else if round.yourAnswer == nil, let note = viewModel.voiceNote {
             voiceNoteLine(note)
-        } else if round.yourAnswer == nil {
-            collapsibleWhileTyping {
-                Text("The others see your answer after the question.")
-                    .font(.hangsCaption)
-                    .foregroundStyle(Theme.Hangs.Colors.muted)
-            }
         }
+    }
+
+    private func openSystemSettings() {
+        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
     }
 
     /// #249.5: why the last spoken answer did not count; the question is still open.

@@ -1,5 +1,4 @@
 # texts
-OJOJ
 Action cancelled
 Your submission was interrupted. Try answering again.
 Zavri

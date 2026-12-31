@@ -81,6 +81,40 @@
 		"art": "modem",
 		"cut": [4400, 11400],
 		"hookPart": [3100, 5100],
+		"en": {"question": "What device is this?", "answer": "Modem", "explanation": "This is how computers used to connect to the internet. With these tones, two modems agreed on a speed."},
 		"sk": {"question": "Ktorý prístroj počuješ?", "answer": "Modem", "explanation": "Takto sa počítače kedysi pripájali na internet. Modemy sa týmto pískaním dohadovali na rýchlosti."}
+	},
+	{
+		"id": "ae10dd86-49db-551e-a9be-f170fb61e128",
+		"source_url": "https://www.nrc.gov/reading-rm/basic-ref/students/science-101/what-is-a-geiger-counter",
+		"clip": "clip-20.mp3",
+		"art": "geiger",
+		"source_link": "https://commons.wikimedia.org/wiki/File:Geiger_counter_sound_KCl.oga",
+		"en": {"question": "What does this device measure?", "answer": "Radiation", "explanation": "It is a Geiger counter. It clicks when radiation knocks electrons off the gas inside its tube."},
+		"sk": {"question": "Čo meria prístroj, ktorý takto praská?", "answer": "Žiarenie", "explanation": "Je to Geigerov prístroj. Praská, keď žiarenie vyrazí elektróny z plynu v jeho trubici."}
+	},
+	{
+		"id": "ea73f709-1bcc-55fb-ab1f-6cdecad268a4",
+		"source_url": "https://airandspace.si.edu/stories/editorial/apollo-playlist-part-2-music-inside-apollo-musical-critique-outside-apollo",
+		"clip": "clip-13.mp3",
+		"art": "theremin",
+		"en": {"question": "What does the musician never touch while playing?", "answer": "The instrument", "explanation": "It is a theremin. You play it by moving your hands in the air near its antennas."},
+		"sk": {"question": "Čoho sa hudobník pri hraní nedotýka?", "answer": "Nástroja", "explanation": "Volá sa teremin. Hrá sa naň pohybom rúk vo vzduchu pri jeho anténach."}
+	},
+	{
+		"id": "7da86a85-d830-552b-a467-08194c60e94c",
+		"source_url": "https://en.wikipedia.org/wiki/Voyager_Golden_Record",
+		"clip": "clip-03.mp3",
+		"art": "whale",
+		"en": {"question": "What animal is this?", "answer": "Whale", "explanation": "This is a humpback whale. Songs of this species are on the golden records of the Voyager probes."},
+		"sk": {"question": "Ktoré zviera počuješ?", "answer": "Veľryba", "explanation": "Takto spieva vráskavec dlhoplutvý. Spev tohto druhu je aj na zlatých platniach sond Voyager."}
+	},
+	{
+		"id": "45789377-7b7c-5a68-95a0-459a7ac03e6f",
+		"source_url": "https://www.rockfordsymphony.com/faqs/why-does-the-orchestra-tune-to-the-oboe",
+		"clip": "clip-08.mp3",
+		"art": "oboe",
+		"en": {"question": "Which instrument does the orchestra tune to?", "answer": "Oboe", "explanation": "The oboe has a clear, penetrating tone that every player can hear."},
+		"sk": {"question": "Podľa ktorého nástroja sa ladí orchester?", "answer": "Podľa hoboja", "explanation": "Hoboj má jasný, prenikavý tón, ktorý počujú všetci hráči."}
 	}
 ]

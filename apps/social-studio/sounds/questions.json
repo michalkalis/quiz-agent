@@ -99,8 +99,8 @@
 		"source_url": "https://airandspace.si.edu/stories/editorial/apollo-playlist-part-2-music-inside-apollo-musical-critique-outside-apollo",
 		"clip": "clip-13.mp3",
 		"art": "theremin",
-		"en": {"question": "What does the musician never touch while playing?", "answer": "The instrument", "explanation": "It is a theremin. You play it by moving your hands in the air near its antennas."},
-		"sk": {"question": "Čoho sa hudobník pri hraní nedotýka?", "answer": "Nástroja", "explanation": "Volá sa teremin. Hrá sa naň pohybom rúk vo vzduchu pri jeho anténach."}
+		"en": {"question": "How is this instrument played?", "answer": "Without touching it", "explanation": "It is a theremin. The player moves their hands in the air near its antennas."},
+		"sk": {"question": "Ako sa hrá na tento nástroj?", "answer": "Bez dotyku", "explanation": "Volá sa teremin. Hudobník pohybuje rukami vo vzduchu pri jeho anténach."}
 	},
 	{
 		"id": "7da86a85-d830-552b-a467-08194c60e94c",

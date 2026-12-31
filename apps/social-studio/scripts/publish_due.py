@@ -10,7 +10,7 @@ Login (graph.instagram.com). Stdlib only, so the workflow needs no install.
 - Idempotent without state: a post whose caption is already on the account's
   latest media counts as published, so a rerun never posts twice.
 - Reels also go to the matching Facebook Page (scripts/fb_pages.py), with
-  the same window and idempotency rules.
+  the same window and idempotency rules, unless the post says "facebook": false.
 - A post past its 24 h window, or one that fails, fails the run (the workflow
   goes red) instead of silently dropping.
 
@@ -185,7 +185,8 @@ def main(dry_run: bool) -> int:
     fb_seen: dict[str, tuple[str, set[str]]] = {}
     for post, missed in due_posts(datetime.now(UTC)):
         failures += publish_to("ig", post, missed, dry_run, ig_seen)
-        if post["format"] != "carousel":  # Pages get the reels only (decision 10)
+        # Pages get the reels only (decision 10), and only where approved.
+        if post["format"] != "carousel" and post.get("facebook", True):
             failures += publish_to("fb", post, missed, dry_run, fb_seen)
     return 1 if failures else 0
 
